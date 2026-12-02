@@ -1,3 +1,32 @@
+# vitalreit.com CMS (Strapi 5)
+
+## Content model
+
+Schemas live in code: `src/api/<type>/content-types/<type>/schema.json` and `src/components/<category>/<name>.json`. Change them through a pull request, not in the admin's Content-Type Builder (it is read-only on Strapi Cloud production). After a schema change, run `npx strapi ts:generate-types` (or `npm run develop`, which does it automatically) and commit `types/generated/`.
+
+Every type has Draft & Publish and Internationalization (i18n) turned on. Text fields are translated per language; dropdowns, dates and most images are shared across languages.
+
+| Type | Kind | Used for |
+| --- | --- | --- |
+| Page | Collection | Every fixed URL except `/` and `/contact`, found by its `path` (e.g. `/investors/governance`). On listing pages it holds the title, intro and SEO; the site adds the list. |
+| Homepage | Single | `/` |
+| Contact | Single | `/contact` |
+| Global | Single | Site name, header and footer menus, default SEO |
+| Person | Collection | `/about/leadership-board/[slug]` |
+| Leadership Group | Collection | Groups on the Leadership & Trustees page; members are shown in the order set in the group |
+| Property | Collection | `/portfolio/[slug]`. Stage "Completed" lists it under Our Properties; any other stage under Developments. Slugs `our-properties` and `developments` are reserved. |
+| News & Events | Collection | `/investors/news-events/[slug]` |
+| Report / Filing | Collection | `/investors/reports-filings` |
+| Glossary Term | Collection | `/glossary` |
+
+| Component | Used for |
+| --- | --- |
+| `shared.seo` | Meta title, description, share image, noindex |
+| `shared.link` | One menu link (label, URL, open in new tab) |
+| `blocks.rich-text` | Placeholder page block until the wireframes define the real blocks |
+
+Slugs and page paths must be lowercase letters, numbers and hyphens. Strapi only enforces this when an entry is published, so drafts can be saved while they are being fixed.
+
 # 🚀 Getting started with Strapi
 
 Strapi comes with a full featured [Command Line Interface](https://docs.strapi.io/dev-docs/cli) (CLI) which lets you scaffold and manage your project in seconds.

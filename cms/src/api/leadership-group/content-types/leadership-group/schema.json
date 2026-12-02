@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "leadership_groups",
+  "info": {
+    "singularName": "leadership-group",
+    "pluralName": "leadership-groups",
+    "displayName": "Leadership Group",
+    "description": "A group on the Leadership & Trustees page, shown by order (lowest first). Members appear in the order set here."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "order": {
+      "type": "integer",
+      "required": true,
+      "default": 0,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "members": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::person.person",
+      "inversedBy": "leadershipGroups"
+    }
+  }
+}
