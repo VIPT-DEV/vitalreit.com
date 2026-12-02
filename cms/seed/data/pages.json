@@ -1,0 +1,97 @@
+[
+  {
+    "title": "About Us",
+    "path": "/about",
+    "template": "Section landing"
+  },
+  {
+    "title": "Leadership & Trustees",
+    "path": "/about/leadership-board",
+    "template": "Content listing"
+  },
+  {
+    "title": "Sustainability & ESG",
+    "path": "/about/sustainability-esg",
+    "template": "Content detail"
+  },
+  {
+    "title": "Careers",
+    "path": "/careers",
+    "template": "Content listing"
+  },
+  {
+    "title": "Portfolio",
+    "path": "/portfolio",
+    "template": "Section landing"
+  },
+  {
+    "title": "Our Properties",
+    "path": "/portfolio/our-properties",
+    "template": "Property search"
+  },
+  {
+    "title": "Developments",
+    "path": "/portfolio/developments",
+    "template": "Content listing"
+  },
+  {
+    "title": "Investors",
+    "path": "/investors",
+    "template": "Section landing"
+  },
+  {
+    "title": "Reports & Filings",
+    "path": "/investors/reports-filings",
+    "template": "Content listing"
+  },
+  {
+    "title": "News & Events",
+    "path": "/investors/news-events",
+    "template": "Content listing"
+  },
+  {
+    "title": "Unit Information",
+    "path": "/investors/unit-information",
+    "template": "Content detail"
+  },
+  {
+    "title": "Governance",
+    "path": "/investors/governance",
+    "template": "Content detail"
+  },
+  {
+    "title": "Analyst Coverage",
+    "path": "/investors/analyst-coverage",
+    "template": "Content detail"
+  },
+  {
+    "title": "Capital Solutions",
+    "path": "/capital-solutions",
+    "template": "Content detail"
+  },
+  {
+    "title": "Search Results",
+    "path": "/search",
+    "template": "Search results"
+  },
+  {
+    "title": "Privacy Policy",
+    "path": "/privacy-policy",
+    "template": "Legal"
+  },
+  {
+    "title": "Terms of Use",
+    "path": "/terms-of-use",
+    "template": "Legal"
+  },
+  {
+    "title": "Accessibility",
+    "path": "/accessibility",
+    "template": "Legal"
+  },
+  {
+    "title": "Glossary",
+    "path": "/glossary",
+    "template": "Glossary"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "homepage": {
+    "title": "Vital Infrastructure"
+  },
+  "contact": {
+    "title": "Contact"
+  },
+  "global": {
+    "siteName": "Vital Infrastructure",
+    "headerNav": [
+      {
+        "label": "About Us",
+        "url": "/about"
+      },
+      {
+        "label": "Portfolio",
+        "url": "/portfolio"
+      },
+      {
+        "label": "Investors",
+        "url": "/investors"
+      },
+      {
+        "label": "Capital Solutions",
+        "url": "/capital-solutions"
+      },
+      {
+        "label": "Contact",
+        "url": "/contact"
+      }
+    ],
+    "footerNav": [
+      {
+        "label": "Privacy Policy",
+        "url": "/privacy-policy"
+      },
+      {
+        "label": "Terms of Use",
+        "url": "/terms-of-use"
+      },
+      {
+        "label": "Accessibility",
+        "url": "/accessibility"
+      },
+      {
+        "label": "Glossary",
+        "url": "/glossary"
+      }
+    ]
+  }
+}
