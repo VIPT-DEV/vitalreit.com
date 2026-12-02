@@ -1,0 +1,283 @@
+// Seeds Strapi with the sitemap's people, leadership groups, properties, pages
+// and placeholder single types, through the REST API. See seed/README.md.
+//
+//   npm run seed                       dry run: prints what would change, writes nothing
+//   npm run seed -- --apply            creates (and publishes) missing entries only
+//   npm run seed -- --apply --update   also overwrites seeded fields that differ (as drafts)
+//   add --remote to allow --apply against anything other than localhost
+
+/* global process, console, fetch, URL -- Node.js script, run directly with node (no build step) */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const cmsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = (...parts) => JSON.parse(fs.readFileSync(path.join(cmsDir, ...parts), 'utf8'));
+const LOCALE = 'en';
+
+// ---------- arguments and environment ----------
+
+const KNOWN_FLAGS = ['--apply', '--update', '--remote', '--help'];
+const flags = new Set(process.argv.slice(2));
+for (const f of flags) if (!KNOWN_FLAGS.includes(f)) fail(`Unknown option ${f}. Options: ${KNOWN_FLAGS.join(' ')}`);
+if (flags.has('--help')) {
+  console.log(fs.readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n').slice(0, 8).join('\n'));
+  process.exit(0);
+}
+const APPLY = flags.has('--apply');
+const UPDATE = flags.has('--update');
+if (UPDATE && !APPLY) fail('--update only works together with --apply. A plain dry run already lists the differences.');
+
+const envFile = path.join(cmsDir, '.env');
+if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
+const BASE_URL = (process.env.SEED_STRAPI_URL || 'http://localhost:1337').replace(/\/+$/, '');
+const TOKEN = process.env.SEED_API_TOKEN;
+if (!TOKEN) fail('SEED_API_TOKEN is not set. Create a token in Strapi (Settings → API Tokens) and add it to cms/.env. See seed/README.md.');
+
+const isLocal = ['localhost', '127.0.0.1', '[::1]'].includes(new URL(BASE_URL).hostname);
+if (APPLY && !isLocal && !flags.has('--remote')) {
+  fail(`${BASE_URL} is not localhost. To write to it, add --remote (and double-check the URL first).`);
+}
+
+// ---------- data, checked against the schemas before anything is sent ----------
+
+const data = {
+  people: readJson('seed', 'data', 'people.json'),
+  groups: readJson('seed', 'data', 'leadership-groups.json'),
+  properties: readJson('seed', 'data', 'properties.json'),
+  pages: readJson('seed', 'data', 'pages.json'),
+  singles: readJson('seed', 'data', 'singles.json'),
+};
+validate(data);
+
+// ---------- run ----------
+
+console.log(`Target: ${BASE_URL}${isLocal ? ' (local)' : ' (REMOTE)'}`);
+console.log(`Mode:   ${APPLY ? (UPDATE ? 'APPLY + UPDATE' : 'APPLY (create missing only)') : 'dry run (nothing is written)'}\n`);
+
+const summary = [];
+try {
+  await run();
+  report();
+} catch (e) {
+  console.error(`\nStopped: ${e.message}`);
+  // Not process.exit(): exiting while fetch connections close crashes Node on Windows.
+  process.exitCode = 1;
+}
+
+async function run() {
+  const peopleIds = await syncCollection({
+    label: 'People', plural: 'people', key: 'slug', fields: ['name', 'slug', 'title'], items: data.people,
+  });
+  await syncCollection({
+    label: 'Leadership groups', plural: 'leadership-groups', key: 'name', fields: ['name', 'order'], items: data.groups,
+    relation: { field: 'members', keyField: 'slug', ids: peopleIds },
+  });
+  await syncCollection({
+    label: 'Properties', plural: 'properties', key: 'slug', fields: ['name', 'slug', 'city', 'region', 'country'], items: data.properties,
+    createDefaults: { stage: 'Completed' },
+  });
+  await syncCollection({
+    label: 'Pages', plural: 'pages', key: 'path', fields: ['title', 'path', 'template'], items: data.pages,
+  });
+  for (const [name, values] of Object.entries(data.singles)) await syncSingle(name, values);
+}
+
+function report() {
+  console.log('\nSummary');
+  for (const line of summary) console.log(`  ${line}`);
+  const differing = summary.reduce((n, l) => n + Number(l.match(/(\d+) differ/)?.[1] ?? 0), 0);
+  if (differing && !UPDATE) {
+    console.log(`\n${differing} existing entries differ from the seed data and were left alone, so edits made in Strapi are kept.`);
+    console.log('To overwrite those fields with the seed data, run again with --apply --update.');
+  }
+  if (UPDATE && differing) console.log('\nUpdated entries were saved as drafts. Review them in the Strapi admin and click Publish.');
+  if (!APPLY) console.log('\nDry run only. Run with --apply to write.');
+}
+
+// ---------- sync helpers ----------
+
+/**
+ * Creates missing entries (published) and reports entries whose seeded fields differ.
+ * With --update, writes the seeded fields of differing entries to their draft.
+ * Returns a map of key → documentId (for relations), including entries created now.
+ */
+async function syncCollection({ label, plural, key, fields, items, relation, createDefaults = {} }) {
+  const query = { fields: [...new Set([key, ...fields])] };
+  if (relation) query.populate = { [relation.field]: { fields: [relation.keyField] } };
+  const existing = new Map((await fetchAll(plural, query)).map((e) => [e[key], e]));
+
+  const ids = new Map([...existing].map(([k, e]) => [k, e.documentId]));
+  let created = 0, unchanged = 0, differ = 0;
+  console.log(label);
+
+  for (const item of items) {
+    const current = existing.get(item[key]);
+    const payload = Object.fromEntries(fields.map((f) => [f, item[f]]));
+    const relKeys = relation ? item[relation.field] : null;
+    const relIds = () => relKeys.map((k) => {
+      const id = relation.ids.get(k);
+      if (!id) throw new Error(`${label} "${item[key]}": ${relation.field} "${k}" does not exist in Strapi yet.`);
+      return id;
+    });
+
+    if (!current) {
+      created++;
+      console.log(`  + ${item[key]}`);
+      if (APPLY) {
+        const body = { ...createDefaults, ...payload };
+        if (relation) body[relation.field] = { set: relIds() };
+        const res = await api('POST', plural, { status: 'published' }, body);
+        ids.set(item[key], res.data.documentId);
+      }
+      continue;
+    }
+
+    const diffs = fields
+      .filter((f) => (current[f] ?? null) !== (item[f] ?? null))
+      .map((f) => `${f}: Strapi has ${JSON.stringify(current[f] ?? null)}, seed has ${JSON.stringify(item[f] ?? null)}`);
+    if (relation) {
+      const have = (current[relation.field] ?? []).map((r) => r[relation.keyField]);
+      if (JSON.stringify(have) !== JSON.stringify(relKeys)) {
+        diffs.push(`${relation.field}: Strapi has [${have.join(', ')}], seed has [${relKeys.join(', ')}]`);
+      }
+    }
+    if (!diffs.length) {
+      unchanged++;
+      continue;
+    }
+    differ++;
+    console.log(`  ~ ${item[key]}${UPDATE ? ' (updating draft)' : ' (left alone)'}`);
+    for (const d of diffs) console.log(`      ${d}`);
+    if (APPLY && UPDATE) {
+      const body = { ...payload };
+      if (relation) body[relation.field] = { set: relIds() };
+      await api('PUT', `${plural}/${current.documentId}`, { status: 'draft' }, body);
+    }
+  }
+
+  const verb = APPLY ? 'created' : 'to create';
+  summary.push(`${label.padEnd(18)} ${created} ${verb}, ${unchanged} unchanged, ${differ} differ${APPLY && UPDATE && differ ? ' (drafts updated)' : ''}`);
+  if (!created && !differ) console.log('  (all unchanged)');
+  return ids;
+}
+
+/** Fills a single type only if it has never been saved. Never overwrites. */
+async function syncSingle(name, values) {
+  const current = await api('GET', name, { status: 'draft' }, undefined, { allow404: true });
+  const label = name[0].toUpperCase() + name.slice(1);
+  console.log(label);
+  if (current?.data) {
+    console.log('  = exists, left alone');
+    summary.push(`${label.padEnd(18)} exists, left alone`);
+    return;
+  }
+  console.log('  + placeholder');
+  if (APPLY) await api('PUT', name, { status: 'published' }, values);
+  summary.push(`${label.padEnd(18)} ${APPLY ? 'created' : 'to create'}`);
+}
+
+// ---------- REST ----------
+
+async function fetchAll(plural, query) {
+  const all = [];
+  for (let page = 1; ; page++) {
+    const res = await api('GET', plural, { ...query, status: 'draft', pagination: { page, pageSize: 100 } });
+    all.push(...res.data);
+    if (page >= (res.meta?.pagination?.pageCount ?? 1)) return all;
+  }
+}
+
+async function api(method, route, query = {}, data, { allow404 = false } = {}) {
+  const url = `${BASE_URL}/api/${route}?${toQuery({ locale: LOCALE, ...query })}`;
+  let res;
+  try {
+    res = await fetch(url, {
+      method,
+      headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
+      body: data === undefined ? undefined : JSON.stringify({ data }),
+    });
+  } catch (e) {
+    throw new Error(`Cannot reach ${BASE_URL} (${e.cause?.code ?? e.message}). Is Strapi running?`, { cause: e });
+  }
+  if (allow404 && res.status === 404) return null;
+  const text = await res.text();
+  if (!res.ok) {
+    const hint = res.status === 401 || res.status === 403 ? ' Check SEED_API_TOKEN: it needs Full access.' : '';
+    throw new Error(`${method} /api/${route} → ${res.status}.${hint}\n${text}`);
+  }
+  return text ? JSON.parse(text) : null;
+}
+
+/** Encodes nested objects and arrays the way Strapi expects (qs "brackets" style). */
+function toQuery(obj, prefix = '') {
+  const parts = [];
+  for (const [k, v] of Object.entries(obj)) {
+    const name = prefix ? `${prefix}[${k}]` : k;
+    if (v === undefined) continue;
+    if (Array.isArray(v)) v.forEach((x, i) => parts.push(`${encodeURIComponent(`${name}[${i}]`)}=${encodeURIComponent(x)}`));
+    else if (v && typeof v === 'object') parts.push(toQuery(v, name));
+    else parts.push(`${encodeURIComponent(name)}=${encodeURIComponent(v)}`);
+  }
+  return parts.filter(Boolean).join('&');
+}
+
+// ---------- validation ----------
+
+function validate({ people, groups, properties, pages }) {
+  const errors = [];
+  const schema = (type) => readJson('src', 'api', type, 'content-types', type, 'schema.json').attributes;
+  const property = schema('property');
+  const page = schema('page');
+  const slugRe = new RegExp(schema('person').slug.regex);
+
+  const EXPECTED_COUNTRIES = { Canada: 46, 'United States': 12, Brazil: 8, Netherlands: 4, Germany: 10, Australia: 25 };
+  const counts = {};
+  for (const p of properties) counts[p.country] = (counts[p.country] ?? 0) + 1;
+  for (const [c, n] of Object.entries(EXPECTED_COUNTRIES)) if (counts[c] !== n) errors.push(`${c}: expected ${n} properties, found ${counts[c] ?? 0}`);
+  for (const c of Object.keys(counts)) if (!property.country.enum.includes(c)) errors.push(`Unknown country "${c}"`);
+
+  const propertySlugRe = new RegExp(property.slug.regex);
+  for (const p of properties) {
+    if (!propertySlugRe.test(p.slug)) errors.push(`Property slug "${p.slug}" is invalid or reserved`);
+    if (!p.name || !p.city) errors.push(`Property "${p.slug}" is missing a name or city`);
+  }
+  dupes(properties.map((p) => p.slug), 'property slug', errors);
+
+  if (people.length !== 16) errors.push(`Expected 16 people, found ${people.length}`);
+  for (const p of people) if (!slugRe.test(p.slug)) errors.push(`Person slug "${p.slug}" is invalid`);
+  dupes(people.map((p) => p.slug), 'person slug', errors);
+
+  const slugs = new Set(people.map((p) => p.slug));
+  const inAGroup = new Set();
+  for (const g of groups) for (const m of g.members) {
+    if (!slugs.has(m)) errors.push(`Group "${g.name}" lists unknown person "${m}"`);
+    inAGroup.add(m);
+  }
+  for (const s of slugs) if (!inAGroup.has(s)) errors.push(`Person "${s}" is not in any group`);
+  dupes(groups.map((g) => g.name), 'group name', errors);
+
+  if (pages.length !== 19) errors.push(`Expected 19 pages, found ${pages.length}`);
+  const pathRe = new RegExp(page.path.regex);
+  for (const p of pages) {
+    if (!pathRe.test(p.path)) errors.push(`Page path "${p.path}" is invalid`);
+    if (!page.template.enum.includes(p.template)) errors.push(`Page "${p.path}" has unknown template "${p.template}"`);
+  }
+  dupes(pages.map((p) => p.path), 'page path', errors);
+
+  if (errors.length) fail(`Seed data failed its checks:\n  - ${errors.join('\n  - ')}`);
+  console.log(`Data checks passed: ${properties.length} properties (${Object.entries(counts).map(([c, n]) => `${c} ${n}`).join(', ')}), ${people.length} people, ${groups.length} groups, ${pages.length} pages.\n`);
+}
+
+function dupes(values, what, errors) {
+  const seen = new Set();
+  for (const v of values) {
+    if (seen.has(v)) errors.push(`Duplicate ${what} "${v}"`);
+    seen.add(v);
+  }
+}
+
+function fail(message) {
+  console.error(message);
+  process.exit(1);
+}
