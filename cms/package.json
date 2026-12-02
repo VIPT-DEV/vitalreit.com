@@ -14,7 +14,8 @@
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p src/admin/tsconfig.json"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p src/admin/tsconfig.json",
+    "seed": "node seed/seed.mjs"
   },
   "dependencies": {
     "@strapi/database": "5.63.0",
