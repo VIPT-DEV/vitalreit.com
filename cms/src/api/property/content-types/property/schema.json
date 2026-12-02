@@ -5,7 +5,7 @@
     "singularName": "property",
     "pluralName": "properties",
     "displayName": "Property",
-    "description": "A property at /portfolio/[slug]. Completed properties appear in Our Properties; all others appear in Developments."
+    "description": "A property at /portfolio/[slug]. Stage \"Completed\" lists it under Our Properties; any other stage under Developments."
   },
   "options": {
     "draftAndPublish": true
@@ -70,7 +70,7 @@
         }
       }
     },
-    "status": {
+    "stage": {
       "type": "enumeration",
       "enum": [
         "Planned",

@@ -14,7 +14,7 @@ Every type has Draft & Publish and Internationalization (i18n) turned on. Text f
 | Global | Single | Site name, header and footer menus, default SEO |
 | Person | Collection | `/about/leadership-board/[slug]` |
 | Leadership Group | Collection | Groups on the Leadership & Trustees page; members are shown in the order set in the group |
-| Property | Collection | `/portfolio/[slug]`. Status "Completed" lists it under Our Properties; any other status under Developments. Slugs `our-properties` and `developments` are reserved. |
+| Property | Collection | `/portfolio/[slug]`. Stage "Completed" lists it under Our Properties; any other stage under Developments. Slugs `our-properties` and `developments` are reserved. |
 | News & Events | Collection | `/investors/news-events/[slug]` |
 | Report / Filing | Collection | `/investors/reports-filings` |
 | Glossary Term | Collection | `/glossary` |

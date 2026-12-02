@@ -979,7 +979,7 @@ export interface ApiPersonPerson extends Struct.CollectionTypeSchema {
 export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
   collectionName: 'properties';
   info: {
-    description: 'A property at /portfolio/[slug]. Completed properties appear in Our Properties; all others appear in Developments.';
+    description: 'A property at /portfolio/[slug]. Stage "Completed" lists it under Our Properties; any other stage under Developments.';
     displayName: 'Property';
     pluralName: 'properties';
     singularName: 'property';
@@ -1063,7 +1063,7 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
-    status: Schema.Attribute.Enumeration<
+    stage: Schema.Attribute.Enumeration<
       ['Planned', 'In development', 'Under construction', 'Completed']
     > &
       Schema.Attribute.Required &
