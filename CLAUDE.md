@@ -1,6 +1,7 @@
 # Working rules (human oversight)
 
 - Work only on a feature branch named `phase-N-<short-name>`. Never commit to `main` or `staging`.
+- Maintenance outside a phase (dependency upgrades, tooling, docs, working rules) goes on a branch named `chore-<short-name>`, one change per branch and per PR. Never mix chore work into a phase branch, or phase work into a chore branch.
 - One phase per branch and per PR. Do not start the next phase until told to.
 - Before writing code, post a short plan (files to create or change, packages to add) and wait for approval.
 - Do not add a dependency that is not named in the plan without asking first.
