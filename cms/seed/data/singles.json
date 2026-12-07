@@ -46,6 +46,127 @@
         "label": "Glossary",
         "url": "/glossary"
       }
+    ],
+    "tagline": "The Proven Partner in Healthcare Infrastructure",
+    "copyright": "Vital Infrastructure Property Trust (formerly Northwest Healthcare Properties REIT)",
+    "newsletter": {
+      "heading": "Investor Quarterly Update",
+      "text": "Subscribe to receive quarterly investor presentations, news and other investor updates from Vital Infrastructure.",
+      "consent": [
+        {
+          "type": "paragraph",
+          "children": [
+            {
+              "type": "text",
+              "text": "By subscribing you consent to receive these communications. You may unsubscribe at any time. "
+            },
+            {
+              "type": "link",
+              "url": "/privacy-policy",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "View our Privacy Policy"
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "buttonLabel": "Subscribe"
+    },
+    "irContact": {
+      "heading": "Contact Investor Relations",
+      "intro": "Questions about financial reporting, investor materials or unitholder information? Our Investor Relations team can help.",
+      "person": "steven-hong",
+      "phone": "+1 905 229-9266"
+    },
+    "supportCards": [
+      {
+        "title": "Looking to lease space?",
+        "text": "Explore leasing opportunities across Vital’s global portfolio. Visit Vital Properties to find the right space and local leasing contacts."
+      },
+      {
+        "title": "Need tenant support?",
+        "text": "For property contacts, building services or leasing support, visit Vital Properties to connect with the right local team."
+      }
     ]
+  },
+  "key-figure": {
+    "assetsUnderManagement": {
+      "value": "$5.6B",
+      "label": "Assets under management"
+    },
+    "propertyCount": {
+      "value": "104",
+      "label": "Income-producing properties"
+    },
+    "grossLeasableArea": {
+      "value": "11.1M",
+      "label": "Sq. ft. of gross leasable area"
+    },
+    "regionalSpread": {
+      "title": "Regional spread",
+      "segments": [
+        {
+          "label": "North America",
+          "percent": 44
+        },
+        {
+          "label": "Brazil",
+          "percent": 29
+        },
+        {
+          "label": "Australia",
+          "percent": 19
+        },
+        {
+          "label": "Europe",
+          "percent": 8
+        }
+      ]
+    },
+    "assetMix": {
+      "title": "Asset mix",
+      "segments": [
+        {
+          "label": "Inpatient facilities",
+          "percent": 59
+        },
+        {
+          "label": "Outpatient facilities",
+          "percent": 39
+        },
+        {
+          "label": "Other",
+          "percent": 2
+        }
+      ]
+    },
+    "regions": [
+      {
+        "region": "Canada",
+        "properties": "46",
+        "grossLeasableArea": "3.0M sq. ft.",
+        "assetsUnderManagement": "$1.1B"
+      },
+      {
+        "region": "USA",
+        "properties": "11",
+        "grossLeasableArea": "0.7M sq. ft.",
+        "assetsUnderManagement": "$0.3B"
+      },
+      {
+        "region": "International",
+        "properties": "47",
+        "grossLeasableArea": "7.5M sq. ft.",
+        "assetsUnderManagement": "$4.2B"
+      }
+    ],
+    "figuresNote": "Selected figures as at June 30, 2026. See Q2 2026 financial results for definitions and disclosures."
   }
 }

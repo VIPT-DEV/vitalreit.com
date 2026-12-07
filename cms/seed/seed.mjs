@@ -2,11 +2,12 @@
 // and placeholder single types, through the REST API. See seed/README.md.
 //
 //   npm run seed                       dry run: prints what would change, writes nothing
-//   npm run seed -- --apply            creates (and publishes) missing entries only
+//   npm run seed -- --apply            creates (and publishes) missing entries, and fills
+//                                      empty fields of existing single types (as drafts)
 //   npm run seed -- --apply --update   also overwrites seeded fields that differ (as drafts)
 //   add --remote to allow --apply against anything other than localhost
 
-/* global process, console, fetch, URL -- Node.js script, run directly with node (no build step) */
+/* global process, console, fetch, URL, structuredClone -- Node.js script, run directly with node (no build step) */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -80,7 +81,14 @@ async function run() {
   await syncCollection({
     label: 'Pages', plural: 'pages', key: 'path', fields: ['title', 'path', 'template'], items: data.pages,
   });
-  for (const [name, values] of Object.entries(data.singles)) await syncSingle(name, values);
+  // The Investor Relations contact names its person by slug; Strapi needs the documentId.
+  const singles = structuredClone(data.singles);
+  const ir = singles.global?.irContact;
+  if (ir?.person) {
+    if (peopleIds.has(ir.person)) ir.person = peopleIds.get(ir.person);
+    else delete ir.person; // dry run on an empty database: the person doesn't exist yet
+  }
+  for (const [name, values] of Object.entries(singles)) await syncSingle(name, values);
 }
 
 function report() {
@@ -92,6 +100,9 @@ function report() {
     console.log('To overwrite those fields with the seed data, run again with --apply --update.');
   }
   if (UPDATE && differing) console.log('\nUpdated entries were saved as drafts. Review them in the Strapi admin and click Publish.');
+  if (APPLY && summary.some((l) => l.includes('filled (draft)'))) {
+    console.log('\nEmpty fields of existing single types were filled as drafts. Review them in the Strapi admin and click Publish.');
+  }
   if (!APPLY) console.log('\nDry run only. Run with --apply to write.');
 }
 
@@ -162,19 +173,33 @@ async function syncCollection({ label, plural, key, fields, items, relation, cre
   return ids;
 }
 
-/** Fills a single type only if it has never been saved. Never overwrites. */
+/**
+ * Creates (and publishes) a single type that has never been saved. If it exists,
+ * fills only the seeded fields that are still empty, as a draft for someone to
+ * review and publish. Never overwrites a field that has content.
+ */
 async function syncSingle(name, values) {
-  const current = await api('GET', name, { status: 'draft' }, undefined, { allow404: true });
-  const label = name[0].toUpperCase() + name.slice(1);
+  // Declared in here, not at the top level: run() starts before later top-level constants exist.
+  const labels = { homepage: 'Homepage', contact: 'Contact', global: 'Global', 'key-figure': 'Key figures' };
+  const isEmpty = (v) => v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0);
+  const current = await api('GET', name, { status: 'draft', populate: '*' }, undefined, { allow404: true });
+  const label = labels[name] ?? name;
   console.log(label);
-  if (current?.data) {
+  if (!current?.data) {
+    console.log('  + placeholder');
+    if (APPLY) await api('PUT', name, { status: 'published' }, values);
+    summary.push(`${label.padEnd(18)} ${APPLY ? 'created' : 'to create'}`);
+    return;
+  }
+  const empty = Object.keys(values).filter((f) => isEmpty(current.data[f]));
+  if (!empty.length) {
     console.log('  = exists, left alone');
     summary.push(`${label.padEnd(18)} exists, left alone`);
     return;
   }
-  console.log('  + placeholder');
-  if (APPLY) await api('PUT', name, { status: 'published' }, values);
-  summary.push(`${label.padEnd(18)} ${APPLY ? 'created' : 'to create'}`);
+  console.log(`  ~ exists; empty fields to fill (as a draft): ${empty.join(', ')}`);
+  if (APPLY) await api('PUT', name, { status: 'draft' }, Object.fromEntries(empty.map((f) => [f, values[f]])));
+  summary.push(`${label.padEnd(18)} exists, ${empty.length} empty field${empty.length === 1 ? '' : 's'} ${APPLY ? 'filled (draft)' : 'to fill'}`);
 }
 
 // ---------- REST ----------
@@ -224,7 +249,7 @@ function toQuery(obj, prefix = '') {
 
 // ---------- validation ----------
 
-function validate({ people, groups, properties, pages }) {
+function validate({ people, groups, properties, pages, singles }) {
   const errors = [];
   const schema = (type) => readJson('src', 'api', type, 'content-types', type, 'schema.json').attributes;
   const property = schema('property');
@@ -264,6 +289,14 @@ function validate({ people, groups, properties, pages }) {
     if (!page.template.enum.includes(p.template)) errors.push(`Page "${p.path}" has unknown template "${p.template}"`);
   }
   dupes(pages.map((p) => p.path), 'page path', errors);
+
+  const irPerson = singles.global?.irContact?.person;
+  if (irPerson && !slugs.has(irPerson)) errors.push(`Global Investor Relations contact lists unknown person "${irPerson}"`);
+  for (const chart of ['regionalSpread', 'assetMix']) {
+    const segments = singles['key-figure']?.[chart]?.segments ?? [];
+    const total = segments.reduce((sum, s) => sum + s.percent, 0);
+    if (segments.length && Math.abs(total - 100) > 0.01) errors.push(`Key figures ${chart}: segments add up to ${total}%, not 100%`);
+  }
 
   if (errors.length) fail(`Seed data failed its checks:\n  - ${errors.join('\n  - ')}`);
   console.log(`Data checks passed: ${properties.length} properties (${Object.entries(counts).map(([c, n]) => `${c} ${n}`).join(', ')}), ${people.length} people, ${groups.length} groups, ${pages.length} pages.\n`);

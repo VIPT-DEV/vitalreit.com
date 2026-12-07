@@ -8,7 +8,7 @@ Loads the sitemap's structure and records into Strapi through its REST API:
 | `data/leadership-groups.json` | 4 groups, members in sitemap order | name |
 | `data/properties.json` | 105 properties (name, slug, city, region, country) | slug |
 | `data/pages.json` | 19 fixed pages (title, path, template; body left empty) | path |
-| `data/singles.json` | Placeholder Homepage, Contact and Global (site name, menus) | — |
+| `data/singles.json` | Placeholder Homepage and Contact; Global (site name, menus, tagline, newsletter text, Investor Relations contact, support cards, copyright); Key figures (wireframe values) | — |
 
 Data is copied exactly as Vital provided it in the sitemap, including spelling. Fix it in Strapi afterwards; the script will not undo those fixes (see below).
 
@@ -19,7 +19,7 @@ Data is copied exactly as Vital provided it in the sitemap, including spelling. 
 - **`--apply` only creates missing entries**, and publishes them. New properties get stage "Completed".
 - **Existing entries are never changed by `--apply`.** If someone has edited a seeded field in Strapi, the script reports the difference and leaves it alone.
 - **`--apply --update`** overwrites the seeded fields of differing entries with the JSON values, **as drafts only**. Someone has to review and click Publish in the admin. Nothing else on the entry (images, descriptions, SEO, unpublished edits) is touched or published.
-- **Single types (Homepage, Contact, Global) are only created if empty**, never overwritten.
+- **Single types (Homepage, Contact, Global, Key figures) are created if they don't exist yet.** If one exists, `--apply` fills only its seeded fields that are still empty, **as a draft** for someone to review and publish. A field with content is never overwritten. The dry run lists the fields it would fill.
 - **Only localhost by default.** `--apply` against any other URL also needs `--remote`.
 - Safe to re-run: a second `--apply` creates nothing.
 
