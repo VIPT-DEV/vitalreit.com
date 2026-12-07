@@ -2,7 +2,7 @@
   "collectionName": "components_sections_downloads",
   "info": {
     "displayName": "Downloads",
-    "icon": "download",
+    "icon": "attachment",
     "description": "Document downloads: an optional highlighted document and titled groups of files."
   },
   "options": {},

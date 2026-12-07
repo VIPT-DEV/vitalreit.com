@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_elements_region_figures",
+  "info": {
+    "displayName": "Region figures",
+    "icon": "globe",
+    "description": "Figures for one region card, e.g. Canada: 46 properties, 3.0M sq. ft., $1.1B."
+  },
+  "options": {},
+  "attributes": {
+    "region": {
+      "type": "string",
+      "required": true
+    },
+    "properties": {
+      "type": "string"
+    },
+    "grossLeasableArea": {
+      "type": "string"
+    },
+    "assetsUnderManagement": {
+      "type": "string"
+    }
+  }
+}

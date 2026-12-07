@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_elements_charts",
+  "info": {
+    "displayName": "Chart",
+    "icon": "chartPie",
+    "description": "A donut chart: a title and its segments. The segment percentages should add up to 100."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "segments": {
+      "type": "component",
+      "component": "elements.chart-segment",
+      "repeatable": true
+    }
+  }
+}
