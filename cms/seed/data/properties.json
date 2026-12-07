@@ -1,0 +1,737 @@
+[
+  {
+    "name": "1095 Carling",
+    "slug": "1095-carling",
+    "city": "Ottawa",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "2350 rue Cohen",
+    "slug": "2350-rue-cohen",
+    "city": "Montréal",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "2924 Taschereau Boulevard",
+    "slug": "2924-taschereau-boulevard",
+    "city": "Longueuil",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "Albany Medical Clinic",
+    "slug": "albany-medical-clinic",
+    "city": "Toronto",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Barrie Primary Care Campus",
+    "slug": "barrie-primary-care-campus",
+    "city": "Barrie",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Bathurst Health Centre",
+    "slug": "bathurst-health-centre",
+    "city": "Toronto",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Cambrian Health Centre I & II",
+    "slug": "cambrian-health-centre-i-and-ii",
+    "city": "Calgary",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "Canamera Medical Centre",
+    "slug": "canamera-medical-centre",
+    "city": "Cambridge",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Centre medical de Pionniers",
+    "slug": "centre-medical-de-pionniers",
+    "city": "Lachenaie",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "CISSS de Lanaudière",
+    "slug": "cisss-de-lanaudiere",
+    "city": "Joliette",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "Clinique bleue",
+    "slug": "clinique-bleue",
+    "city": "Longueuil",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "CLSC Saint Hubert",
+    "slug": "clsc-saint-hubert",
+    "city": "Longueuil",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "CLSC Saint-Romuald",
+    "slug": "clsc-saint-romuald",
+    "city": "Lévis",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "Complexe Medicale de L’Hetriere",
+    "slug": "complexe-medicale-de-l-hetriere",
+    "city": "Saint-Augustin",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "CSSS du Richelieu",
+    "slug": "csss-du-richelieu",
+    "city": "Richelieu",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "Danforth Health Centre",
+    "slug": "danforth-health-centre",
+    "city": "Toronto",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Davisville Medical Dental Centre",
+    "slug": "davisville-medical-dental-centre",
+    "city": "Toronto",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Dundas-Centre Medical",
+    "slug": "dundas-centre-medical",
+    "city": "Whitby",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Fairview Health Centre",
+    "slug": "fairview-health-centre",
+    "city": "Toronto",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Foothills Health Centre",
+    "slug": "foothills-health-centre",
+    "city": "Calgary",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "Guelph Medical Place I",
+    "slug": "guelph-medical-place-i",
+    "city": "Guelph",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Guelph Medical Place II",
+    "slug": "guelph-medical-place-ii",
+    "city": "Guelph",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Hargrave Place",
+    "slug": "hargrave-place",
+    "city": "Winnipeg",
+    "region": "Manitoba",
+    "country": "Canada"
+  },
+  {
+    "name": "Hys Medical Centre",
+    "slug": "hys-medical-centre",
+    "city": "Edmonton",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "Jerry Coughlan Health & Wellness Centre",
+    "slug": "jerry-coughlan-health-and-wellness-centre",
+    "city": "Pickering",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Le Carrefour Medical",
+    "slug": "le-carrefour-medical",
+    "city": "Laval",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "Mira Health Centre",
+    "slug": "mira-health-centre",
+    "city": "Edmonton",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "North York Medical Arts Building",
+    "slug": "north-york-medical-arts-building",
+    "city": "Toronto",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "One Medical Place",
+    "slug": "one-medical-place",
+    "city": "Toronto",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Oxford Health Centre",
+    "slug": "oxford-health-centre",
+    "city": "London",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Polyclinique Val-Bélair",
+    "slug": "polyclinique-val-belair",
+    "city": "Québec City",
+    "region": "Québec",
+    "country": "Canada"
+  },
+  {
+    "name": "Queen Street Medical Centre",
+    "slug": "queen-street-medical-centre",
+    "city": "Spruce Grove",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "Queensway Medical Centre",
+    "slug": "queensway-medical-centre",
+    "city": "Mississauga",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Rockyview Health Centre I",
+    "slug": "rockyview-health-centre-i",
+    "city": "Calgary",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "Rockyview Health Centre II",
+    "slug": "rockyview-health-centre-ii",
+    "city": "Calgary",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "South Peel Medical-Dental Building",
+    "slug": "south-peel-medical-dental-building",
+    "city": "Mississauga",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Springbank Medical Centre",
+    "slug": "springbank-medical-centre",
+    "city": "London",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Sturgeon Medical Centre",
+    "slug": "sturgeon-medical-centre",
+    "city": "St. Albert",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "Sunpark Plaza",
+    "slug": "sunpark-plaza",
+    "city": "Calgary",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "Sunridge Medical Centre",
+    "slug": "sunridge-medical-centre",
+    "city": "Calgary",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "Tawa Medical Centre",
+    "slug": "tawa-medical-centre",
+    "city": "Edmonton",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "Trafalgar Medical Centre",
+    "slug": "trafalgar-medical-centre",
+    "city": "Oakville",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Wentworth Medical Centre",
+    "slug": "wentworth-medical-centre",
+    "city": "Hamilton",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "West Toronto Health Centre",
+    "slug": "west-toronto-health-centre",
+    "city": "Toronto",
+    "region": "Ontario",
+    "country": "Canada"
+  },
+  {
+    "name": "Willow Brook Medical Centre",
+    "slug": "willow-brook-medical-centre",
+    "city": "Airdrie",
+    "region": "Alberta",
+    "country": "Canada"
+  },
+  {
+    "name": "WRHA Downtown West Community HO",
+    "slug": "wrha-downtown-west-community-ho",
+    "city": "Winnipeg",
+    "region": "Manitoba",
+    "country": "Canada"
+  },
+  {
+    "name": "Batavia Medical Campus I",
+    "slug": "batavia-medical-campus-i",
+    "city": "Batavia",
+    "region": "Illinois",
+    "country": "United States"
+  },
+  {
+    "name": "Batavia Medical Campus II",
+    "slug": "batavia-medical-campus-ii",
+    "city": "Batavia",
+    "region": "Illinois",
+    "country": "United States"
+  },
+  {
+    "name": "Beach House Center for Recovery",
+    "slug": "beach-house-center-for-recovery",
+    "city": "Juno Beach",
+    "region": "Florida",
+    "country": "United States"
+  },
+  {
+    "name": "East New York Health Hub",
+    "slug": "east-new-york-health-hub",
+    "city": "Brooklyn",
+    "region": "New York",
+    "country": "United States"
+  },
+  {
+    "name": "Eating Recovery Center",
+    "slug": "eating-recovery-center",
+    "city": "Denver",
+    "region": "Colorado",
+    "country": "United States"
+  },
+  {
+    "name": "Fox Valley Centre For Health",
+    "slug": "fox-valley-centre-for-health",
+    "city": "St. Charles",
+    "region": "Illinois",
+    "country": "United States"
+  },
+  {
+    "name": "Grunow Memorial Medical Center",
+    "slug": "grunow-memorial-medical-center",
+    "city": "Phoenix",
+    "region": "Arizona",
+    "country": "United States"
+  },
+  {
+    "name": "Lutheran Hospital MOB",
+    "slug": "lutheran-hospital-mob",
+    "city": "Fort Wayne",
+    "region": "Indiana",
+    "country": "United States"
+  },
+  {
+    "name": "PrairieCare Medical",
+    "slug": "prairiecare-medical",
+    "city": "Brooklyn Park",
+    "region": "Minnesota",
+    "country": "United States"
+  },
+  {
+    "name": "Salt Creek Surgery Center",
+    "slug": "salt-creek-surgery-center",
+    "city": "Westmont",
+    "region": "Illinois",
+    "country": "United States"
+  },
+  {
+    "name": "Serenity Behavioral Hospital",
+    "slug": "serenity-behavioral-hospital",
+    "city": "Haverhill",
+    "region": "Massachusetts",
+    "country": "United States"
+  },
+  {
+    "name": "Triangle Office Building",
+    "slug": "triangle-office-building",
+    "city": "Chicago",
+    "region": "Illinois",
+    "country": "United States"
+  },
+  {
+    "name": "Hospital Caxias",
+    "slug": "hospital-caxias",
+    "city": "Rio de Janeiro",
+    "region": "Rio de Janeiro",
+    "country": "Brazil"
+  },
+  {
+    "name": "Hospital do Coração do Brasil",
+    "slug": "hospital-do-coracao-do-brasil",
+    "city": "Brasília",
+    "region": "Federal District",
+    "country": "Brazil"
+  },
+  {
+    "name": "Hospital e Maternidade Brasil",
+    "slug": "hospital-e-maternidade-brasil",
+    "city": "São Paulo",
+    "region": "São Paulo",
+    "country": "Brazil"
+  },
+  {
+    "name": "Hospital IFOR",
+    "slug": "hospital-ifor",
+    "city": "São Paulo",
+    "region": "São Paulo",
+    "country": "Brazil"
+  },
+  {
+    "name": "Hospital Sabara",
+    "slug": "hospital-sabara",
+    "city": "São Paulo",
+    "region": "São Paulo",
+    "country": "Brazil"
+  },
+  {
+    "name": "Hospital Santa Helena",
+    "slug": "hospital-santa-helena",
+    "city": "Brasília",
+    "region": "Federal District",
+    "country": "Brazil"
+  },
+  {
+    "name": "Hospital Santa Luzia",
+    "slug": "hospital-santa-luzia",
+    "city": "Brasília",
+    "region": "Federal District",
+    "country": "Brazil"
+  },
+  {
+    "name": "Hospital São Luiz Morumbi",
+    "slug": "hospital-sao-luiz-morumbi",
+    "city": "São Paulo",
+    "region": "São Paulo",
+    "country": "Brazil"
+  },
+  {
+    "name": "Curae MOB - Building V",
+    "slug": "curae-mob-building-v",
+    "city": "Dordrecht",
+    "region": "Zuid-Holland",
+    "country": "Netherlands"
+  },
+  {
+    "name": "Curae MOB - Building W",
+    "slug": "curae-mob-building-w",
+    "city": "Dordrecht",
+    "region": "Zuid-Holland",
+    "country": "Netherlands"
+  },
+  {
+    "name": "Curae MOB - Building X",
+    "slug": "curae-mob-building-x",
+    "city": "Dordrecht",
+    "region": "Zuid-Holland",
+    "country": "Netherlands"
+  },
+  {
+    "name": "Curae MOB - Building Y",
+    "slug": "curae-mob-building-y",
+    "city": "Dordrecht",
+    "region": "Zuid-Holland",
+    "country": "Netherlands"
+  },
+  {
+    "name": "AMEOS Bad Salzuflen",
+    "slug": "ameos-bad-salzuflen",
+    "city": "Bad Salzuflen",
+    "region": "Nordrhein-Westfalen",
+    "country": "Germany"
+  },
+  {
+    "name": "AMEOS Ratzeburg",
+    "slug": "ameos-ratzeburg",
+    "city": "Ratzeburg",
+    "region": "Schleswig-Holstein",
+    "country": "Germany"
+  },
+  {
+    "name": "MEDIAN Bad Kissingen",
+    "slug": "median-bad-kissingen",
+    "city": "Bad Kissingen",
+    "region": "Bayern",
+    "country": "Germany"
+  },
+  {
+    "name": "MEDIAN Bad Rothenfelde",
+    "slug": "median-bad-rothenfelde",
+    "city": "Bad Rothenfelde",
+    "region": "Lower Saxony",
+    "country": "Germany"
+  },
+  {
+    "name": "MEDIAN Bad Wildungen",
+    "slug": "median-bad-wildungen",
+    "city": "Bad Wildungen",
+    "region": "Hessen",
+    "country": "Germany"
+  },
+  {
+    "name": "MEDIAN Bernkastel & Moselhohe",
+    "slug": "median-bernkastel-and-moselhohe",
+    "city": "Bernkastel-Kues",
+    "region": "Rheinland-Pfalz",
+    "country": "Germany"
+  },
+  {
+    "name": "MEDIAN Kliniken Wied",
+    "slug": "median-kliniken-wied",
+    "city": "Wied",
+    "region": "Rheinland-Pfalz",
+    "country": "Germany"
+  },
+  {
+    "name": "MEDIAN Reha-Zentrum",
+    "slug": "median-reha-zentrum",
+    "city": "Graal-Müritz",
+    "region": "Mecklenburg-Vorpommern",
+    "country": "Germany"
+  },
+  {
+    "name": "MEDIAN Tannenhof",
+    "slug": "median-tannenhof",
+    "city": "Graal-Müritz",
+    "region": "Mecklenburg-Vorpommern",
+    "country": "Germany"
+  },
+  {
+    "name": "Median Wilhelmshaven",
+    "slug": "median-wilhelmshaven",
+    "city": "Wilhelmshaven",
+    "region": "Lower Saxony",
+    "country": "Germany"
+  },
+  {
+    "name": "Alfred Centre",
+    "slug": "alfred-centre",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "ARCBS Headquarters",
+    "slug": "arcbs-headquarters",
+    "city": "Brisbane",
+    "region": "Queensland",
+    "country": "Australia"
+  },
+  {
+    "name": "Brisbane Private Hospital",
+    "slug": "brisbane-private-hospital",
+    "city": "Brisbane",
+    "region": "Queensland",
+    "country": "Australia"
+  },
+  {
+    "name": "Burnet Tower",
+    "slug": "burnet-tower",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "Darwin Private Hospital",
+    "slug": "darwin-private-hospital",
+    "city": "Darwin",
+    "region": "Northern Territory",
+    "country": "Australia"
+  },
+  {
+    "name": "Epworth Elim",
+    "slug": "epworth-elim",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "Epworth Freemasons Private Hospital & Medical Clinic (Victoria Parade)",
+    "slug": "epworth-freemasons-private-hospital-and-medical-clinic-victoria-parade",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "Epworth Freemasons Private Hospital (Clarendon Street)",
+    "slug": "epworth-freemasons-private-hospital-clarendon-street",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "Epworth Geelong",
+    "slug": "epworth-geelong",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "Frankston Public Surgical Centre",
+    "slug": "frankston-public-surgical-centre",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "Frankston Specialist Centre",
+    "slug": "frankston-specialist-centre",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "Griffith Rehabilitation Hospital",
+    "slug": "griffith-rehabilitation-hospital",
+    "city": "Adelaide",
+    "region": "South Australia",
+    "country": "Australia"
+  },
+  {
+    "name": "Hunter Valley Private Hospital",
+    "slug": "hunter-valley-private-hospital",
+    "city": "Newcastle",
+    "region": "New South Wales",
+    "country": "Australia"
+  },
+  {
+    "name": "John Fawkner Private Hospital",
+    "slug": "john-fawkner-private-hospital",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "Lady Davidson Private Hospital",
+    "slug": "lady-davidson-private-hospital",
+    "city": "Sydney",
+    "region": "New South Wales",
+    "country": "Australia"
+  },
+  {
+    "name": "Newcastle Private Hospital",
+    "slug": "newcastle-private-hospital",
+    "city": "Newcastle",
+    "region": "New South Wales",
+    "country": "Australia"
+  },
+  {
+    "name": "Norwest Private Hospital",
+    "slug": "norwest-private-hospital",
+    "city": "Sydney",
+    "region": "New South Wales",
+    "country": "Australia"
+  },
+  {
+    "name": "Peninsula Private Hospital",
+    "slug": "peninsula-private-hospital",
+    "city": "Brisbane",
+    "region": "Queensland",
+    "country": "Australia"
+  },
+  {
+    "name": "St. John of God Berwick Hospital",
+    "slug": "st-john-of-god-berwick-hospital",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "St. John of God Berwick Specialist Centre",
+    "slug": "st-john-of-god-berwick-specialist-centre",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "The Hills Private Hospital",
+    "slug": "the-hills-private-hospital",
+    "city": "Sydney",
+    "region": "New South Wales",
+    "country": "Australia"
+  },
+  {
+    "name": "The Melbourne Clinic",
+    "slug": "the-melbourne-clinic",
+    "city": "Melbourne",
+    "region": "Victoria",
+    "country": "Australia"
+  },
+  {
+    "name": "The Sydney Clinic",
+    "slug": "the-sydney-clinic",
+    "city": "Sydney",
+    "region": "New South Wales",
+    "country": "Australia"
+  },
+  {
+    "name": "Waratah Private Hospital",
+    "slug": "waratah-private-hospital",
+    "city": "Sydney",
+    "region": "New South Wales",
+    "country": "Australia"
+  },
+  {
+    "name": "Westmead Rehabilitation Hospital",
+    "slug": "westmead-rehabilitation-hospital",
+    "city": "Sydney",
+    "region": "New South Wales",
+    "country": "Australia"
+  }
+]
