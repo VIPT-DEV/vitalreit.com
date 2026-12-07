@@ -8,9 +8,9 @@ Every type has Draft & Publish and Internationalization (i18n) turned on. Text f
 
 | Type | Kind | Used for |
 | --- | --- | --- |
-| Page | Collection | Every fixed URL except `/` and `/contact`, found by its `path` (e.g. `/investors/governance`). On listing pages it holds the title, intro and SEO; the site adds the list. |
-| Homepage | Single | `/` |
-| Contact | Single | `/contact` |
+| Page | Collection | Every fixed URL except `/` and `/contact`, found by its `path` (e.g. `/investors/governance`). Built from sections (see below). Its `template` says what data the page shows besides its sections: **Sections** (none), Leadership, Property search, News listing, Reports and filings, Glossary, Legal, Search results. `lastUpdated` is the "Current as of" date on legal pages; `intro` is the short summary used in search results. |
+| Homepage | Single | `/`, built from sections |
+| Contact | Single | `/contact`, built from sections |
 | Global | Single | Site name, header and footer menus, default SEO |
 | Person | Collection | `/about/leadership-board/[slug]` |
 | Leadership Group | Collection | Groups on the Leadership & Trustees page; members are shown in the order set in the group |
@@ -18,14 +18,37 @@ Every type has Draft & Publish and Internationalization (i18n) turned on. Text f
 | News & Events | Collection | `/investors/news-events/[slug]` |
 | Report / Filing | Collection | `/investors/reports-filings` |
 | Glossary Term | Collection | `/glossary` |
+| Healthcare Partner | Collection | Logos in logo walls (name, logo, website). Entered once, picked on any page. |
 
 | Component | Used for |
 | --- | --- |
 | `shared.seo` | Meta title, description, share image, noindex |
-| `shared.link` | One menu link (label, URL, open in new tab) |
-| `blocks.rich-text` | Placeholder page block until the wireframes define the real blocks |
+| `shared.link` | One link (label, URL, open in new tab), in menus and sections |
 
 Slugs and page paths must be lowercase letters, numbers and hyphens. Strapi only enforces this when an entry is published, so drafts can be saved while they are being fixed.
+
+### Page sections
+
+Page, Homepage and Contact have a `sections` field: staff add sections from a menu, fill them in and drag them into order. Each section matches a block in the wireframes.
+
+| Section | What it is | Wireframe examples |
+| --- | --- | --- |
+| Hero | Heading, intro, image, a link, optional quick-link cards | Top of most pages; homepage quick links |
+| Card grid | Cards in one of three layouts: Cards, Columns beside heading, List | ESG "Applied across the portfolio", Investor resources, "Why invest" |
+| List with image | A list of items beside one image | About "Our focus", Portfolio "Located where care connects" |
+| Featured items | Image + title + text rows or a carousel; items can point at a property. Source "Properties in development" lists every property not yet Completed | Featured properties, Developments, Partnership in action |
+| Latest news | The newest news items | Homepage, Investors |
+| Downloads | An optional highlighted document plus titled groups of files or links | ESG reports and policies, Governance |
+| FAQ | Questions and answers | About, Investors, Unit information |
+| Call to action | Heading, text, button; Plain or Boxed | Careers banner, Legacy SEDAR filings |
+| Logo wall | Chosen Healthcare Partners, in the order picked | Portfolio, Healthcare Partners |
+| Rich text | Free text | Legal pages |
+
+Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item). More sections arrive in Phases 3b and 3c (key figures and charts, Investor Relations contact, forms, map, tables, analysts, events).
+
+### Database migrations
+
+`database/migrations/*.js` run once per database when Strapi starts (locally and on Strapi Cloud), before the schema is synced, and are recorded in the `strapi_migrations` table. Use one when a schema change would leave existing entries invalid, e.g. renamed dropdown values. `2026.12.07T00.00.00.page-templates-from-wireframes.js` moves pages from the sitemap templates to the ones above.
 
 # 🚀 Getting started with Strapi
 

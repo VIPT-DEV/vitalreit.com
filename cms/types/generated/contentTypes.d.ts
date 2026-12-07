@@ -483,7 +483,7 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
 export interface ApiContactContact extends Struct.SingleTypeSchema {
   collectionName: 'contacts';
   info: {
-    description: 'The contact page at /contact. Form fields wait for the wireframes.';
+    description: 'The contact page at /contact. The form and map sections are added in Phase 3b.';
     displayName: 'Contact';
     pluralName: 'contacts';
     singularName: 'contact';
@@ -512,6 +512,25 @@ export interface ApiContactContact extends Struct.SingleTypeSchema {
       'api::contact.contact'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    sections: Schema.Attribute.DynamicZone<
+      [
+        'sections.hero',
+        'sections.card-grid',
+        'sections.media-list',
+        'sections.featured',
+        'sections.latest-news',
+        'sections.downloads',
+        'sections.faq',
+        'sections.cta',
+        'sections.logo-wall',
+        'sections.rich-text',
+      ]
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -649,12 +668,6 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
     };
   };
   attributes: {
-    body: Schema.Attribute.DynamicZone<['blocks.rich-text']> &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -664,6 +677,25 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
       'api::homepage.homepage'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    sections: Schema.Attribute.DynamicZone<
+      [
+        'sections.hero',
+        'sections.card-grid',
+        'sections.media-list',
+        'sections.featured',
+        'sections.latest-news',
+        'sections.downloads',
+        'sections.faq',
+        'sections.cta',
+        'sections.logo-wall',
+        'sections.rich-text',
+      ]
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -828,7 +860,7 @@ export interface ApiNewsEventNewsEvent extends Struct.CollectionTypeSchema {
 export interface ApiPagePage extends Struct.CollectionTypeSchema {
   collectionName: 'pages';
   info: {
-    description: 'Any fixed page except the homepage and contact page. On listing pages (e.g. News & Events) this holds the title, intro and SEO; the site adds the list.';
+    description: 'Any fixed page except the homepage and contact page. Build it from sections. Pages with a data template (e.g. News listing) show their data, with any sections around it.';
     displayName: 'Page';
     pluralName: 'pages';
     singularName: 'page';
@@ -842,16 +874,16 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
-    body: Schema.Attribute.DynamicZone<['blocks.rich-text']> &
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    intro: Schema.Attribute.Text &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
         };
       }>;
-    createdAt: Schema.Attribute.DateTime;
-    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
-      Schema.Attribute.Private;
-    intro: Schema.Attribute.Text &
+    lastUpdated: Schema.Attribute.Date &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
@@ -868,6 +900,25 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         };
       }>;
     publishedAt: Schema.Attribute.DateTime;
+    sections: Schema.Attribute.DynamicZone<
+      [
+        'sections.hero',
+        'sections.card-grid',
+        'sections.media-list',
+        'sections.featured',
+        'sections.latest-news',
+        'sections.downloads',
+        'sections.faq',
+        'sections.cta',
+        'sections.logo-wall',
+        'sections.rich-text',
+      ]
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     seo: Schema.Attribute.Component<'shared.seo', false> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -876,12 +927,13 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
       }>;
     template: Schema.Attribute.Enumeration<
       [
-        'Section landing',
-        'Content listing',
+        'Sections',
+        'Leadership',
         'Property search',
-        'Content detail',
-        'Legal',
+        'News listing',
+        'Reports and filings',
         'Glossary',
+        'Legal',
         'Search results',
       ]
     > &
@@ -891,7 +943,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
           localized: false;
         };
       }> &
-      Schema.Attribute.DefaultTo<'Content detail'>;
+      Schema.Attribute.DefaultTo<'Sections'>;
     title: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -902,6 +954,57 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPartnerPartner extends Struct.CollectionTypeSchema {
+  collectionName: 'partners';
+  info: {
+    description: 'A partner organization whose logo appears in logo walls. Enter once, reuse on any page.';
+    displayName: 'Healthcare Partner';
+    pluralName: 'partners';
+    singularName: 'partner';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::partner.partner'
+    >;
+    logo: Schema.Attribute.Media<'images'> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    website: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
   };
 }
 
@@ -1702,6 +1805,7 @@ declare module '@strapi/strapi' {
       'api::leadership-group.leadership-group': ApiLeadershipGroupLeadershipGroup;
       'api::news-event.news-event': ApiNewsEventNewsEvent;
       'api::page.page': ApiPagePage;
+      'api::partner.partner': ApiPartnerPartner;
       'api::person.person': ApiPersonPerson;
       'api::property.property': ApiPropertyProperty;
       'api::report-filing.report-filing': ApiReportFilingReportFiling;

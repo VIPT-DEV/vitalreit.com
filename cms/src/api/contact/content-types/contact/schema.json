@@ -5,7 +5,7 @@
     "singularName": "contact",
     "pluralName": "contacts",
     "displayName": "Contact",
-    "description": "The contact page at /contact. Form fields wait for the wireframes."
+    "description": "The contact page at /contact. The form and map sections are added in Phase 3b."
   },
   "options": {
     "draftAndPublish": true
@@ -27,6 +27,26 @@
     },
     "intro": {
       "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero",
+        "sections.card-grid",
+        "sections.media-list",
+        "sections.featured",
+        "sections.latest-news",
+        "sections.downloads",
+        "sections.faq",
+        "sections.cta",
+        "sections.logo-wall",
+        "sections.rich-text"
+      ],
       "pluginOptions": {
         "i18n": {
           "localized": true
