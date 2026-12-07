@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_sections_ctas",
+  "info": {
+    "displayName": "Call to action",
+    "icon": "cursor",
+    "description": "A heading, short text and a button. Boxed puts it on a shaded panel."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "style": {
+      "type": "enumeration",
+      "enum": [
+        "Plain",
+        "Boxed"
+      ],
+      "default": "Plain",
+      "required": true
+    }
+  }
+}

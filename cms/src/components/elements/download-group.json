@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_elements_download_groups",
+  "info": {
+    "displayName": "Download group",
+    "icon": "folder",
+    "description": "A titled list of downloads."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string"
+    },
+    "items": {
+      "type": "component",
+      "component": "elements.download",
+      "repeatable": true
+    }
+  }
+}

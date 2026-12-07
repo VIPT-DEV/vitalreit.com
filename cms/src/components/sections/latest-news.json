@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_sections_latest_news",
+  "info": {
+    "displayName": "Latest news",
+    "icon": "bell",
+    "description": "The most recent news items, newest first."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "count": {
+      "type": "integer",
+      "default": 5,
+      "min": 1,
+      "max": 12,
+      "required": true
+    }
+  }
+}
