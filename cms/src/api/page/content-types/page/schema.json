@@ -5,7 +5,7 @@
     "singularName": "page",
     "pluralName": "pages",
     "displayName": "Page",
-    "description": "Any fixed page except the homepage and contact page. On listing pages (e.g. News & Events) this holds the title, intro and SEO; the site adds the list."
+    "description": "Any fixed page except the homepage and contact page. Build it from sections. Pages with a data template (e.g. News listing) show their data, with any sections around it."
   },
   "options": {
     "draftAndPublish": true
@@ -39,16 +39,17 @@
     "template": {
       "type": "enumeration",
       "enum": [
-        "Section landing",
-        "Content listing",
+        "Sections",
+        "Leadership",
         "Property search",
-        "Content detail",
-        "Legal",
+        "News listing",
+        "Reports and filings",
         "Glossary",
+        "Legal",
         "Search results"
       ],
       "required": true,
-      "default": "Content detail",
+      "default": "Sections",
       "pluginOptions": {
         "i18n": {
           "localized": false
@@ -63,10 +64,27 @@
         }
       }
     },
-    "body": {
+    "lastUpdated": {
+      "type": "date",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "sections": {
       "type": "dynamiczone",
       "components": [
-        "blocks.rich-text"
+        "sections.hero",
+        "sections.card-grid",
+        "sections.media-list",
+        "sections.featured",
+        "sections.latest-news",
+        "sections.downloads",
+        "sections.faq",
+        "sections.cta",
+        "sections.logo-wall",
+        "sections.rich-text"
       ],
       "pluginOptions": {
         "i18n": {

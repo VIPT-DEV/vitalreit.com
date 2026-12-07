@@ -25,10 +25,19 @@
         }
       }
     },
-    "body": {
+    "sections": {
       "type": "dynamiczone",
       "components": [
-        "blocks.rich-text"
+        "sections.hero",
+        "sections.card-grid",
+        "sections.media-list",
+        "sections.featured",
+        "sections.latest-news",
+        "sections.downloads",
+        "sections.faq",
+        "sections.cta",
+        "sections.logo-wall",
+        "sections.rich-text"
       ],
       "pluginOptions": {
         "i18n": {

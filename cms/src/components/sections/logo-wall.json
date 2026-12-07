@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_logo_walls",
+  "info": {
+    "displayName": "Logo wall",
+    "icon": "grid",
+    "description": "Logos of chosen Healthcare Partners, in the order picked."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "partners": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::partner.partner"
+    }
+  }
+}

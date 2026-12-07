@@ -1,0 +1,34 @@
+{
+  "collectionName": "components_sections_media_lists",
+  "info": {
+    "displayName": "List with image",
+    "icon": "layout",
+    "description": "A heading and a list of items beside one image."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "items": {
+      "type": "component",
+      "component": "elements.card",
+      "repeatable": true
+    }
+  }
+}

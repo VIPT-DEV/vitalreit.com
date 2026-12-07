@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_elements_document_highlights",
+  "info": {
+    "displayName": "Highlighted document",
+    "icon": "file",
+    "description": "One featured document, e.g. the latest sustainability report, with optional other language editions."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text"
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files"
+      ]
+    },
+    "url": {
+      "type": "string"
+    },
+    "otherEditions": {
+      "type": "component",
+      "component": "elements.download",
+      "repeatable": true
+    }
+  }
+}

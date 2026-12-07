@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_sections_card_grids",
+  "info": {
+    "displayName": "Card grid",
+    "icon": "apps",
+    "description": "Cards with a heading. Layout: Cards (boxes in a row), Columns beside heading, or List (stacked rows)."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "Cards",
+        "Columns beside heading",
+        "List"
+      ],
+      "default": "Cards",
+      "required": true
+    },
+    "cards": {
+      "type": "component",
+      "component": "elements.card",
+      "repeatable": true
+    }
+  }
+}

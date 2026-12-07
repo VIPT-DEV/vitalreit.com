@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_downloads",
+  "info": {
+    "displayName": "Downloads",
+    "icon": "download",
+    "description": "Document downloads: an optional highlighted document and titled groups of files."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "highlight": {
+      "type": "component",
+      "component": "elements.document-highlight",
+      "repeatable": false
+    },
+    "groups": {
+      "type": "component",
+      "component": "elements.download-group",
+      "repeatable": true
+    }
+  }
+}

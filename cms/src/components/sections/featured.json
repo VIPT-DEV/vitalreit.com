@@ -1,0 +1,45 @@
+{
+  "collectionName": "components_sections_featureds",
+  "info": {
+    "displayName": "Featured items",
+    "icon": "star",
+    "description": "Featured properties, projects or stories. Source \"Properties in development\" lists every property whose stage is not Completed, and ignores the items below."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "layout": {
+      "type": "enumeration",
+      "enum": [
+        "Rows",
+        "Carousel"
+      ],
+      "default": "Rows",
+      "required": true
+    },
+    "source": {
+      "type": "enumeration",
+      "enum": [
+        "Chosen items",
+        "Properties in development"
+      ],
+      "default": "Chosen items",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "component": "elements.feature-item",
+      "repeatable": true
+    }
+  }
+}

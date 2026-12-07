@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_elements_downloads",
+  "info": {
+    "displayName": "Download",
+    "icon": "download",
+    "description": "A downloadable file, or a URL if the document lives elsewhere."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "files",
+        "images"
+      ]
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}
