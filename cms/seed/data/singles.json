@@ -3,7 +3,29 @@
     "title": "Vital Infrastructure"
   },
   "contact": {
-    "title": "Contact"
+    "title": "Contact",
+    "sections": [
+      {
+        "__component": "sections.contact-form",
+        "heading": "Get in touch",
+        "intro": "Our teams around the world are here to help investors, partners and visitors reach the right Vital contact.",
+        "buttonLabel": "Send message",
+        "successMessage": "Thank you. Your message has been sent and the right team will be in touch."
+      },
+      {
+        "__component": "sections.site-block",
+        "block": "Investor Relations contact"
+      },
+      {
+        "__component": "sections.map",
+        "heading": "Head office",
+        "address": "145 King Street West, Suite 600,\nToronto, Ontario, M5H 1J8",
+        "phone": "416-366-2000",
+        "latitude": 43.6481,
+        "longitude": -79.3832,
+        "zoom": 15
+      }
+    ]
   },
   "global": {
     "siteName": "Vital Infrastructure",
@@ -21,8 +43,8 @@
         "url": "/investors"
       },
       {
-        "label": "Capital Solutions",
-        "url": "/capital-solutions"
+        "label": "Healthcare Partners",
+        "url": "/healthcare-partners"
       },
       {
         "label": "Contact",
@@ -41,10 +63,6 @@
       {
         "label": "Accessibility",
         "url": "/accessibility"
-      },
-      {
-        "label": "Glossary",
-        "url": "/glossary"
       }
     ],
     "tagline": "The Proven Partner in Healthcare Infrastructure",
@@ -94,7 +112,11 @@
         "title": "Need tenant support?",
         "text": "For property contacts, building services or leasing support, visit Vital Properties to connect with the right local team."
       }
-    ]
+    ],
+    "supplementalSchedule": {
+      "label": "View latest supplemental schedule",
+      "url": "/investors/reports-filings"
+    }
   },
   "key-figure": {
     "assetsUnderManagement": {
