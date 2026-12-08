@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_article_medias",
+  "info": {
+    "displayName": "Image or video",
+    "icon": "picture",
+    "description": "An image or video file, or a video link (YouTube, Vimeo), with an optional caption. Use either the file or the link."
+  },
+  "options": {},
+  "attributes": {
+    "file": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images",
+        "videos"
+      ]
+    },
+    "videoUrl": {
+      "type": "string"
+    },
+    "caption": {
+      "type": "string"
+    }
+  }
+}

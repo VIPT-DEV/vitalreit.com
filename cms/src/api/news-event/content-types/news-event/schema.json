@@ -5,7 +5,7 @@
     "singularName": "news-event",
     "pluralName": "news-events",
     "displayName": "News & Events",
-    "description": "A news release, company update or investor event at /investors/news-events/[slug]."
+    "description": "A press release or company update at /investors/news-events/[slug]. Investor events (calls, conferences) are in Investor Event."
   },
   "options": {
     "draftAndPublish": true
@@ -48,25 +48,21 @@
     "type": {
       "type": "enumeration",
       "enum": [
-        "News release",
-        "Company update",
-        "Event"
+        "Press release",
+        "Company update"
       ],
       "required": true,
-      "default": "News release",
+      "default": "Press release",
       "pluginOptions": {
         "i18n": {
           "localized": false
         }
       }
     },
-    "eventDate": {
-      "type": "datetime",
-      "pluginOptions": {
-        "i18n": {
-          "localized": false
-        }
-      }
+    "topic": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::news-topic.news-topic"
     },
     "summary": {
       "type": "text",
@@ -76,8 +72,26 @@
         }
       }
     },
+    "heroImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "body": {
-      "type": "blocks",
+      "type": "dynamiczone",
+      "components": [
+        "article.text",
+        "article.media",
+        "article.quote",
+        "article.callout"
+      ],
       "pluginOptions": {
         "i18n": {
           "localized": true
