@@ -483,7 +483,7 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
 export interface ApiContactContact extends Struct.SingleTypeSchema {
   collectionName: 'contacts';
   info: {
-    description: 'The contact page at /contact. The form and map sections are added in Phase 3b.';
+    description: 'The contact page at /contact, built from sections (form, map, Investor Relations contact).';
     displayName: 'Contact';
     pluralName: 'contacts';
     singularName: 'contact';
@@ -526,6 +526,8 @@ export interface ApiContactContact extends Struct.SingleTypeSchema {
         'sections.rich-text',
         'sections.key-figures',
         'sections.site-block',
+        'sections.contact-form',
+        'sections.map',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -625,6 +627,12 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
         };
       }>;
     socialLinks: Schema.Attribute.Component<'elements.social-link', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    supplementalSchedule: Schema.Attribute.Component<'shared.link', false> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
@@ -735,6 +743,8 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
         'sections.rich-text',
         'sections.key-figures',
         'sections.site-block',
+        'sections.contact-form',
+        'sections.map',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -1034,6 +1044,8 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'sections.rich-text',
         'sections.key-figures',
         'sections.site-block',
+        'sections.contact-form',
+        'sections.map',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -1224,6 +1236,12 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
     };
   };
   attributes: {
+    address: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     city: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -1256,6 +1274,18 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
+    grossLeasableArea: Schema.Attribute.Integer &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
     images: Schema.Attribute.Media<'images', true> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -1267,11 +1297,31 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::property.property'
     >;
+    locationDetails: Schema.Attribute.Component<'elements.detail-row', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     name: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
+        };
+      }>;
+    overviewImage: Schema.Attribute.Media<'images'> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    propertyType: Schema.Attribute.Enumeration<
+      ['Inpatient facility', 'Outpatient facility', 'Other']
+    > &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
         };
       }>;
     publishedAt: Schema.Attribute.DateTime;
@@ -1304,6 +1354,12 @@ export interface ApiPropertyProperty extends Struct.CollectionTypeSchema {
         };
       }> &
       Schema.Attribute.DefaultTo<'Completed'>;
+    supplementalSchedule: Schema.Attribute.Component<'shared.link', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;

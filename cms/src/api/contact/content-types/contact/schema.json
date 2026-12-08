@@ -5,7 +5,7 @@
     "singularName": "contact",
     "pluralName": "contacts",
     "displayName": "Contact",
-    "description": "The contact page at /contact. The form and map sections are added in Phase 3b."
+    "description": "The contact page at /contact, built from sections (form, map, Investor Relations contact)."
   },
   "options": {
     "draftAndPublish": true
@@ -47,7 +47,9 @@
         "sections.logo-wall",
         "sections.rich-text",
         "sections.key-figures",
-        "sections.site-block"
+        "sections.site-block",
+        "sections.contact-form",
+        "sections.map"
       ],
       "pluginOptions": {
         "i18n": {

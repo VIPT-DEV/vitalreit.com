@@ -111,6 +111,16 @@
         }
       }
     },
+    "supplementalSchedule": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
     "defaultSeo": {
       "type": "component",
       "component": "shared.seo",

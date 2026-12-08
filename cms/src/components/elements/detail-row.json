@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_elements_detail_rows",
+  "info": {
+    "displayName": "Detail row",
+    "icon": "bulletList",
+    "description": "One row of a details table: a label and its value, e.g. \"Transit Access\" and \"Bus and public transit\"."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

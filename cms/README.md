@@ -10,12 +10,12 @@ Every type has Draft & Publish and Internationalization (i18n) turned on. Text f
 | --- | --- | --- |
 | Page | Collection | Every fixed URL except `/` and `/contact`, found by its `path` (e.g. `/investors/governance`). Built from sections (see below). Its `template` says what data the page shows besides its sections: **Sections** (none), Leadership, Property search, News listing, Reports and filings, Glossary, Legal, Search results. `lastUpdated` is the "Current as of" date on legal pages; `intro` is the short summary used in search results. |
 | Homepage | Single | `/`, built from sections |
-| Contact | Single | `/contact`, built from sections |
-| Global | Single | Site name; header, footer (legal) and external menus; tagline; social links; copyright line; the newsletter sign-up text; two shared blocks used by the "Site-wide block" section (Investor Relations contact, leasing and tenant support cards); default SEO |
+| Contact | Single | `/contact`, built from sections (contact form, Investor Relations contact, map) |
+| Global | Single | Site name; header, footer (legal) and external menus; tagline; social links; copyright line; the newsletter sign-up text; two shared blocks used by the "Site-wide block" section (Investor Relations contact, leasing and tenant support cards); the default "View latest supplemental schedule" link for property pages; default SEO |
 | Key figures | Single | Headline stats (AUM, property count, gross leasable area), the two donut charts (segments must add up to 100%), the region cards and the "figures as at" note in the footer. Update once a quarter; every page showing them updates together. |
 | Person | Collection | `/about/leadership-board/[slug]`; includes a LinkedIn URL |
 | Leadership Group | Collection | Groups on the Leadership & Trustees page; members are shown in the order set in the group |
-| Property | Collection | `/portfolio/[slug]`. Stage "Completed" lists it under Our Properties; any other stage under Developments. Slugs `our-properties` and `developments` are reserved. |
+| Property | Collection | `/portfolio/[slug]`. Stage "Completed" lists it under Our Properties; any other stage under Developments. Slugs `our-properties` and `developments` are reserved. Details page: property type (used by the listing filter), address, gross leasable area in sq. ft. (a whole number; the site formats it), overview text (`description`) and image, the carousel (`images`), "Location & Connectivity" rows, and its own supplemental schedule link (falls back to the one in Global when empty). |
 | News & Events | Collection | `/investors/news-events/[slug]` |
 | Report / Filing | Collection | `/investors/reports-filings` |
 | Glossary Term | Collection | `/glossary` |
@@ -46,12 +46,14 @@ Page, Homepage and Contact have a `sections` field: staff add sections from a me
 | Rich text | Free text | Legal pages |
 | Key figures | Stats and charts from the Key figures type; tick which to show | Homepage, About, Portfolio, Investors |
 | Site-wide block | One shared block from Global: Investor Relations contact, or Leasing and tenant support | Investors pages, Contact, homepage |
+| Contact form | "Get in touch" heading, intro, image beside the form, button text, thank-you message. The fields are fixed; where messages go is set on the website, not in Strapi | Contact |
+| Map | A Google map marking one office: heading, address, phone, latitude/longitude (right-click the spot in Google Maps to copy them), zoom | Contact head office |
 
-Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item, stat, chart, region figures, social link, newsletter, contact card). More sections arrive in Phases 3c and 3d (form, map, tables, analysts, events).
+Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item, stat, chart, region figures, social link, newsletter, contact card, detail row). More sections arrive in Phase 3d (tables, analysts, events).
 
 ### Database migrations
 
-`database/migrations/*.js` run once per database when Strapi starts (locally and on Strapi Cloud), before the schema is synced, and are recorded in the `strapi_migrations` table. Use one when a schema change would leave existing entries invalid, e.g. renamed dropdown values. `2026.12.07T00.00.00.page-templates-from-wireframes.js` moves pages from the sitemap templates to the ones above.
+`database/migrations/*.js` run once per database when Strapi starts (locally and on Strapi Cloud), before the schema is synced, and are recorded in the `strapi_migrations` table. Use one when a schema change would leave existing entries invalid, e.g. renamed dropdown values. `2026.12.07T00.00.00.page-templates-from-wireframes.js` moves pages from the sitemap templates to the ones above. `2026.12.08T00.00.00.wireframe-urls.js` moves `/careers` to `/about/careers` and `/capital-solutions` to `/healthcare-partners` (renamed Healthcare Partners), and updates every link pointing at the old URLs.
 
 # 🚀 Getting started with Strapi
 

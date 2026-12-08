@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_sections_contact_forms",
+  "info": {
+    "displayName": "Contact form",
+    "icon": "envelop",
+    "description": "The \"Get in touch\" form, with an image beside it. The form fields are fixed on the website; where messages are sent is set on the website, not here."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "buttonLabel": {
+      "type": "string"
+    },
+    "successMessage": {
+      "type": "text"
+    }
+  }
+}

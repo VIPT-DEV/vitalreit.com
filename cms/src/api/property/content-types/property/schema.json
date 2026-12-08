@@ -98,8 +98,70 @@
         }
       }
     },
+    "propertyType": {
+      "type": "enumeration",
+      "enum": [
+        "Inpatient facility",
+        "Outpatient facility",
+        "Other"
+      ],
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "address": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "grossLeasableArea": {
+      "type": "integer",
+      "min": 0,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "description": {
       "type": "blocks",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "overviewImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "locationDetails": {
+      "type": "component",
+      "component": "elements.detail-row",
+      "repeatable": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "supplementalSchedule": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false,
       "pluginOptions": {
         "i18n": {
           "localized": true

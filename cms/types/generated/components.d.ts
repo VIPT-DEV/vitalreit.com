@@ -64,6 +64,19 @@ export interface ElementsContactCard extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsDetailRow extends Struct.ComponentSchema {
+  collectionName: 'components_elements_detail_rows';
+  info: {
+    description: 'One row of a details table: a label and its value, e.g. "Transit Access" and "Bus and public transit".';
+    displayName: 'Detail row';
+    icon: 'bulletList';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ElementsDocumentHighlight extends Struct.ComponentSchema {
   collectionName: 'components_elements_document_highlights';
   info: {
@@ -216,6 +229,22 @@ export interface SectionsCardGrid extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsContactForm extends Struct.ComponentSchema {
+  collectionName: 'components_sections_contact_forms';
+  info: {
+    description: 'The "Get in touch" form, with an image beside it. The form fields are fixed on the website; where messages are sent is set on the website, not here.';
+    displayName: 'Contact form';
+    icon: 'envelop';
+  };
+  attributes: {
+    buttonLabel: Schema.Attribute.String;
+    heading: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    intro: Schema.Attribute.Text;
+    successMessage: Schema.Attribute.Text;
+  };
+}
+
 export interface SectionsCta extends Struct.ComponentSchema {
   collectionName: 'components_sections_ctas';
   info: {
@@ -360,6 +389,47 @@ export interface SectionsLogoWall extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsMap extends Struct.ComponentSchema {
+  collectionName: 'components_sections_maps';
+  info: {
+    description: 'A Google map with one office marked: heading, address and phone. Find the latitude and longitude by right-clicking the spot in Google Maps.';
+    displayName: 'Map';
+    icon: 'pinMap';
+  };
+  attributes: {
+    address: Schema.Attribute.Text;
+    heading: Schema.Attribute.String;
+    latitude: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 90;
+          min: -90;
+        },
+        number
+      >;
+    longitude: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 180;
+          min: -180;
+        },
+        number
+      >;
+    phone: Schema.Attribute.String;
+    zoom: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 20;
+          min: 1;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<15>;
+  };
+}
+
 export interface SectionsMediaList extends Struct.ComponentSchema {
   collectionName: 'components_sections_media_lists';
   info: {
@@ -439,6 +509,7 @@ declare module '@strapi/strapi' {
       'elements.chart': ElementsChart;
       'elements.chart-segment': ElementsChartSegment;
       'elements.contact-card': ElementsContactCard;
+      'elements.detail-row': ElementsDetailRow;
       'elements.document-highlight': ElementsDocumentHighlight;
       'elements.download': ElementsDownload;
       'elements.download-group': ElementsDownloadGroup;
@@ -449,6 +520,7 @@ declare module '@strapi/strapi' {
       'elements.social-link': ElementsSocialLink;
       'elements.stat': ElementsStat;
       'sections.card-grid': SectionsCardGrid;
+      'sections.contact-form': SectionsContactForm;
       'sections.cta': SectionsCta;
       'sections.downloads': SectionsDownloads;
       'sections.faq': SectionsFaq;
@@ -457,6 +529,7 @@ declare module '@strapi/strapi' {
       'sections.key-figures': SectionsKeyFigures;
       'sections.latest-news': SectionsLatestNews;
       'sections.logo-wall': SectionsLogoWall;
+      'sections.map': SectionsMap;
       'sections.media-list': SectionsMediaList;
       'sections.rich-text': SectionsRichText;
       'sections.site-block': SectionsSiteBlock;
