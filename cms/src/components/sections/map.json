@@ -1,0 +1,38 @@
+{
+  "collectionName": "components_sections_maps",
+  "info": {
+    "displayName": "Map",
+    "icon": "pinMap",
+    "description": "A Google map with one office marked: heading, address and phone. Find the latitude and longitude by right-clicking the spot in Google Maps."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "address": {
+      "type": "text"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "decimal",
+      "required": true,
+      "min": -90,
+      "max": 90
+    },
+    "longitude": {
+      "type": "decimal",
+      "required": true,
+      "min": -180,
+      "max": 180
+    },
+    "zoom": {
+      "type": "integer",
+      "min": 1,
+      "max": 20,
+      "default": 15
+    }
+  }
+}

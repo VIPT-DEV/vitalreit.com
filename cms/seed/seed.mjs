@@ -266,6 +266,7 @@ function validate({ people, groups, properties, pages, singles }) {
   for (const p of properties) {
     if (!propertySlugRe.test(p.slug)) errors.push(`Property slug "${p.slug}" is invalid or reserved`);
     if (!p.name || !p.city) errors.push(`Property "${p.slug}" is missing a name or city`);
+    if (p.propertyType && !property.propertyType.enum.includes(p.propertyType)) errors.push(`Property "${p.slug}" has unknown type "${p.propertyType}"`);
   }
   dupes(properties.map((p) => p.slug), 'property slug', errors);
 
@@ -296,6 +297,14 @@ function validate({ people, groups, properties, pages, singles }) {
     const segments = singles['key-figure']?.[chart]?.segments ?? [];
     const total = segments.reduce((sum, s) => sum + s.percent, 0);
     if (segments.length && Math.abs(total - 100) > 0.01) errors.push(`Key figures ${chart}: segments add up to ${total}%, not 100%`);
+  }
+
+  for (const [name, values] of Object.entries(singles)) {
+    for (const s of values.sections ?? []) {
+      if (s.__component !== 'sections.map') continue;
+      const ok = (v, max) => typeof v === 'number' && Math.abs(v) <= max;
+      if (!ok(s.latitude, 90) || !ok(s.longitude, 180)) errors.push(`${name} map "${s.heading ?? ''}": latitude and longitude must be numbers (-90 to 90, -180 to 180)`);
+    }
   }
 
   if (errors.length) fail(`Seed data failed its checks:\n  - ${errors.join('\n  - ')}`);

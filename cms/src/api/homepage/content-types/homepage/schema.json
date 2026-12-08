@@ -39,7 +39,9 @@
         "sections.logo-wall",
         "sections.rich-text",
         "sections.key-figures",
-        "sections.site-block"
+        "sections.site-block",
+        "sections.contact-form",
+        "sections.map"
       ],
       "pluginOptions": {
         "i18n": {

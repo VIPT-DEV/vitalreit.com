@@ -16,7 +16,7 @@
   },
   {
     "title": "Careers",
-    "path": "/careers",
+    "path": "/about/careers",
     "template": "Sections"
   },
   {
@@ -65,8 +65,8 @@
     "template": "Sections"
   },
   {
-    "title": "Capital Solutions",
-    "path": "/capital-solutions",
+    "title": "Healthcare Partners",
+    "path": "/healthcare-partners",
     "template": "Sections"
   },
   {

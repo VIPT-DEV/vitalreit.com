@@ -1,7 +1,28 @@
 [
   {
-    "name": "Board of Trustees",
+    "name": "Executive Leadership",
     "order": 1,
+    "members": [
+      "zachary-vaughan",
+      "mike-brady",
+      "stephanie-karamarkovic",
+      "tracey-whittall"
+    ]
+  },
+  {
+    "name": "Corporate Leadership",
+    "order": 2,
+    "members": [
+      "dave-casimiro",
+      "greg-handley",
+      "richard-roos",
+      "trudy-rickard",
+      "steven-hong"
+    ]
+  },
+  {
+    "name": "Board of Trustees",
+    "order": 3,
     "members": [
       "bobby-julien",
       "peter-aghar",
@@ -11,33 +32,6 @@
       "karine-macindoe",
       "maureen-o-connell",
       "zachary-vaughan"
-    ]
-  },
-  {
-    "name": "Regional – The Americas",
-    "order": 2,
-    "members": [
-      "dave-casimiro",
-      "greg-handley"
-    ]
-  },
-  {
-    "name": "Regional – Asia-Pacific",
-    "order": 3,
-    "members": [
-      "richard-roos",
-      "trudy-rickard"
-    ]
-  },
-  {
-    "name": "Global Leadership",
-    "order": 4,
-    "members": [
-      "zachary-vaughan",
-      "mike-brady",
-      "stephanie-karamarkovic",
-      "tracey-whittall",
-      "steven-hong"
     ]
   }
 ]
