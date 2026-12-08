@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_article_callouts",
+  "info": {
+    "displayName": "Callout box",
+    "icon": "information",
+    "description": "A highlighted box with a heading and short text."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

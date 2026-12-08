@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_article_quotes",
+  "info": {
+    "displayName": "Quote",
+    "icon": "quote",
+    "description": "A pull quote and who said it, e.g. \"Jane Smith, Chief Executive Officer\"."
+  },
+  "options": {},
+  "attributes": {
+    "quote": {
+      "type": "text",
+      "required": true
+    },
+    "attribution": {
+      "type": "string"
+    }
+  }
+}

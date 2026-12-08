@@ -8,6 +8,7 @@ Loads the sitemap's structure and records into Strapi through its REST API:
 | `data/leadership-groups.json` | 3 groups from the wireframes (Executive, Corporate, Board of Trustees), members in wireframe order | name |
 | `data/properties.json` | 105 properties (name, slug, city, region, country) | slug |
 | `data/pages.json` | 19 fixed pages (title, path, template; body left empty) | path |
+| `data/news-topics.json` | 9 news topics from the wireframes | slug |
 | `data/singles.json` | Placeholder Homepage; Contact (form, Investor Relations contact, head office map); Global (site name, menus, supplemental schedule link, tagline, newsletter text, Investor Relations contact, support cards, copyright); Key figures (wireframe values) | — |
 
 Data is copied exactly as Vital provided it in the sitemap, including spelling. Fix it in Strapi afterwards; the script will not undo those fixes (see below).
@@ -15,7 +16,7 @@ Data is copied exactly as Vital provided it in the sitemap, including spelling. 
 ## Safety rules
 
 - **Dry run by default.** Without `--apply`, nothing is written; the script prints what it would create and which existing entries differ.
-- **Checks before anything is sent:** expected counts per country, 16 people, 19 pages, valid and unique slugs and paths, no reserved property slugs (`our-properties`, `developments`), every group member exists, property types are dropdown values, map coordinates are in range.
+- **Checks before anything is sent:** expected counts per country, 16 people, 19 pages, valid and unique slugs and paths, no reserved property slugs (`our-properties`, `developments`), every group member exists, news topic slugs are valid and unique, property types are dropdown values, map coordinates are in range.
 - **`--apply` only creates missing entries**, and publishes them. New properties get stage "Completed".
 - **Existing entries are never changed by `--apply`.** If someone has edited a seeded field in Strapi, the script reports the difference and leaves it alone.
 - **`--apply --update`** overwrites the seeded fields of differing entries with the JSON values, **as drafts only**. Someone has to review and click Publish in the admin. Nothing else on the entry (images, descriptions, SEO, unpublished edits) is touched or published.

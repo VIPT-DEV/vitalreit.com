@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "news_topics",
+  "info": {
+    "singularName": "news-topic",
+    "pluralName": "news-topics",
+    "displayName": "News Topic",
+    "description": "A topic for news items, e.g. Distributions or Financial Results. Shown above each headline and used to find related news. Add new topics here."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true,
+      "regex": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    }
+  }
+}

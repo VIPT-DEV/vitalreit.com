@@ -528,6 +528,7 @@ export interface ApiContactContact extends Struct.SingleTypeSchema {
         'sections.site-block',
         'sections.contact-form',
         'sections.map',
+        'sections.investor-events',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -745,6 +746,7 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
         'sections.site-block',
         'sections.contact-form',
         'sections.map',
+        'sections.investor-events',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -768,6 +770,71 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+  };
+}
+
+export interface ApiInvestorEventInvestorEvent
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'investor_events';
+  info: {
+    description: 'A results call, conference or investor event for the investor calendar. Upcoming events are shown in the calendar; past events with a webcast link are listed under Webcasts.';
+    displayName: 'Investor Event';
+    pluralName: 'investor-events';
+    singularName: 'investor-event';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    description: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    end: Schema.Attribute.DateTime &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::investor-event.investor-event'
+    >;
+    publishedAt: Schema.Attribute.DateTime;
+    start: Schema.Attribute.DateTime &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    webcastUrl: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
   };
 }
 
@@ -897,7 +964,7 @@ export interface ApiLeadershipGroupLeadershipGroup
 export interface ApiNewsEventNewsEvent extends Struct.CollectionTypeSchema {
   collectionName: 'news_events';
   info: {
-    description: 'A news release, company update or investor event at /investors/news-events/[slug].';
+    description: 'A press release or company update at /investors/news-events/[slug]. Investor events (calls, conferences) are in Investor Event.';
     displayName: 'News & Events';
     pluralName: 'news-events';
     singularName: 'news-event';
@@ -917,7 +984,9 @@ export interface ApiNewsEventNewsEvent extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
-    body: Schema.Attribute.Blocks &
+    body: Schema.Attribute.DynamicZone<
+      ['article.text', 'article.media', 'article.quote', 'article.callout']
+    > &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
@@ -933,7 +1002,7 @@ export interface ApiNewsEventNewsEvent extends Struct.CollectionTypeSchema {
           localized: false;
         };
       }>;
-    eventDate: Schema.Attribute.DateTime &
+    heroImage: Schema.Attribute.Media<'images'> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
@@ -971,16 +1040,61 @@ export interface ApiNewsEventNewsEvent extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
-    type: Schema.Attribute.Enumeration<
-      ['News release', 'Company update', 'Event']
-    > &
+    topic: Schema.Attribute.Relation<'manyToOne', 'api::news-topic.news-topic'>;
+    type: Schema.Attribute.Enumeration<['Press release', 'Company update']> &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
         };
       }> &
-      Schema.Attribute.DefaultTo<'News release'>;
+      Schema.Attribute.DefaultTo<'Press release'>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiNewsTopicNewsTopic extends Struct.CollectionTypeSchema {
+  collectionName: 'news_topics';
+  info: {
+    description: 'A topic for news items, e.g. Distributions or Financial Results. Shown above each headline and used to find related news. Add new topics here.';
+    displayName: 'News Topic';
+    pluralName: 'news-topics';
+    singularName: 'news-topic';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::news-topic.news-topic'
+    >;
+    name: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    slug: Schema.Attribute.UID<'name'> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1046,6 +1160,7 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'sections.site-block',
         'sections.contact-form',
         'sections.map',
+        'sections.investor-events',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -1986,9 +2101,11 @@ declare module '@strapi/strapi' {
       'api::global.global': ApiGlobalGlobal;
       'api::glossary-term.glossary-term': ApiGlossaryTermGlossaryTerm;
       'api::homepage.homepage': ApiHomepageHomepage;
+      'api::investor-event.investor-event': ApiInvestorEventInvestorEvent;
       'api::key-figure.key-figure': ApiKeyFigureKeyFigure;
       'api::leadership-group.leadership-group': ApiLeadershipGroupLeadershipGroup;
       'api::news-event.news-event': ApiNewsEventNewsEvent;
+      'api::news-topic.news-topic': ApiNewsTopicNewsTopic;
       'api::page.page': ApiPagePage;
       'api::partner.partner': ApiPartnerPartner;
       'api::person.person': ApiPersonPerson;

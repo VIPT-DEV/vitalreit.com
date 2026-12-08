@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_sections_investor_events",
+  "info": {
+    "displayName": "Investor events",
+    "icon": "calendar",
+    "description": "Events from the Investor Event type. Calendar: the next event and past events. Webcasts: past events that have a webcast link."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "display": {
+      "type": "enumeration",
+      "enum": [
+        "Calendar",
+        "Webcasts"
+      ],
+      "required": true,
+      "default": "Calendar"
+    },
+    "count": {
+      "type": "integer",
+      "required": true,
+      "default": 6,
+      "min": 1,
+      "max": 24
+    }
+  }
+}

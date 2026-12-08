@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Distributions",
+    "slug": "distributions"
+  },
+  {
+    "name": "Financial Results",
+    "slug": "financial-results"
+  },
+  {
+    "name": "Capital Markets",
+    "slug": "capital-markets"
+  },
+  {
+    "name": "Financing",
+    "slug": "financing"
+  },
+  {
+    "name": "Credit Rating",
+    "slug": "credit-rating"
+  },
+  {
+    "name": "Portfolio Growth",
+    "slug": "portfolio-growth"
+  },
+  {
+    "name": "Portfolio Strategy",
+    "slug": "portfolio-strategy"
+  },
+  {
+    "name": "Portfolio Operations",
+    "slug": "portfolio-operations"
+  },
+  {
+    "name": "Sustainability",
+    "slug": "sustainability"
+  }
+]

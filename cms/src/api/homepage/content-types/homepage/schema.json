@@ -41,7 +41,8 @@
         "sections.key-figures",
         "sections.site-block",
         "sections.contact-form",
-        "sections.map"
+        "sections.map",
+        "sections.investor-events"
       ],
       "pluginOptions": {
         "i18n": {

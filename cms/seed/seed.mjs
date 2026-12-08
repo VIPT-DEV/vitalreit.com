@@ -1,5 +1,5 @@
-// Seeds Strapi with the sitemap's people, leadership groups, properties, pages
-// and placeholder single types, through the REST API. See seed/README.md.
+// Seeds Strapi with the sitemap's people, leadership groups, properties, pages,
+// news topics and placeholder single types, through the REST API. See seed/README.md.
 //
 //   npm run seed                       dry run: prints what would change, writes nothing
 //   npm run seed -- --apply            creates (and publishes) missing entries, and fills
@@ -47,6 +47,7 @@ const data = {
   groups: readJson('seed', 'data', 'leadership-groups.json'),
   properties: readJson('seed', 'data', 'properties.json'),
   pages: readJson('seed', 'data', 'pages.json'),
+  topics: readJson('seed', 'data', 'news-topics.json'),
   singles: readJson('seed', 'data', 'singles.json'),
 };
 validate(data);
@@ -80,6 +81,9 @@ async function run() {
   });
   await syncCollection({
     label: 'Pages', plural: 'pages', key: 'path', fields: ['title', 'path', 'template'], items: data.pages,
+  });
+  await syncCollection({
+    label: 'News topics', plural: 'news-topics', key: 'slug', fields: ['name', 'slug'], items: data.topics,
   });
   // The Investor Relations contact names its person by slug; Strapi needs the documentId.
   const singles = structuredClone(data.singles);
@@ -249,7 +253,7 @@ function toQuery(obj, prefix = '') {
 
 // ---------- validation ----------
 
-function validate({ people, groups, properties, pages, singles }) {
+function validate({ people, groups, properties, pages, topics, singles }) {
   const errors = [];
   const schema = (type) => readJson('src', 'api', type, 'content-types', type, 'schema.json').attributes;
   const property = schema('property');
@@ -291,6 +295,10 @@ function validate({ people, groups, properties, pages, singles }) {
   }
   dupes(pages.map((p) => p.path), 'page path', errors);
 
+  const topicSlugRe = new RegExp(schema('news-topic').slug.regex);
+  for (const t of topics) if (!t.name || !topicSlugRe.test(t.slug)) errors.push(`News topic "${t.name}" has a missing name or an invalid slug "${t.slug}"`);
+  dupes(topics.map((t) => t.slug), 'news topic slug', errors);
+
   const irPerson = singles.global?.irContact?.person;
   if (irPerson && !slugs.has(irPerson)) errors.push(`Global Investor Relations contact lists unknown person "${irPerson}"`);
   for (const chart of ['regionalSpread', 'assetMix']) {
@@ -308,7 +316,7 @@ function validate({ people, groups, properties, pages, singles }) {
   }
 
   if (errors.length) fail(`Seed data failed its checks:\n  - ${errors.join('\n  - ')}`);
-  console.log(`Data checks passed: ${properties.length} properties (${Object.entries(counts).map(([c, n]) => `${c} ${n}`).join(', ')}), ${people.length} people, ${groups.length} groups, ${pages.length} pages.\n`);
+  console.log(`Data checks passed: ${properties.length} properties (${Object.entries(counts).map(([c, n]) => `${c} ${n}`).join(', ')}), ${people.length} people, ${groups.length} groups, ${pages.length} pages, ${topics.length} news topics.\n`);
 }
 
 function dupes(values, what, errors) {

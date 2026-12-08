@@ -16,7 +16,9 @@ Every type has Draft & Publish and Internationalization (i18n) turned on. Text f
 | Person | Collection | `/about/leadership-board/[slug]`; includes a LinkedIn URL |
 | Leadership Group | Collection | Groups on the Leadership & Trustees page; members are shown in the order set in the group |
 | Property | Collection | `/portfolio/[slug]`. Stage "Completed" lists it under Our Properties; any other stage under Developments. Slugs `our-properties` and `developments` are reserved. Details page: property type (used by the listing filter), address, gross leasable area in sq. ft. (a whole number; the site formats it), overview text (`description`) and image, the carousel (`images`), "Location & Connectivity" rows, and its own supplemental schedule link (falls back to the one in Global when empty). |
-| News & Events | Collection | `/investors/news-events/[slug]` |
+| News & Events | Collection | `/investors/news-events/[slug]`. Type (Press release or Company update, the listing filter), topic, summary, hero image, and a body built from article parts: text, image or video with caption, quote, callout box. Related news is found by topic. |
+| News Topic | Collection | Topics for news (Distributions, Financial Results…), shown above headlines. Staff add new topics here. |
+| Investor Event | Collection | Results calls, conferences and investor events: title, start, optional end, description, webcast link. Shown by the "Investor events" section; no page of its own. |
 | Report / Filing | Collection | `/investors/reports-filings` |
 | Glossary Term | Collection | `/glossary` |
 | Healthcare Partner | Collection | Logos in logo walls (name, logo, website). Entered once, picked on any page. |
@@ -48,8 +50,9 @@ Page, Homepage and Contact have a `sections` field: staff add sections from a me
 | Site-wide block | One shared block from Global: Investor Relations contact, or Leasing and tenant support | Investors pages, Contact, homepage |
 | Contact form | "Get in touch" heading, intro, image beside the form, button text, thank-you message. The fields are fixed; where messages go is set on the website, not in Strapi | Contact |
 | Map | A Google map marking one office: heading, address, phone, latitude/longitude (right-click the spot in Google Maps to copy them), zoom | Contact head office |
+| Investor events | From the Investor Event type. **Calendar**: the next event (with add-to-calendar and webcast buttons) and past events. **Webcasts**: past events that have a webcast link. Count sets how many | Unit Information |
 
-Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item, stat, chart, region figures, social link, newsletter, contact card, detail row). More sections arrive in Phase 3d (tables, analysts, events).
+Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item, stat, chart, region figures, social link, newsletter, contact card, detail row). News bodies use the parts in `src/components/article/` (text, image or video, quote, callout). More sections arrive in Phase 3e (reports grid, latest results, tables, analysts).
 
 ### Database migrations
 

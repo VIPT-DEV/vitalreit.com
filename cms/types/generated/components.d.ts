@@ -1,5 +1,57 @@
 import type { Schema, Struct } from '@strapi/strapi';
 
+export interface ArticleCallout extends Struct.ComponentSchema {
+  collectionName: 'components_article_callouts';
+  info: {
+    description: 'A highlighted box with a heading and short text.';
+    displayName: 'Callout box';
+    icon: 'information';
+  };
+  attributes: {
+    heading: Schema.Attribute.String;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface ArticleMedia extends Struct.ComponentSchema {
+  collectionName: 'components_article_medias';
+  info: {
+    description: 'An image or video file, or a video link (YouTube, Vimeo), with an optional caption. Use either the file or the link.';
+    displayName: 'Image or video';
+    icon: 'picture';
+  };
+  attributes: {
+    caption: Schema.Attribute.String;
+    file: Schema.Attribute.Media<'images' | 'videos'>;
+    videoUrl: Schema.Attribute.String;
+  };
+}
+
+export interface ArticleQuote extends Struct.ComponentSchema {
+  collectionName: 'components_article_quotes';
+  info: {
+    description: 'A pull quote and who said it, e.g. "Jane Smith, Chief Executive Officer".';
+    displayName: 'Quote';
+    icon: 'quote';
+  };
+  attributes: {
+    attribution: Schema.Attribute.String;
+    quote: Schema.Attribute.Text & Schema.Attribute.Required;
+  };
+}
+
+export interface ArticleText extends Struct.ComponentSchema {
+  collectionName: 'components_article_texts';
+  info: {
+    description: 'Paragraphs, headings, lists and links.';
+    displayName: 'Text';
+    icon: 'feather';
+  };
+  attributes: {
+    body: Schema.Attribute.Blocks & Schema.Attribute.Required;
+  };
+}
+
 export interface ElementsCard extends Struct.ComponentSchema {
   collectionName: 'components_elements_cards';
   info: {
@@ -329,6 +381,32 @@ export interface SectionsHero extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsInvestorEvents extends Struct.ComponentSchema {
+  collectionName: 'components_sections_investor_events';
+  info: {
+    description: 'Events from the Investor Event type. Calendar: the next event and past events. Webcasts: past events that have a webcast link.';
+    displayName: 'Investor events';
+    icon: 'calendar';
+  };
+  attributes: {
+    count: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 24;
+          min: 1;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<6>;
+    display: Schema.Attribute.Enumeration<['Calendar', 'Webcasts']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'Calendar'>;
+    heading: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+  };
+}
+
 export interface SectionsKeyFigures extends Struct.ComponentSchema {
   collectionName: 'components_sections_key_figures';
   info: {
@@ -505,6 +583,10 @@ export interface SharedSeo extends Struct.ComponentSchema {
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
+      'article.callout': ArticleCallout;
+      'article.media': ArticleMedia;
+      'article.quote': ArticleQuote;
+      'article.text': ArticleText;
       'elements.card': ElementsCard;
       'elements.chart': ElementsChart;
       'elements.chart-segment': ElementsChartSegment;
@@ -526,6 +608,7 @@ declare module '@strapi/strapi' {
       'sections.faq': SectionsFaq;
       'sections.featured': SectionsFeatured;
       'sections.hero': SectionsHero;
+      'sections.investor-events': SectionsInvestorEvents;
       'sections.key-figures': SectionsKeyFigures;
       'sections.latest-news': SectionsLatestNews;
       'sections.logo-wall': SectionsLogoWall;
