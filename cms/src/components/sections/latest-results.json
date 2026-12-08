@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_sections_latest_results",
+  "info": {
+    "displayName": "Latest results",
+    "icon": "filePdf",
+    "description": "Documents from the latest quarter that has any, e.g. \"Q3 2026 Results\". Each row picks a document type; the site finds the file. A webcast row links the results call from Investor Event."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "link": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": false
+    },
+    "rows": {
+      "type": "component",
+      "component": "elements.results-row",
+      "repeatable": true
+    }
+  }
+}

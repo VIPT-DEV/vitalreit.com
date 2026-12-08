@@ -5,7 +5,7 @@
     "singularName": "investor-event",
     "pluralName": "investor-events",
     "displayName": "Investor Event",
-    "description": "A results call, conference or investor event for the investor calendar. Upcoming events are shown in the calendar; past events with a webcast link are listed under Webcasts."
+    "description": "A results call, conference or investor event for the investor calendar. Upcoming events are shown in the calendar; past events with a webcast link are listed under Webcasts. For a results call, set the results year and quarter so the \"Latest results\" section can show its webcast."
   },
   "options": {
     "draftAndPublish": true
@@ -52,6 +52,30 @@
     },
     "webcastUrl": {
       "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "resultsYear": {
+      "type": "integer",
+      "min": 2000,
+      "max": 2100,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "resultsQuarter": {
+      "type": "enumeration",
+      "enum": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
       "pluginOptions": {
         "i18n": {
           "localized": false

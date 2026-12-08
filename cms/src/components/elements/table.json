@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_elements_tables",
+  "info": {
+    "displayName": "Table",
+    "icon": "grid",
+    "description": "A titled table of label and value rows, e.g. \"2025 tax treatment\", with an optional download link."
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "rows": {
+      "type": "component",
+      "component": "elements.detail-row",
+      "repeatable": true
+    },
+    "download": {
+      "type": "component",
+      "component": "elements.download",
+      "repeatable": false
+    }
+  }
+}

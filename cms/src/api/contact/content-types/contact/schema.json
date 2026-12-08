@@ -50,7 +50,10 @@
         "sections.site-block",
         "sections.contact-form",
         "sections.map",
-        "sections.investor-events"
+        "sections.investor-events",
+        "sections.latest-results",
+        "sections.tables",
+        "sections.analysts"
       ],
       "pluginOptions": {
         "i18n": {

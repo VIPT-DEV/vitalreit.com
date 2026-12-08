@@ -1,0 +1,24 @@
+{
+  "collectionName": "components_elements_results_rows",
+  "info": {
+    "displayName": "Results row",
+    "icon": "filePdf",
+    "description": "One row of the Latest results block: the text shown (e.g. \"Quarterly Report\") and the document type it links to. Leave the type empty for the webcast row."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "reportType": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::report-type.report-type"
+    },
+    "isWebcast": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

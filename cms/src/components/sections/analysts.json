@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_analysts",
+  "info": {
+    "displayName": "Analyst coverage",
+    "icon": "briefcase",
+    "description": "Firms and analysts covering Vital, in the order listed."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "analysts": {
+      "type": "component",
+      "component": "elements.analyst",
+      "repeatable": true
+    }
+  }
+}

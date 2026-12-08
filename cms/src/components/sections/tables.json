@@ -1,0 +1,30 @@
+{
+  "collectionName": "components_sections_tables",
+  "info": {
+    "displayName": "Tables",
+    "icon": "grid",
+    "description": "Text and tables, e.g. tax information. The first table is shown; the rest are folded under the \"more\" label. An optional card sits beside them."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "body": {
+      "type": "blocks"
+    },
+    "tables": {
+      "type": "component",
+      "component": "elements.table",
+      "repeatable": true
+    },
+    "moreLabel": {
+      "type": "string"
+    },
+    "card": {
+      "type": "component",
+      "component": "elements.card",
+      "repeatable": false
+    }
+  }
+}
