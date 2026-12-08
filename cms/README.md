@@ -11,8 +11,9 @@ Every type has Draft & Publish and Internationalization (i18n) turned on. Text f
 | Page | Collection | Every fixed URL except `/` and `/contact`, found by its `path` (e.g. `/investors/governance`). Built from sections (see below). Its `template` says what data the page shows besides its sections: **Sections** (none), Leadership, Property search, News listing, Reports and filings, Glossary, Legal, Search results. `lastUpdated` is the "Current as of" date on legal pages; `intro` is the short summary used in search results. |
 | Homepage | Single | `/`, built from sections |
 | Contact | Single | `/contact`, built from sections |
-| Global | Single | Site name, header and footer menus, default SEO |
-| Person | Collection | `/about/leadership-board/[slug]` |
+| Global | Single | Site name; header, footer (legal) and external menus; tagline; social links; copyright line; the newsletter sign-up text; two shared blocks used by the "Site-wide block" section (Investor Relations contact, leasing and tenant support cards); default SEO |
+| Key figures | Single | Headline stats (AUM, property count, gross leasable area), the two donut charts (segments must add up to 100%), the region cards and the "figures as at" note in the footer. Update once a quarter; every page showing them updates together. |
+| Person | Collection | `/about/leadership-board/[slug]`; includes a LinkedIn URL |
 | Leadership Group | Collection | Groups on the Leadership & Trustees page; members are shown in the order set in the group |
 | Property | Collection | `/portfolio/[slug]`. Stage "Completed" lists it under Our Properties; any other stage under Developments. Slugs `our-properties` and `developments` are reserved. |
 | News & Events | Collection | `/investors/news-events/[slug]` |
@@ -43,8 +44,10 @@ Page, Homepage and Contact have a `sections` field: staff add sections from a me
 | Call to action | Heading, text, button; Plain or Boxed | Careers banner, Legacy SEDAR filings |
 | Logo wall | Chosen Healthcare Partners, in the order picked | Portfolio, Healthcare Partners |
 | Rich text | Free text | Legal pages |
+| Key figures | Stats and charts from the Key figures type; tick which to show | Homepage, About, Portfolio, Investors |
+| Site-wide block | One shared block from Global: Investor Relations contact, or Leasing and tenant support | Investors pages, Contact, homepage |
 
-Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item). More sections arrive in Phases 3b and 3c (key figures and charts, Investor Relations contact, forms, map, tables, analysts, events).
+Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item, stat, chart, region figures, social link, newsletter, contact card). More sections arrive in Phases 3c and 3d (form, map, tables, analysts, events).
 
 ### Database migrations
 

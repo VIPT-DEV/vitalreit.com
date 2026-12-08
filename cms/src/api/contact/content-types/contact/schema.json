@@ -45,7 +45,9 @@
         "sections.faq",
         "sections.cta",
         "sections.logo-wall",
-        "sections.rich-text"
+        "sections.rich-text",
+        "sections.key-figures",
+        "sections.site-block"
       ],
       "pluginOptions": {
         "i18n": {

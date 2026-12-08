@@ -5,7 +5,7 @@
     "singularName": "global",
     "pluralName": "globals",
     "displayName": "Global",
-    "description": "Site-wide settings: site name, header and footer menus, default SEO."
+    "description": "Site-wide settings: menus, footer, newsletter sign-up, shared blocks (Investor Relations contact, leasing and tenant support) and default SEO."
   },
   "options": {
     "draftAndPublish": true
@@ -38,6 +38,72 @@
     "footerNav": {
       "type": "component",
       "component": "shared.link",
+      "repeatable": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "externalLinks": {
+      "type": "component",
+      "component": "shared.link",
+      "repeatable": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "tagline": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "socialLinks": {
+      "type": "component",
+      "component": "elements.social-link",
+      "repeatable": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "copyright": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "newsletter": {
+      "type": "component",
+      "component": "elements.newsletter",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "irContact": {
+      "type": "component",
+      "component": "elements.contact-card",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "supportCards": {
+      "type": "component",
+      "component": "elements.card",
       "repeatable": true,
       "pluginOptions": {
         "i18n": {

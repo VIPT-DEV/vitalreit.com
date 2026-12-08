@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_sections_site_blocks",
+  "info": {
+    "displayName": "Site-wide block",
+    "icon": "stack",
+    "description": "A block shared across pages and edited once, in Global: the Investor Relations contact, or the leasing and tenant support cards."
+  },
+  "options": {},
+  "attributes": {
+    "block": {
+      "type": "enumeration",
+      "enum": [
+        "Investor Relations contact",
+        "Leasing and tenant support"
+      ],
+      "required": true
+    }
+  }
+}

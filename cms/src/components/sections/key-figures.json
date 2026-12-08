@@ -1,0 +1,41 @@
+{
+  "collectionName": "components_sections_key_figures",
+  "info": {
+    "displayName": "Key figures",
+    "icon": "chartBubble",
+    "description": "Stats and charts from the Key figures type. Tick what to show; the numbers are edited once, in Key figures."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "showAssetsUnderManagement": {
+      "type": "boolean",
+      "default": false
+    },
+    "showPropertyCount": {
+      "type": "boolean",
+      "default": false
+    },
+    "showGrossLeasableArea": {
+      "type": "boolean",
+      "default": false
+    },
+    "showRegionalSpread": {
+      "type": "boolean",
+      "default": false
+    },
+    "showAssetMix": {
+      "type": "boolean",
+      "default": false
+    },
+    "showRegions": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

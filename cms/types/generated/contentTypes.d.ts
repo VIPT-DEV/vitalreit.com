@@ -524,6 +524,8 @@ export interface ApiContactContact extends Struct.SingleTypeSchema {
         'sections.cta',
         'sections.logo-wall',
         'sections.rich-text',
+        'sections.key-figures',
+        'sections.site-block',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -553,7 +555,7 @@ export interface ApiContactContact extends Struct.SingleTypeSchema {
 export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
   collectionName: 'globals';
   info: {
-    description: 'Site-wide settings: site name, header and footer menus, default SEO.';
+    description: 'Site-wide settings: menus, footer, newsletter sign-up, shared blocks (Investor Relations contact, leasing and tenant support) and default SEO.';
     displayName: 'Global';
     pluralName: 'globals';
     singularName: 'global';
@@ -567,10 +569,22 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
     };
   };
   attributes: {
+    copyright: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     defaultSeo: Schema.Attribute.Component<'shared.seo', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    externalLinks: Schema.Attribute.Component<'shared.link', true> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
@@ -588,11 +602,41 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
           localized: true;
         };
       }>;
+    irContact: Schema.Attribute.Component<'elements.contact-card', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::global.global'>;
+    newsletter: Schema.Attribute.Component<'elements.newsletter', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     publishedAt: Schema.Attribute.DateTime;
     siteName: Schema.Attribute.String &
       Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    socialLinks: Schema.Attribute.Component<'elements.social-link', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    supportCards: Schema.Attribute.Component<'elements.card', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    tagline: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
@@ -689,6 +733,8 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
         'sections.cta',
         'sections.logo-wall',
         'sections.rich-text',
+        'sections.key-figures',
+        'sections.site-block',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -704,6 +750,80 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
       }>;
     title: Schema.Attribute.String &
       Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiKeyFigureKeyFigure extends Struct.SingleTypeSchema {
+  collectionName: 'key_figures';
+  info: {
+    description: 'Headline numbers and charts reused across the site (homepage, About, Portfolio, Investors). Update once a quarter.';
+    displayName: 'Key figures';
+    pluralName: 'key-figures';
+    singularName: 'key-figure';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    assetMix: Schema.Attribute.Component<'elements.chart', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    assetsUnderManagement: Schema.Attribute.Component<'elements.stat', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    figuresNote: Schema.Attribute.Text &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    grossLeasableArea: Schema.Attribute.Component<'elements.stat', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::key-figure.key-figure'
+    >;
+    propertyCount: Schema.Attribute.Component<'elements.stat', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    regionalSpread: Schema.Attribute.Component<'elements.chart', false> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    regions: Schema.Attribute.Component<'elements.region-figures', true> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
@@ -912,6 +1032,8 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'sections.cta',
         'sections.logo-wall',
         'sections.rich-text',
+        'sections.key-figures',
+        'sections.site-block',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -1038,6 +1160,12 @@ export interface ApiPersonPerson extends Struct.CollectionTypeSchema {
       'manyToMany',
       'api::leadership-group.leadership-group'
     >;
+    linkedinUrl: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::person.person'>;
     name: Schema.Attribute.String &
@@ -1802,6 +1930,7 @@ declare module '@strapi/strapi' {
       'api::global.global': ApiGlobalGlobal;
       'api::glossary-term.glossary-term': ApiGlossaryTermGlossaryTerm;
       'api::homepage.homepage': ApiHomepageHomepage;
+      'api::key-figure.key-figure': ApiKeyFigureKeyFigure;
       'api::leadership-group.leadership-group': ApiLeadershipGroupLeadershipGroup;
       'api::news-event.news-event': ApiNewsEventNewsEvent;
       'api::page.page': ApiPagePage;

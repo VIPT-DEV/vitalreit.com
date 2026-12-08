@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_elements_newsletters",
+  "info": {
+    "displayName": "Newsletter sign-up",
+    "icon": "envelop",
+    "description": "The \"Investor Quarterly Update\" sign-up shown above the footer on every page."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text"
+    },
+    "consent": {
+      "type": "blocks"
+    },
+    "buttonLabel": {
+      "type": "string"
+    }
+  }
+}

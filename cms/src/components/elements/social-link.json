@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_elements_social_links",
+  "info": {
+    "displayName": "Social link",
+    "icon": "link",
+    "description": "A social media profile link, shown as an icon."
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "enum": [
+        "LinkedIn",
+        "Facebook",
+        "Instagram",
+        "X",
+        "YouTube"
+      ],
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

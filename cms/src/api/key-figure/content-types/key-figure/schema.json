@@ -1,0 +1,88 @@
+{
+  "kind": "singleType",
+  "collectionName": "key_figures",
+  "info": {
+    "singularName": "key-figure",
+    "pluralName": "key-figures",
+    "displayName": "Key figures",
+    "description": "Headline numbers and charts reused across the site (homepage, About, Portfolio, Investors). Update once a quarter."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {
+    "i18n": {
+      "localized": true
+    }
+  },
+  "attributes": {
+    "assetsUnderManagement": {
+      "type": "component",
+      "component": "elements.stat",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "propertyCount": {
+      "type": "component",
+      "component": "elements.stat",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "grossLeasableArea": {
+      "type": "component",
+      "component": "elements.stat",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "regionalSpread": {
+      "type": "component",
+      "component": "elements.chart",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "assetMix": {
+      "type": "component",
+      "component": "elements.chart",
+      "repeatable": false,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "regions": {
+      "type": "component",
+      "component": "elements.region-figures",
+      "repeatable": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    },
+    "figuresNote": {
+      "type": "text",
+      "pluginOptions": {
+        "i18n": {
+          "localized": true
+        }
+      }
+    }
+  }
+}

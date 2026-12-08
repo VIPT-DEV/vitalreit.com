@@ -14,6 +14,56 @@ export interface ElementsCard extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsChart extends Struct.ComponentSchema {
+  collectionName: 'components_elements_charts';
+  info: {
+    description: 'A donut chart: a title and its segments. The segment percentages should add up to 100.';
+    displayName: 'Chart';
+    icon: 'chartPie';
+  };
+  attributes: {
+    segments: Schema.Attribute.Component<'elements.chart-segment', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsChartSegment extends Struct.ComponentSchema {
+  collectionName: 'components_elements_chart_segments';
+  info: {
+    description: 'One slice of a donut chart. The percentages in a chart should add up to 100.';
+    displayName: 'Chart segment';
+    icon: 'chartPie';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    percent: Schema.Attribute.Decimal &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 100;
+          min: 0;
+        },
+        number
+      >;
+  };
+}
+
+export interface ElementsContactCard extends Struct.ComponentSchema {
+  collectionName: 'components_elements_contact_cards';
+  info: {
+    description: 'A contact block: heading, intro, a person (photo, name and title come from their profile), email and phone.';
+    displayName: 'Contact card';
+    icon: 'user';
+  };
+  attributes: {
+    email: Schema.Attribute.Email;
+    heading: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    person: Schema.Attribute.Relation<'oneToOne', 'api::person.person'>;
+    phone: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsDocumentHighlight extends Struct.ComponentSchema {
   collectionName: 'components_elements_document_highlights';
   info: {
@@ -35,7 +85,7 @@ export interface ElementsDownload extends Struct.ComponentSchema {
   info: {
     description: 'A downloadable file, or a URL if the document lives elsewhere.';
     displayName: 'Download';
-    icon: 'download';
+    icon: 'attachment';
   };
   attributes: {
     file: Schema.Attribute.Media<'files' | 'images'>;
@@ -87,6 +137,65 @@ export interface ElementsFeatureItem extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsNewsletter extends Struct.ComponentSchema {
+  collectionName: 'components_elements_newsletters';
+  info: {
+    description: 'The "Investor Quarterly Update" sign-up shown above the footer on every page.';
+    displayName: 'Newsletter sign-up';
+    icon: 'envelop';
+  };
+  attributes: {
+    buttonLabel: Schema.Attribute.String;
+    consent: Schema.Attribute.Blocks;
+    heading: Schema.Attribute.String;
+    text: Schema.Attribute.Text;
+  };
+}
+
+export interface ElementsRegionFigures extends Struct.ComponentSchema {
+  collectionName: 'components_elements_region_figures';
+  info: {
+    description: 'Figures for one region card, e.g. Canada: 46 properties, 3.0M sq. ft., $1.1B.';
+    displayName: 'Region figures';
+    icon: 'globe';
+  };
+  attributes: {
+    assetsUnderManagement: Schema.Attribute.String;
+    grossLeasableArea: Schema.Attribute.String;
+    properties: Schema.Attribute.String;
+    region: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsSocialLink extends Struct.ComponentSchema {
+  collectionName: 'components_elements_social_links';
+  info: {
+    description: 'A social media profile link, shown as an icon.';
+    displayName: 'Social link';
+    icon: 'link';
+  };
+  attributes: {
+    platform: Schema.Attribute.Enumeration<
+      ['LinkedIn', 'Facebook', 'Instagram', 'X', 'YouTube']
+    > &
+      Schema.Attribute.Required;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsStat extends Struct.ComponentSchema {
+  collectionName: 'components_elements_stats';
+  info: {
+    description: 'One headline number and what it measures, e.g. "$5.6B" and "Assets under management".';
+    displayName: 'Stat';
+    icon: 'chartBubble';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SectionsCardGrid extends Struct.ComponentSchema {
   collectionName: 'components_sections_card_grids';
   info: {
@@ -129,7 +238,7 @@ export interface SectionsDownloads extends Struct.ComponentSchema {
   info: {
     description: 'Document downloads: an optional highlighted document and titled groups of files.';
     displayName: 'Downloads';
-    icon: 'download';
+    icon: 'attachment';
   };
   attributes: {
     groups: Schema.Attribute.Component<'elements.download-group', true>;
@@ -188,6 +297,29 @@ export interface SectionsHero extends Struct.ComponentSchema {
     intro: Schema.Attribute.Text;
     link: Schema.Attribute.Component<'shared.link', false>;
     quickLinks: Schema.Attribute.Component<'elements.card', true>;
+  };
+}
+
+export interface SectionsKeyFigures extends Struct.ComponentSchema {
+  collectionName: 'components_sections_key_figures';
+  info: {
+    description: 'Stats and charts from the Key figures type. Tick what to show; the numbers are edited once, in Key figures.';
+    displayName: 'Key figures';
+    icon: 'chartBubble';
+  };
+  attributes: {
+    heading: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
+    showAssetMix: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    showAssetsUnderManagement: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    showGrossLeasableArea: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    showPropertyCount: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    showRegionalSpread: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
+    showRegions: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
   };
 }
 
@@ -256,6 +388,21 @@ export interface SectionsRichText extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsSiteBlock extends Struct.ComponentSchema {
+  collectionName: 'components_sections_site_blocks';
+  info: {
+    description: 'A block shared across pages and edited once, in Global: the Investor Relations contact, or the leasing and tenant support cards.';
+    displayName: 'Site-wide block';
+    icon: 'stack';
+  };
+  attributes: {
+    block: Schema.Attribute.Enumeration<
+      ['Investor Relations contact', 'Leasing and tenant support']
+    > &
+      Schema.Attribute.Required;
+  };
+}
+
 export interface SharedLink extends Struct.ComponentSchema {
   collectionName: 'components_shared_links';
   info: {
@@ -289,21 +436,30 @@ declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
       'elements.card': ElementsCard;
+      'elements.chart': ElementsChart;
+      'elements.chart-segment': ElementsChartSegment;
+      'elements.contact-card': ElementsContactCard;
       'elements.document-highlight': ElementsDocumentHighlight;
       'elements.download': ElementsDownload;
       'elements.download-group': ElementsDownloadGroup;
       'elements.faq-item': ElementsFaqItem;
       'elements.feature-item': ElementsFeatureItem;
+      'elements.newsletter': ElementsNewsletter;
+      'elements.region-figures': ElementsRegionFigures;
+      'elements.social-link': ElementsSocialLink;
+      'elements.stat': ElementsStat;
       'sections.card-grid': SectionsCardGrid;
       'sections.cta': SectionsCta;
       'sections.downloads': SectionsDownloads;
       'sections.faq': SectionsFaq;
       'sections.featured': SectionsFeatured;
       'sections.hero': SectionsHero;
+      'sections.key-figures': SectionsKeyFigures;
       'sections.latest-news': SectionsLatestNews;
       'sections.logo-wall': SectionsLogoWall;
       'sections.media-list': SectionsMediaList;
       'sections.rich-text': SectionsRichText;
+      'sections.site-block': SectionsSiteBlock;
       'shared.link': SharedLink;
       'shared.seo': SharedSeo;
     }

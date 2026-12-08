@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_elements_contact_cards",
+  "info": {
+    "displayName": "Contact card",
+    "icon": "user",
+    "description": "A contact block: heading, intro, a person (photo, name and title come from their profile), email and phone."
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string"
+    },
+    "intro": {
+      "type": "text"
+    },
+    "person": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::person.person"
+    },
+    "email": {
+      "type": "email"
+    },
+    "phone": {
+      "type": "string"
+    }
+  }
+}

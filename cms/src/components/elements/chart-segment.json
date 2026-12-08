@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_elements_chart_segments",
+  "info": {
+    "displayName": "Chart segment",
+    "icon": "chartPie",
+    "description": "One slice of a donut chart. The percentages in a chart should add up to 100."
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "percent": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "max": 100
+    }
+  }
+}

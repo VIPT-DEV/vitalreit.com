@@ -2,7 +2,7 @@
   "collectionName": "components_elements_downloads",
   "info": {
     "displayName": "Download",
-    "icon": "download",
+    "icon": "attachment",
     "description": "A downloadable file, or a URL if the document lives elsewhere."
   },
   "options": {},

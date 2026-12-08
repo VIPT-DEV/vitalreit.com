@@ -70,6 +70,14 @@
       "target": "api::leadership-group.leadership-group",
       "mappedBy": "members"
     },
+    "linkedinUrl": {
+      "type": "string",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "seo": {
       "type": "component",
       "component": "shared.seo",
