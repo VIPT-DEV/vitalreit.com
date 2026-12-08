@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Results news release",
+    "frequency": "Quarterly",
+    "order": 10
+  },
+  {
+    "name": "Financial statements",
+    "frequency": "Quarterly",
+    "order": 20
+  },
+  {
+    "name": "MD&A",
+    "frequency": "Quarterly",
+    "order": 30
+  },
+  {
+    "name": "Supplemental disclosures",
+    "frequency": "Quarterly",
+    "order": 40
+  },
+  {
+    "name": "Investor presentation",
+    "frequency": "Quarterly",
+    "order": 50
+  },
+  {
+    "name": "Annual report",
+    "frequency": "Annual",
+    "order": 60
+  },
+  {
+    "name": "Annual information form",
+    "frequency": "Annual",
+    "order": 70
+  },
+  {
+    "name": "Management information circular",
+    "frequency": "Annual",
+    "order": 80
+  }
+]
