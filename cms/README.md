@@ -58,6 +58,14 @@ Page, Homepage and Contact have a `sections` field: staff add sections from a me
 
 Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item, stat, chart, region figures, social link, newsletter, contact card, detail row, results row, table, analyst). News bodies use the parts in `src/components/article/` (text, image or video, quote, callout).
 
+### Admin labels and layout
+
+Friendly field labels, help text, list columns and entry headings for the Content Manager live in `src/admin-layout/layout.json` and are applied automatically every time Strapi starts (locally and on every Strapi Cloud deploy); nobody runs anything. Labels not listed there are made from the field name (`irContact` → "Investor Relations contact").
+
+The rule is **fill, don't overwrite**: a setting is only changed if it is still Strapi's default or still what this step set last time. Anything a Super Admin changes by hand in **Configure the view** is kept, and the startup log lists it (`Admin layout: kept …`). To change a label for everyone, edit `layout.json` in a pull request. Rich-text fields can't be list columns.
+
+The same step fills the Key figures **Admin heading** with "Key figures" if it is empty, so the entry never shows its internal ID.
+
 ### Save checks
 
 `src/document-checks/` holds checks that run on every save and publish, from the admin, the REST API or the seed. `report-filing.ts` keeps each cell of the Reports & Filings table to one document (see Report / Filing above).
