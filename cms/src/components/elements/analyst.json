@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_elements_analysts",
+  "info": {
+    "displayName": "Analyst",
+    "icon": "user",
+    "description": "A firm covering Vital and its analyst."
+  },
+  "options": {},
+  "attributes": {
+    "firm": {
+      "type": "string",
+      "required": true
+    },
+    "analyst": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "url": {
+      "type": "string"
+    }
+  }
+}

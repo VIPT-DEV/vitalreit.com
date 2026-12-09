@@ -59,9 +59,9 @@
         }
       }
     },
-    "topic": {
+    "topics": {
       "type": "relation",
-      "relation": "manyToOne",
+      "relation": "manyToMany",
       "target": "api::news-topic.news-topic"
     },
     "summary": {

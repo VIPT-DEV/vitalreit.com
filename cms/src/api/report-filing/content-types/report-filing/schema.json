@@ -5,7 +5,7 @@
     "singularName": "report-filing",
     "pluralName": "reports-filings",
     "displayName": "Report / Filing",
-    "description": "A report, filing, presentation or webcast on /investors/reports-filings. Add a file, an external URL, or both."
+    "description": "One document in the Reports & Filings table: its type (row), year (column) and period. Upload the file (its type and size are shown on the site), or give an external URL."
   },
   "options": {
     "draftAndPublish": true
@@ -25,18 +25,15 @@
         }
       }
     },
-    "date": {
-      "type": "date",
-      "required": true,
-      "pluginOptions": {
-        "i18n": {
-          "localized": false
-        }
-      }
+    "reportType": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::report-type.report-type"
     },
-    "fiscalYear": {
+    "year": {
       "type": "integer",
-      "min": 1990,
+      "required": true,
+      "min": 2000,
       "max": 2100,
       "pluginOptions": {
         "i18n": {
@@ -44,14 +41,24 @@
         }
       }
     },
-    "category": {
+    "period": {
       "type": "enumeration",
       "enum": [
-        "Report",
-        "Filing",
-        "Presentation",
-        "Webcast"
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Annual"
       ],
+      "required": true,
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
+    "date": {
+      "type": "date",
       "required": true,
       "pluginOptions": {
         "i18n": {

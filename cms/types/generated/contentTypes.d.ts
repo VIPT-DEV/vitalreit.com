@@ -529,6 +529,9 @@ export interface ApiContactContact extends Struct.SingleTypeSchema {
         'sections.contact-form',
         'sections.map',
         'sections.investor-events',
+        'sections.latest-results',
+        'sections.tables',
+        'sections.analysts',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -747,6 +750,9 @@ export interface ApiHomepageHomepage extends Struct.SingleTypeSchema {
         'sections.contact-form',
         'sections.map',
         'sections.investor-events',
+        'sections.latest-results',
+        'sections.tables',
+        'sections.analysts',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -777,7 +783,7 @@ export interface ApiInvestorEventInvestorEvent
   extends Struct.CollectionTypeSchema {
   collectionName: 'investor_events';
   info: {
-    description: 'A results call, conference or investor event for the investor calendar. Upcoming events are shown in the calendar; past events with a webcast link are listed under Webcasts.';
+    description: 'A results call, conference or investor event for the investor calendar. Upcoming events are shown in the calendar; past events with a webcast link are listed under Webcasts. For a results call, set the results year and quarter so the "Latest results" section can show its webcast.';
     displayName: 'Investor Event';
     pluralName: 'investor-events';
     singularName: 'investor-event';
@@ -812,6 +818,25 @@ export interface ApiInvestorEventInvestorEvent
       'api::investor-event.investor-event'
     >;
     publishedAt: Schema.Attribute.DateTime;
+    resultsQuarter: Schema.Attribute.Enumeration<['Q1', 'Q2', 'Q3', 'Q4']> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    resultsYear: Schema.Attribute.Integer &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 2100;
+          min: 2000;
+        },
+        number
+      >;
     start: Schema.Attribute.DateTime &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -1040,7 +1065,10 @@ export interface ApiNewsEventNewsEvent extends Struct.CollectionTypeSchema {
           localized: true;
         };
       }>;
-    topic: Schema.Attribute.Relation<'manyToOne', 'api::news-topic.news-topic'>;
+    topics: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::news-topic.news-topic'
+    >;
     type: Schema.Attribute.Enumeration<['Press release', 'Company update']> &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
@@ -1161,6 +1189,9 @@ export interface ApiPagePage extends Struct.CollectionTypeSchema {
         'sections.contact-form',
         'sections.map',
         'sections.investor-events',
+        'sections.latest-results',
+        'sections.tables',
+        'sections.analysts',
       ]
     > &
       Schema.Attribute.SetPluginOptions<{
@@ -1485,7 +1516,7 @@ export interface ApiReportFilingReportFiling
   extends Struct.CollectionTypeSchema {
   collectionName: 'reports_filings';
   info: {
-    description: 'A report, filing, presentation or webcast on /investors/reports-filings. Add a file, an external URL, or both.';
+    description: 'One document in the Reports & Filings table: its type (row), year (column) and period. Upload the file (its type and size are shown on the site), or give an external URL.';
     displayName: 'Report / Filing';
     pluralName: 'reports-filings';
     singularName: 'report-filing';
@@ -1499,15 +1530,6 @@ export interface ApiReportFilingReportFiling
     };
   };
   attributes: {
-    category: Schema.Attribute.Enumeration<
-      ['Report', 'Filing', 'Presentation', 'Webcast']
-    > &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: false;
-        };
-      }>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1530,7 +1552,35 @@ export interface ApiReportFilingReportFiling
           localized: true;
         };
       }>;
-    fiscalYear: Schema.Attribute.Integer &
+    locale: Schema.Attribute.String;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::report-filing.report-filing'
+    >;
+    period: Schema.Attribute.Enumeration<['Q1', 'Q2', 'Q3', 'Q4', 'Annual']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
+    publishedAt: Schema.Attribute.DateTime;
+    reportType: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::report-type.report-type'
+    >;
+    title: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    year: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;
@@ -1539,23 +1589,62 @@ export interface ApiReportFilingReportFiling
       Schema.Attribute.SetMinMax<
         {
           max: 2100;
-          min: 1990;
+          min: 2000;
         },
         number
       >;
+  };
+}
+
+export interface ApiReportTypeReportType extends Struct.CollectionTypeSchema {
+  collectionName: 'report_types';
+  info: {
+    description: 'A row of the Reports & Filings table, e.g. MD&A (Quarterly) or Annual report (Annual). Rows are shown by order, lowest first.';
+    displayName: 'Report Type';
+    pluralName: 'report-types';
+    singularName: 'report-type';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  pluginOptions: {
+    i18n: {
+      localized: true;
+    };
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    frequency: Schema.Attribute.Enumeration<['Quarterly', 'Annual']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<'Quarterly'>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
-      'api::report-filing.report-filing'
+      'api::report-type.report-type'
     >;
-    publishedAt: Schema.Attribute.DateTime;
-    title: Schema.Attribute.String &
+    name: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: true;
         };
       }>;
+    order: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }> &
+      Schema.Attribute.DefaultTo<0>;
+    publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -2111,6 +2200,7 @@ declare module '@strapi/strapi' {
       'api::person.person': ApiPersonPerson;
       'api::property.property': ApiPropertyProperty;
       'api::report-filing.report-filing': ApiReportFilingReportFiling;
+      'api::report-type.report-type': ApiReportTypeReportType;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;

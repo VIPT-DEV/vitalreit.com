@@ -52,6 +52,21 @@ export interface ArticleText extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsAnalyst extends Struct.ComponentSchema {
+  collectionName: 'components_elements_analysts';
+  info: {
+    description: 'A firm covering Vital and its analyst.';
+    displayName: 'Analyst';
+    icon: 'user';
+  };
+  attributes: {
+    analyst: Schema.Attribute.String;
+    firm: Schema.Attribute.String & Schema.Attribute.Required;
+    logo: Schema.Attribute.Media<'images'>;
+    url: Schema.Attribute.String;
+  };
+}
+
 export interface ElementsCard extends Struct.ComponentSchema {
   collectionName: 'components_elements_cards';
   info: {
@@ -232,6 +247,23 @@ export interface ElementsRegionFigures extends Struct.ComponentSchema {
   };
 }
 
+export interface ElementsResultsRow extends Struct.ComponentSchema {
+  collectionName: 'components_elements_results_rows';
+  info: {
+    description: 'One row of the Latest results block: the text shown (e.g. "Quarterly Report") and the document type it links to. Leave the type empty for the webcast row.';
+    displayName: 'Results row';
+    icon: 'filePdf';
+  };
+  attributes: {
+    isWebcast: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    reportType: Schema.Attribute.Relation<
+      'oneToOne',
+      'api::report-type.report-type'
+    >;
+  };
+}
+
 export interface ElementsSocialLink extends Struct.ComponentSchema {
   collectionName: 'components_elements_social_links';
   info: {
@@ -258,6 +290,34 @@ export interface ElementsStat extends Struct.ComponentSchema {
   attributes: {
     label: Schema.Attribute.String & Schema.Attribute.Required;
     value: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ElementsTable extends Struct.ComponentSchema {
+  collectionName: 'components_elements_tables';
+  info: {
+    description: 'A titled table of label and value rows, e.g. "2025 tax treatment", with an optional download link.';
+    displayName: 'Table';
+    icon: 'grid';
+  };
+  attributes: {
+    download: Schema.Attribute.Component<'elements.download', false>;
+    rows: Schema.Attribute.Component<'elements.detail-row', true>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SectionsAnalysts extends Struct.ComponentSchema {
+  collectionName: 'components_sections_analysts';
+  info: {
+    description: 'Firms and analysts covering Vital, in the order listed.';
+    displayName: 'Analyst coverage';
+    icon: 'briefcase';
+  };
+  attributes: {
+    analysts: Schema.Attribute.Component<'elements.analyst', true>;
+    heading: Schema.Attribute.String;
+    intro: Schema.Attribute.Text;
   };
 }
 
@@ -453,6 +513,20 @@ export interface SectionsLatestNews extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsLatestResults extends Struct.ComponentSchema {
+  collectionName: 'components_sections_latest_results';
+  info: {
+    description: 'Documents from the latest quarter that has any, e.g. "Q3 2026 Results". Each row picks a document type; the site finds the file. A webcast row links the results call from Investor Event.';
+    displayName: 'Latest results';
+    icon: 'filePdf';
+  };
+  attributes: {
+    heading: Schema.Attribute.String;
+    link: Schema.Attribute.Component<'shared.link', false>;
+    rows: Schema.Attribute.Component<'elements.results-row', true>;
+  };
+}
+
 export interface SectionsLogoWall extends Struct.ComponentSchema {
   collectionName: 'components_sections_logo_walls';
   info: {
@@ -551,6 +625,22 @@ export interface SectionsSiteBlock extends Struct.ComponentSchema {
   };
 }
 
+export interface SectionsTables extends Struct.ComponentSchema {
+  collectionName: 'components_sections_tables';
+  info: {
+    description: 'Text and tables, e.g. tax information. The first table is shown; the rest are folded under the "more" label. An optional card sits beside them.';
+    displayName: 'Tables';
+    icon: 'grid';
+  };
+  attributes: {
+    body: Schema.Attribute.Blocks;
+    card: Schema.Attribute.Component<'elements.card', false>;
+    heading: Schema.Attribute.String;
+    moreLabel: Schema.Attribute.String;
+    tables: Schema.Attribute.Component<'elements.table', true>;
+  };
+}
+
 export interface SharedLink extends Struct.ComponentSchema {
   collectionName: 'components_shared_links';
   info: {
@@ -587,6 +677,7 @@ declare module '@strapi/strapi' {
       'article.media': ArticleMedia;
       'article.quote': ArticleQuote;
       'article.text': ArticleText;
+      'elements.analyst': ElementsAnalyst;
       'elements.card': ElementsCard;
       'elements.chart': ElementsChart;
       'elements.chart-segment': ElementsChartSegment;
@@ -599,8 +690,11 @@ declare module '@strapi/strapi' {
       'elements.feature-item': ElementsFeatureItem;
       'elements.newsletter': ElementsNewsletter;
       'elements.region-figures': ElementsRegionFigures;
+      'elements.results-row': ElementsResultsRow;
       'elements.social-link': ElementsSocialLink;
       'elements.stat': ElementsStat;
+      'elements.table': ElementsTable;
+      'sections.analysts': SectionsAnalysts;
       'sections.card-grid': SectionsCardGrid;
       'sections.contact-form': SectionsContactForm;
       'sections.cta': SectionsCta;
@@ -611,11 +705,13 @@ declare module '@strapi/strapi' {
       'sections.investor-events': SectionsInvestorEvents;
       'sections.key-figures': SectionsKeyFigures;
       'sections.latest-news': SectionsLatestNews;
+      'sections.latest-results': SectionsLatestResults;
       'sections.logo-wall': SectionsLogoWall;
       'sections.map': SectionsMap;
       'sections.media-list': SectionsMediaList;
       'sections.rich-text': SectionsRichText;
       'sections.site-block': SectionsSiteBlock;
+      'sections.tables': SectionsTables;
       'shared.link': SharedLink;
       'shared.seo': SharedSeo;
     }

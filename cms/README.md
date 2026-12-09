@@ -16,10 +16,11 @@ Every type has Draft & Publish and Internationalization (i18n) turned on. Text f
 | Person | Collection | `/about/leadership-board/[slug]`; includes a LinkedIn URL |
 | Leadership Group | Collection | Groups on the Leadership & Trustees page; members are shown in the order set in the group |
 | Property | Collection | `/portfolio/[slug]`. Stage "Completed" lists it under Our Properties; any other stage under Developments. Slugs `our-properties` and `developments` are reserved. Details page: property type (used by the listing filter), address, gross leasable area in sq. ft. (a whole number; the site formats it), overview text (`description`) and image, the carousel (`images`), "Location & Connectivity" rows, and its own supplemental schedule link (falls back to the one in Global when empty). |
-| News & Events | Collection | `/investors/news-events/[slug]`. Type (Press release or Company update, the listing filter), topic, summary, hero image, and a body built from article parts: text, image or video with caption, quote, callout box. Related news is found by topic. |
+| News & Events | Collection | `/investors/news-events/[slug]`. Type (Press release or Company update, the listing filter), one or more topics, summary, hero image, and a body built from article parts: text, image or video with caption, quote, callout box. Related news shares at least one topic. |
 | News Topic | Collection | Topics for news (Distributions, Financial Results…), shown above headlines. Staff add new topics here. |
-| Investor Event | Collection | Results calls, conferences and investor events: title, start, optional end, description, webcast link. Shown by the "Investor events" section; no page of its own. |
-| Report / Filing | Collection | `/investors/reports-filings` |
+| Investor Event | Collection | Results calls, conferences and investor events: title, start, optional end, description, webcast link. For a results call, the results year and quarter let "Latest results" find its webcast. Shown by the "Investor events" section; no page of its own. |
+| Report / Filing | Collection | One document in the `/investors/reports-filings` table: title, document type (the row), year (the column), period (Q1–Q4 or Annual), release date, and an uploaded file (preferred: the site shows its type and size) or an external URL. Strapi refuses a period that doesn't suit the type and a second document for the same type, year and period; publishing needs a type. |
+| Report Type | Collection | The rows of the Reports & Filings table (name, Quarterly or Annual, order). Staff can add or rename rows. |
 | Glossary Term | Collection | `/glossary` |
 | Healthcare Partner | Collection | Logos in logo walls (name, logo, website). Entered once, picked on any page. |
 
@@ -51,8 +52,15 @@ Page, Homepage and Contact have a `sections` field: staff add sections from a me
 | Contact form | "Get in touch" heading, intro, image beside the form, button text, thank-you message. The fields are fixed; where messages go is set on the website, not in Strapi | Contact |
 | Map | A Google map marking one office: heading, address, phone, latitude/longitude (right-click the spot in Google Maps to copy them), zoom | Contact head office |
 | Investor events | From the Investor Event type. **Calendar**: the next event (with add-to-calendar and webcast buttons) and past events. **Webcasts**: past events that have a webcast link. Count sets how many | Unit Information |
+| Latest results | "Q3 2026 Results": rows that each pick a document type (or the webcast); the site fills them from the latest quarter with documents | Investors |
+| Tables | Text, then label/value tables (the first shown, the rest folded under the "more" label) and an optional card beside them | Unit Information tax block |
+| Analyst coverage | Firm, analyst, logo, optional link | Analyst Coverage |
 
-Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item, stat, chart, region figures, social link, newsletter, contact card, detail row). News bodies use the parts in `src/components/article/` (text, image or video, quote, callout). More sections arrive in Phase 3e (reports grid, latest results, tables, analysts).
+Sections are built from small parts in `src/components/elements/` (card, feature item, download, download group, highlighted document, FAQ item, stat, chart, region figures, social link, newsletter, contact card, detail row, results row, table, analyst). News bodies use the parts in `src/components/article/` (text, image or video, quote, callout).
+
+### Save checks
+
+`src/document-checks/` holds checks that run on every save and publish, from the admin, the REST API or the seed. `report-filing.ts` keeps each cell of the Reports & Filings table to one document (see Report / Filing above).
 
 ### Database migrations
 
