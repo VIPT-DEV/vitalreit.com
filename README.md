@@ -57,6 +57,27 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Seed data
+
+The seed script loads the sitemap and wireframe structure (people, leadership groups, properties, pages, news topics, report types and placeholder single types) through Strapi's REST API. It lives in `cms/`, so **run it from `cms/`** (or use `npm --prefix cms run seed` from the root):
+
+```sh
+cd cms
+npm run seed                          # dry run: shows what would change, writes nothing
+npm run seed -- --apply               # writes to local Strapi (http://localhost:1337)
+npm run seed -- --apply --remote      # writes to the URL in SEED_STRAPI_URL, e.g. Strapi Cloud
+```
+
+It needs `SEED_STRAPI_URL` and `SEED_API_TOKEN` in `cms/.env`. It never overwrites edits made in Strapi and is safe to re-run. Details: [`cms/seed/README.md`](cms/seed/README.md).
+
+## Where things are documented
+
+| Topic | Where |
+| --- | --- |
+| Content types, page sections, save checks, admin labels, database migrations | [`cms/README.md`](cms/README.md) |
+| Seed script and its safety rules | [`cms/seed/README.md`](cms/seed/README.md) |
+| Working rules for changes and pull requests | [`CLAUDE.md`](CLAUDE.md) |
+
 ## Lint, type-check and build
 
 From the repo root (runs both apps, `cms` first):
@@ -72,4 +93,4 @@ Or run `npm run lint`, `npm run typecheck` or `npm run build` inside `cms/` or `
 
 ## Working rules
 
-See [`CLAUDE.md`](CLAUDE.md). Work happens on `phase-N-<short-name>` branches, through pull requests that are reviewed and merged by hand.
+See [`CLAUDE.md`](CLAUDE.md). Work happens on `phase-N-<short-name>` branches (maintenance on `chore-<short-name>` branches), through pull requests that are reviewed and merged by hand.
