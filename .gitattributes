@@ -1,0 +1,4 @@
+# Keep LF line endings in the working copy on every OS. Strapi's generated types and other
+# tool-written files use LF, so on Windows (core.autocrlf=true) they would otherwise show up
+# as changed when nothing changed. Editors handle LF fine. Binary files are detected automatically.
+* text=auto eol=lf
