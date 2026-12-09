@@ -1,0 +1,133 @@
+{
+  "words": {
+    "seo": "SEO",
+    "url": "URL",
+    "ir": "Investor Relations",
+    "linkedin": "LinkedIn",
+    "nav": "menu"
+  },
+  "labels": {
+    "*": {
+      "noindex": "Hide from search engines"
+    },
+    "api::key-figure.key-figure": {
+      "title": "Admin heading",
+      "propertyCount": "Number of properties",
+      "figuresNote": "Figures note (footer)"
+    },
+    "api::page.page": {
+      "template": "Page template",
+      "intro": "Summary (for search results)",
+      "lastUpdated": "Current as of"
+    },
+    "api::property.property": {
+      "grossLeasableArea": "Gross leasable area (sq. ft.)",
+      "description": "Overview",
+      "images": "Image carousel"
+    },
+    "api::news-event.news-event": {
+      "date": "Publication date",
+      "body": "Article"
+    },
+    "api::investor-event.investor-event": {
+      "start": "Starts",
+      "end": "Ends",
+      "resultsYear": "Results call for: year",
+      "resultsQuarter": "Results call for: quarter"
+    },
+    "api::report-filing.report-filing": {
+      "reportType": "Document type",
+      "date": "Release date"
+    },
+    "api::report-type.report-type": {
+      "order": "Row order"
+    },
+    "api::leadership-group.leadership-group": {
+      "order": "Order on the page"
+    },
+    "elements.results-row": {
+      "reportType": "Document type",
+      "isWebcast": "This is the webcast row"
+    },
+    "sections.tables": {
+      "moreLabel": "Label for earlier tables"
+    }
+  },
+  "descriptions": {
+    "api::key-figure.key-figure": {
+      "title": "Only used as this entry's heading in the admin.",
+      "figuresNote": "The \"Selected figures as at…\" line in the footer."
+    },
+    "api::page.page": {
+      "path": "The page's URL, e.g. /investors/governance. Lowercase letters, numbers and hyphens.",
+      "template": "What the page shows besides its sections. Sections: nothing else. The others add a listing (leadership, properties, news, reports, glossary, search results) or legal formatting.",
+      "intro": "One or two sentences shown in search results.",
+      "lastUpdated": "Shown as \"Current as of\" on legal pages."
+    },
+    "api::property.property": {
+      "slug": "The end of the page's URL, e.g. 1095-carling. our-properties and developments are reserved.",
+      "stage": "Completed lists the property under Our Properties; any other stage under Developments.",
+      "propertyType": "Used by the property listing filter.",
+      "grossLeasableArea": "A whole number, e.g. 72667. The site formats it.",
+      "supplementalSchedule": "Leave empty to use the newest Supplemental disclosures report, or the default link in Global."
+    },
+    "api::person.person": {
+      "slug": "The end of the profile's URL, e.g. zachary-vaughan."
+    },
+    "api::leadership-group.leadership-group": {
+      "order": "Groups are shown lowest number first.",
+      "members": "Members are shown in this order. Drag to reorder."
+    },
+    "api::news-event.news-event": {
+      "type": "Used by the Content type filter on the news page.",
+      "topics": "Shown on the article; related news shares at least one topic. Add new topics under News Topic.",
+      "summary": "Shown under the headline and in listings."
+    },
+    "api::news-topic.news-topic": {
+      "slug": "Used in links and filters. Lowercase letters, numbers and hyphens."
+    },
+    "api::investor-event.investor-event": {
+      "start": "Upcoming events appear in the calendar; past events under past events.",
+      "end": "Only for events that run over several days.",
+      "webcastUrl": "Past events with a webcast link are listed under Webcasts.",
+      "resultsYear": "For a results call only: lets the Latest results block show this webcast.",
+      "resultsQuarter": "For a results call only, with the year above."
+    },
+    "api::report-filing.report-filing": {
+      "reportType": "The row of the Reports & Filings table.",
+      "year": "The column of the Reports & Filings table.",
+      "period": "Q1 to Q4 for quarterly documents, Annual for annual ones.",
+      "date": "Used to sort and to find the latest results.",
+      "file": "Preferred: the site shows the file's type and size.",
+      "externalUrl": "Only if the document lives elsewhere (e.g. SEDAR+)."
+    },
+    "api::report-type.report-type": {
+      "frequency": "Quarterly rows show Q1 to Q4 for each year; annual rows show one link per year.",
+      "order": "Rows are shown lowest number first."
+    },
+    "api::global.global": {
+      "headerNav": "The main menu at the top of every page.",
+      "footerNav": "The legal links at the bottom of every page.",
+      "externalLinks": "Links in the footer to other sites, e.g. Canadian Leasing.",
+      "irContact": "Shown by the Site-wide block section (Investor Relations contact).",
+      "supportCards": "Shown by the Site-wide block section (Leasing and tenant support).",
+      "supplementalSchedule": "Used on property pages when the property has no link of its own and there is no Supplemental disclosures report."
+    }
+  },
+  "lists": {
+    "api::page.page": ["title", "path", "template", "updatedAt"],
+    "api::property.property": ["name", "city", "country", "stage"],
+    "api::person.person": ["name", "title", "leadershipGroups"],
+    "api::leadership-group.leadership-group": ["name", "order", "members"],
+    "api::news-event.news-event": ["title", "date", "type", "topics"],
+    "api::news-topic.news-topic": ["name", "slug"],
+    "api::investor-event.investor-event": ["title", "start", "webcastUrl"],
+    "api::report-filing.report-filing": ["title", "reportType", "year", "period"],
+    "api::report-type.report-type": ["name", "frequency", "order"],
+    "api::partner.partner": ["name", "logo", "website"],
+    "api::glossary-term.glossary-term": ["term", "updatedAt"]
+  },
+  "mainFields": {
+    "api::key-figure.key-figure": "title"
+  }
+}

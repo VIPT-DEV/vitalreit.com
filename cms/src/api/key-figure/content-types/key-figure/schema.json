@@ -16,6 +16,15 @@
     }
   },
   "attributes": {
+    "title": {
+      "type": "string",
+      "default": "Key figures",
+      "pluginOptions": {
+        "i18n": {
+          "localized": false
+        }
+      }
+    },
     "assetsUnderManagement": {
       "type": "component",
       "component": "elements.stat",

@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import reportFilingChecks from './document-checks/report-filing';
+import applyAdminLayout from './admin-layout';
 
 export default {
   /**
@@ -11,7 +12,10 @@ export default {
   },
 
   /**
-   * Runs before the app starts.
+   * Runs on every start, after the database and the admin's view settings are ready.
+   * Applies friendly labels, help text and list columns to the admin (see src/admin-layout).
    */
-  bootstrap(/* { strapi }: { strapi: Core.Strapi } */) {},
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    await applyAdminLayout(strapi);
+  },
 };
