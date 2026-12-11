@@ -1,5 +1,5 @@
 // Seeds Strapi with the sitemap's people, leadership groups, properties, pages,
-// news topics, report types and placeholder single types, through the REST API. See seed/README.md.
+// news topics, report types, placeholder news and placeholder single types, through the REST API. See seed/README.md.
 //
 //   npm run seed                       dry run: prints what would change, writes nothing
 //   npm run seed -- --apply            creates (and publishes) missing entries, and fills
@@ -49,6 +49,7 @@ const data = {
   pages: readJson('seed', 'data', 'pages.json'),
   topics: readJson('seed', 'data', 'news-topics.json'),
   reportTypes: readJson('seed', 'data', 'report-types.json'),
+  news: readJson('seed', 'data', 'news-placeholders.json'),
   singles: readJson('seed', 'data', 'singles.json'),
 };
 validate(data);
@@ -76,21 +77,32 @@ async function run() {
     label: 'Leadership groups', plural: 'leadership-groups', key: 'name', fields: ['name', 'order'], items: data.groups,
     relation: { field: 'members', keyField: 'slug', ids: peopleIds },
   });
-  await syncCollection({
+  const propertyIds = await syncCollection({
     label: 'Properties', plural: 'properties', key: 'slug', fields: ['name', 'slug', 'city', 'region', 'country'], items: data.properties,
     createDefaults: { stage: 'Completed' },
   });
   await syncCollection({
     label: 'Pages', plural: 'pages', key: 'path', fields: ['title', 'path', 'template'], items: data.pages,
   });
-  await syncCollection({
+  const topicIds = await syncCollection({
     label: 'News topics', plural: 'news-topics', key: 'slug', fields: ['name', 'slug'], items: data.topics,
   });
   await syncCollection({
     label: 'Report types', plural: 'report-types', key: 'name', fields: ['name', 'frequency', 'order'], items: data.reportTypes,
   });
-  // The Investor Relations contact names its person by slug; Strapi needs the documentId.
+  await syncCollection({
+    label: 'News (placeholders)', plural: 'news-events', key: 'slug', fields: ['title', 'slug', 'date', 'type', 'summary'], items: data.news,
+    relation: { field: 'topics', keyField: 'slug', ids: topicIds },
+  });
+  // Single types name people and properties by slug; Strapi needs their documentId.
   const singles = structuredClone(data.singles);
+  for (const section of singles.homepage?.sections ?? []) {
+    for (const item of section.items ?? []) {
+      if (!item.property) continue;
+      if (propertyIds.has(item.property)) item.property = propertyIds.get(item.property);
+      else delete item.property; // dry run on an empty database: the property doesn't exist yet
+    }
+  }
   const ir = singles.global?.irContact;
   if (ir?.person) {
     if (peopleIds.has(ir.person)) ir.person = peopleIds.get(ir.person);
@@ -257,7 +269,7 @@ function toQuery(obj, prefix = '') {
 
 // ---------- validation ----------
 
-function validate({ people, groups, properties, pages, topics, reportTypes, singles }) {
+function validate({ people, groups, properties, pages, topics, reportTypes, news, singles }) {
   const errors = [];
   const schema = (type) => readJson('src', 'api', type, 'content-types', type, 'schema.json').attributes;
   const property = schema('property');
@@ -312,6 +324,20 @@ function validate({ people, groups, properties, pages, topics, reportTypes, sing
   dupes(reportTypes.map((t) => t.name), 'report type name', errors);
   dupes(reportTypes.map((t) => t.order), 'report type order', errors);
 
+  // Placeholder news must say so, so it can't be mistaken for a real announcement.
+  const newsSlugRe = new RegExp(schema('news-event').slug.regex);
+  const topicSlugs = new Set(topics.map((t) => t.slug));
+  for (const n of news) {
+    if (!n.title?.startsWith('PLACEHOLDER')) errors.push(`News "${n.slug}": placeholder titles must start with "PLACEHOLDER"`);
+    if (!newsSlugRe.test(n.slug) || !n.slug.startsWith('placeholder-')) errors.push(`News "${n.slug}": slug must be valid and start with "placeholder-"`);
+    for (const t of n.topics ?? []) if (!topicSlugs.has(t)) errors.push(`News "${n.slug}" lists unknown topic "${t}"`);
+  }
+  dupes(news.map((n) => n.slug), 'news slug', errors);
+  const propertySlugs = new Set(properties.map((p) => p.slug));
+  for (const section of singles.homepage?.sections ?? []) {
+    for (const item of section.items ?? []) if (item.property && !propertySlugs.has(item.property)) errors.push(`Homepage lists unknown property "${item.property}"`);
+  }
+
   const irPerson = singles.global?.irContact?.person;
   if (irPerson && !slugs.has(irPerson)) errors.push(`Global Investor Relations contact lists unknown person "${irPerson}"`);
   for (const chart of ['regionalSpread', 'assetMix']) {
@@ -329,7 +355,7 @@ function validate({ people, groups, properties, pages, topics, reportTypes, sing
   }
 
   if (errors.length) fail(`Seed data failed its checks:\n  - ${errors.join('\n  - ')}`);
-  console.log(`Data checks passed: ${properties.length} properties (${Object.entries(counts).map(([c, n]) => `${c} ${n}`).join(', ')}), ${people.length} people, ${groups.length} groups, ${pages.length} pages, ${topics.length} news topics, ${reportTypes.length} report types.\n`);
+  console.log(`Data checks passed: ${properties.length} properties (${Object.entries(counts).map(([c, n]) => `${c} ${n}`).join(', ')}), ${people.length} people, ${groups.length} groups, ${pages.length} pages, ${topics.length} news topics, ${reportTypes.length} report types, ${news.length} placeholder news items.\n`);
 }
 
 function dupes(values, what, errors) {

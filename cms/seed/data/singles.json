@@ -1,6 +1,87 @@
 {
   "homepage": {
-    "title": "Vital Infrastructure"
+    "title": "Vital Infrastructure",
+    "sections": [
+      {
+        "__component": "sections.hero",
+        "heading": "Built for care. Built for value.",
+        "intro": "Vital owns and manages essential healthcare infrastructure across global markets, supporting care and creating long-term value for investors and partners.",
+        "quickLinks": [
+          {
+            "title": "Financial results",
+            "link": {
+              "label": "Download the latest quarterly results",
+              "url": "/investors/reports-filings"
+            }
+          },
+          {
+            "title": "Investor presentation",
+            "link": {
+              "label": "Download latest presentation",
+              "url": "/investors/reports-filings"
+            }
+          },
+          {
+            "title": "Investors",
+            "link": {
+              "label": "Explore investor resources",
+              "url": "/investors"
+            }
+          },
+          {
+            "title": "Portfolio",
+            "link": {
+              "label": "Explore our portfolio",
+              "url": "/portfolio"
+            }
+          }
+        ]
+      },
+      {
+        "__component": "sections.key-figures",
+        "showAssetsUnderManagement": true,
+        "showPropertyCount": true,
+        "showRegionalSpread": true,
+        "showAssetMix": true
+      },
+      {
+        "__component": "sections.featured",
+        "heading": "Our properties",
+        "link": {
+          "label": "View all properties",
+          "url": "/portfolio/our-properties"
+        },
+        "layout": "Carousel",
+        "source": "Chosen items",
+        "items": [
+          {
+            "property": "1095-carling"
+          },
+          {
+            "property": "darwin-private-hospital"
+          },
+          {
+            "property": "east-new-york-health-hub"
+          },
+          {
+            "property": "dundas-centre-medical"
+          }
+        ]
+      },
+      {
+        "__component": "sections.latest-news",
+        "heading": "Latest news",
+        "link": {
+          "label": "Read all news",
+          "url": "/investors/news-events"
+        },
+        "count": 5
+      },
+      {
+        "__component": "sections.site-block",
+        "block": "Leasing and tenant support"
+      }
+    ]
   },
   "contact": {
     "title": "Contact",
