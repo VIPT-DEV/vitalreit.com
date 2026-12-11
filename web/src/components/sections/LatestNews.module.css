@@ -1,0 +1,8 @@
+.list { max-width: 36rem; }
+.item { position: relative; display: grid; gap: 0.15rem; padding-block: var(--space-sm); border-bottom: 1px solid var(--color-line); }
+.item:first-child { padding-top: 0; }
+.title { font-size: var(--text-small); font-weight: var(--weight-semibold); }
+.title a::after { content: ''; position: absolute; inset: 0; }
+.item:hover .title { color: var(--color-blue); }
+.date { font-size: var(--text-small); color: var(--color-muted); }
+.empty { color: var(--color-muted); }

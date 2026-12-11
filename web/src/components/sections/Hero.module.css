@@ -1,0 +1,18 @@
+.heading { font-size: var(--text-display); }
+.intro { margin-top: var(--space-sm); max-width: 38rem; font-size: var(--text-lead); color: var(--color-muted); }
+.cta { margin-top: var(--space-md); }
+.media { margin-top: var(--space-lg); aspect-ratio: 2 / 1; }
+.quickLinks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-md) var(--space-lg);
+  margin-top: var(--space-md);
+}
+.quickLink { border-top: 1px solid var(--color-line); padding-top: 0.875rem; display: grid; gap: 0.25rem; }
+.quickTitle { font-size: var(--text-small); font-weight: var(--weight-semibold); }
+.quickText { font-size: var(--text-small); color: var(--color-muted); }
+.quickLink :global(.link-arrow) { font-size: var(--text-xs); }
+
+@media (max-width: 699px) {
+  .media { aspect-ratio: 4 / 3; }
+}
