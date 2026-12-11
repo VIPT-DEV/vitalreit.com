@@ -1,0 +1,12 @@
+.intro { color: var(--color-muted); max-width: 38rem; margin: calc(-1 * var(--space-md)) 0 var(--space-lg); }
+.rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--space-lg) var(--space-sm); }
+.card { position: relative; display: grid; gap: 0.75rem; }
+.media { aspect-ratio: 3 / 2; }
+.caption { display: flex; justify-content: space-between; gap: var(--space-xs); }
+.title { font-size: var(--text-small); font-weight: var(--weight-semibold); }
+/* The whole card is clickable through the title link */
+.title a::after { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.card:hover .title { color: var(--color-blue); }
+.subtitle, .text { font-size: var(--text-xs); color: var(--color-muted); }
+.icon { color: var(--color-muted); flex: none; }
+.card:hover .icon { color: var(--color-blue); }

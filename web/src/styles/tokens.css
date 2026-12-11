@@ -1,0 +1,53 @@
+/*
+ * Brand tokens: the one place for the site's colours, font, sizes and shapes.
+ * Taken from the wireframes (no brand guide yet). To rebrand, change the values here;
+ * components only use these variables. The font itself is loaded in src/app/layout.tsx.
+ */
+:root {
+  /* Colours */
+  --color-navy: #00325d;
+  --color-navy-dark: #0a1f2e;
+  --color-blue: #009cde;        /* links, figures, buttons */
+  --color-blue-dark: #0079ad;   /* button hover */
+  --color-ink: #142033;         /* headings and body text */
+  --color-muted: #5f6b7b;       /* secondary text */
+  --color-line: #d7dde4;        /* dividers and borders */
+  --color-surface: #f4f4f4;     /* grey tiles and image placeholders */
+  --color-white: #ffffff;
+  --color-focus: #009cde;
+
+  /* Chart segments, in order (donut charts and their legends) */
+  --chart-1: #0a1f2e;
+  --chart-2: #00325d;
+  --chart-3: #009cde;
+  --chart-4: #0072a8;
+  --chart-5: #8fb8d1;
+  --chart-6: #c7dbe8;
+
+  /* Type */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-display: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);  /* page heading (h1) */
+  --text-h2: clamp(2rem, 1.6rem + 1.6vw, 3rem);             /* section heading */
+  --text-h3: 1.375rem;
+  --text-figure: clamp(2.5rem, 2rem + 2vw, 3.5rem);         /* key figure numbers */
+  --text-lead: 1.125rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-xs: 0.8125rem;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --tracking-tight: -0.02em;
+
+  /* Layout */
+  --page-width: 80rem;                         /* content width: 1280px */
+  --gutter: clamp(1.25rem, 5vw, 5rem);         /* page side margins */
+  --header-height: 5rem;
+  --space-section: clamp(3.5rem, 7vw, 6.5rem); /* padding above and below each section */
+  --space-lg: 2.5rem;
+  --space-md: 1.5rem;
+  --space-sm: 1rem;
+  --space-xs: 0.5rem;
+  --radius: 10px;
+  --radius-sm: 6px;
+}

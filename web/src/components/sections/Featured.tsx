@@ -1,8 +1,11 @@
 import { getPropertiesInDevelopment } from '@/lib/content';
-import type { Locale } from '@/lib/i18n';
+import { t, type Locale } from '@/lib/i18n';
 import type { Link, Media as MediaType, PropertySummary } from '@/lib/types';
+import { Carousel } from '../Carousel';
+import { ArrowUpRight } from '../Icons';
 import { Media } from '../Media';
 import { SmartLink } from '../SmartLink';
+import styles from './Featured.module.css';
 
 type Item = { id: number; title?: string; subtitle?: string; text?: string; image?: MediaType | null; link?: Link | null; property?: PropertySummary | null };
 type Props = {
@@ -22,26 +25,38 @@ function fromProperty(item: Item) {
   };
 }
 
-/** Featured rows or a carousel. The carousel's scrolling is part of the styling phase; for now it's a list. */
 export async function Featured({ section, lang }: Props) {
   const items = section.source === 'Properties in development'
     ? (await getPropertiesInDevelopment(lang)).map((property, i) => fromProperty({ id: i, property }))
     : section.items.map(fromProperty);
+  const cards = items.map((item, i) => (
+    <li key={i} className={styles.card}>
+      <Media media={item.image} lang={lang} className={styles.media} />
+      <div className={styles.caption}>
+        <div>
+          <h3 className={styles.title}>{item.link ? <SmartLink link={item.link} lang={lang}>{item.title}</SmartLink> : item.title}</h3>
+          {item.subtitle && <p className={styles.subtitle}>{item.subtitle}</p>}
+          {item.text && <p className={styles.text}>{item.text}</p>}
+        </div>
+        {item.link && <ArrowUpRight className={styles.icon} />}
+      </div>
+    </li>
+  ));
+  const words = t(lang);
   return (
-    <section data-layout={section.layout}>
-      {section.heading && <h2>{section.heading}</h2>}
-      {section.intro && <p>{section.intro}</p>}
-      {section.link && <SmartLink link={section.link} lang={lang} />}
-      <ul>
-        {items.map((item, i) => (
-          <li key={i}>
-            <Media media={item.image} lang={lang} />
-            <strong>{item.link ? <SmartLink link={item.link} lang={lang}>{item.title}</SmartLink> : item.title}</strong>
-            {item.subtitle && <p>{item.subtitle}</p>}
-            {item.text && <p>{item.text}</p>}
-          </li>
-        ))}
-      </ul>
+    <section className="section">
+      <div className="container">
+        {(section.heading || section.link) && (
+          <div className="section-head">
+            {section.heading && <h2>{section.heading}</h2>}
+            {section.link && <SmartLink link={section.link} lang={lang} arrow className="link-arrow" />}
+          </div>
+        )}
+        {section.intro && <p className={styles.intro}>{section.intro}</p>}
+        {section.layout === 'Carousel'
+          ? <Carousel label={section.heading ?? ''} words={{ previous: words.previous, next: words.next }}>{cards}</Carousel>
+          : <ul className={styles.rows}>{cards}</ul>}
+      </div>
     </section>
   );
 }

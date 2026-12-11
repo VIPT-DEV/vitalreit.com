@@ -1,0 +1,6 @@
+.media {
+  width: 100%;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  object-fit: cover;
+}

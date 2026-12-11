@@ -22,7 +22,7 @@ export function Sections({ sections, lang }: { sections: Section[]; lang: Locale
       case 'sections.site-block': return <SiteBlock key={key} section={s} lang={lang} />;
       default:
         return process.env.NODE_ENV === 'development'
-          ? <p key={key}><em>Section “{section.__component}” isn’t built yet (Phase 4b).</em></p>
+          ? <p key={key} className="section container"><em>Section “{section.__component}” isn’t built yet (Phase 4b).</em></p>
           : null;
     }
   });

@@ -1,0 +1,11 @@
+.figure { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; gap: var(--space-sm) var(--space-lg); height: 100%; }
+.title { grid-column: 1 / -1; font-size: var(--text-body); font-weight: var(--weight-semibold); }
+.chart { width: 8.5rem; height: 8.5rem; align-self: center; }
+.legend { align-self: center; font-size: var(--text-xs); }
+.legend li { display: flex; align-items: center; gap: 0.75rem; padding-block: 0.45rem; border-bottom: 1px solid var(--color-line); }
+.dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; flex: none; }
+
+@media (max-width: 399px) {
+  .figure { grid-template-columns: 1fr; justify-items: center; }
+  .legend { width: 100%; }
+}
