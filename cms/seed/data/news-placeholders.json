@@ -1,0 +1,53 @@
+[
+  {
+    "title": "PLACEHOLDER – Monthly distribution announcement",
+    "slug": "placeholder-monthly-distribution-announcement",
+    "date": "2026-10-15",
+    "type": "Press release",
+    "summary": "Placeholder news item for reviewing the layout. Delete before launch.",
+    "topics": [
+      "distributions"
+    ]
+  },
+  {
+    "title": "PLACEHOLDER – Debenture offering announcement",
+    "slug": "placeholder-debenture-offering-announcement",
+    "date": "2026-10-13",
+    "type": "Press release",
+    "summary": "Placeholder news item for reviewing the layout. Delete before launch.",
+    "topics": [
+      "capital-markets",
+      "financing"
+    ]
+  },
+  {
+    "title": "PLACEHOLDER – Quarterly results timing",
+    "slug": "placeholder-quarterly-results-timing",
+    "date": "2026-10-01",
+    "type": "Press release",
+    "summary": "Placeholder news item for reviewing the layout. Delete before launch.",
+    "topics": [
+      "financial-results"
+    ]
+  },
+  {
+    "title": "PLACEHOLDER – New lease announcement",
+    "slug": "placeholder-new-lease-announcement",
+    "date": "2026-09-14",
+    "type": "Press release",
+    "summary": "Placeholder news item for reviewing the layout. Delete before launch.",
+    "topics": [
+      "portfolio-operations"
+    ]
+  },
+  {
+    "title": "PLACEHOLDER – Credit facility announcement",
+    "slug": "placeholder-credit-facility-announcement",
+    "date": "2026-09-01",
+    "type": "Press release",
+    "summary": "Placeholder news item for reviewing the layout. Delete before launch.",
+    "topics": [
+      "financing"
+    ]
+  }
+]
