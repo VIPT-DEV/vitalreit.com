@@ -59,3 +59,8 @@ export function mediaUrl(url: string | undefined | null): string | null {
   if (!url) return null;
   return url.startsWith('/') ? `${process.env.STRAPI_URL?.replace(/\/+$/, '')}${url}` : url;
 }
+
+/** Where a download points: the uploaded file if there is one, otherwise the URL typed in Strapi. */
+export function fileHref(item: { file?: { url: string } | null; url?: string | null }): string | null {
+  return mediaUrl(item.file?.url) ?? (item.url || null);
+}

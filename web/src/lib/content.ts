@@ -1,7 +1,8 @@
 import 'server-only';
+import { cacheLife, cacheTag } from 'next/cache';
 import { strapiGet } from './strapi';
 import type { Locale } from './i18n';
-import type { Global, Homepage, KeyFigures, NewsSummary, PropertySummary } from './types';
+import type { Global, Homepage, InvestorEvent, KeyFigures, NewsSummary, Page, PropertySummary, ReportFiling } from './types';
 
 /** What each page asks Strapi for. Populates are explicit so responses stay small and predictable. */
 
@@ -29,22 +30,104 @@ export async function getKeyFigures(lang: Locale) {
   }, 'key-figure'));
 }
 
+/** What to fetch for each section type a page can hold. A dynamic zone's "on" asks for each component's own fields and media. */
+const file = { fields: ['url', 'name', 'ext', 'size', 'alternativeText'] };
+const sectionsPopulate = {
+  on: {
+    'sections.hero': { populate: { image: true, link: true, quickLinks: { populate: ['link'] } } },
+    'sections.key-figures': true,
+    'sections.featured': { populate: { link: true, items: { populate: { image: true, link: true, property: propertyFields } } } },
+    'sections.latest-news': { populate: ['link'] },
+    'sections.site-block': true,
+    'sections.card-grid': { populate: { link: true, cards: { populate: ['link'] } } },
+    'sections.media-list': { populate: { link: true, image: true, items: { populate: ['link'] } } },
+    'sections.downloads': { populate: {
+      highlight: { populate: { file, otherEditions: { populate: { file } } } },
+      groups: { populate: { items: { populate: { file } } } },
+    } },
+    'sections.faq': { populate: ['items'] },
+    'sections.cta': { populate: ['link'] },
+    'sections.logo-wall': { populate: { partners: { fields: ['name', 'website'], populate: ['logo'] } } },
+    'sections.rich-text': true,
+    'sections.contact-form': { populate: ['image'] },
+    'sections.map': true,
+    'sections.investor-events': true,
+    'sections.latest-results': { populate: { link: true, rows: { populate: { reportType: { fields: ['name'] } } } } },
+    'sections.tables': { populate: { tables: { populate: { rows: true, download: { populate: { file } } } }, card: { populate: ['link'] } } },
+    'sections.analysts': { populate: { analysts: { populate: ['logo'] } } },
+  },
+};
+
 export async function getHomepage(lang: Locale) {
   return one(await strapiGet<{ data: Homepage }>('homepage', {
     locale: lang,
-    populate: {
-      seo: true,
-      sections: {
-        on: {
-          'sections.hero': { populate: { image: true, link: true, quickLinks: { populate: ['link'] } } },
-          'sections.key-figures': true,
-          'sections.featured': { populate: { link: true, items: { populate: { image: true, link: true, property: propertyFields } } } },
-          'sections.latest-news': { populate: ['link'] },
-          'sections.site-block': true,
-        },
-      },
-    },
+    populate: { seo: true, sections: sectionsPopulate },
   }, 'homepage'));
+}
+
+/** The published page at this path ("/about/careers"), or null. */
+export async function getPageByPath(lang: Locale, path: string) {
+  const res = await strapiGet<{ data: Page[] }>('pages', {
+    locale: lang,
+    filters: { path: { $eq: path } },
+    populate: { seo: true, sections: sectionsPopulate },
+  }, 'pages');
+  return res?.data?.[0] ?? null;
+}
+
+/** Every published page's path, for building the pages ahead of time. */
+export async function getPagePaths(lang: Locale) {
+  const res = await strapiGet<{ data: { path: string }[] }>('pages', {
+    locale: lang, fields: ['path'], pagination: { pageSize: 200 },
+  }, 'pages');
+  return (res?.data ?? []).map((p) => p.path);
+}
+
+/**
+ * Investor events around now: the next upcoming one and the latest past ones.
+ * "Now" is worked out inside the cache, so the split refreshes with the data (every few minutes).
+ */
+export async function getInvestorEvents(lang: Locale, count: number) {
+  'use cache';
+  cacheLife('minutes');
+  cacheTag('strapi', 'strapi:investor-events');
+  const now = new Date().toISOString();
+  const fields = ['title', 'start', 'end', 'description', 'webcastUrl', 'resultsYear', 'resultsQuarter'];
+  const [upcoming, past] = await Promise.all([
+    strapiGet<{ data: InvestorEvent[] }>('investor-events', {
+      locale: lang, fields, filters: { start: { $gte: now } }, sort: ['start:asc'], pagination: { pageSize: 1 },
+    }, 'investor-events'),
+    strapiGet<{ data: InvestorEvent[] }>('investor-events', {
+      locale: lang, fields, filters: { start: { $lt: now } }, sort: ['start:desc'], pagination: { pageSize: Math.max(count, 1) * 4 },
+    }, 'investor-events'),
+  ]);
+  return { next: upcoming?.data?.[0] ?? null, past: past?.data ?? [] };
+}
+
+const QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4'];
+
+/**
+ * The latest quarter that has any document of the given types, with those documents and that quarter's results webcast.
+ * Annual documents are not included: the block is about quarterly results.
+ */
+export async function getLatestResults(lang: Locale, reportTypeIds: string[]) {
+  const filings = reportTypeIds.length ? (await strapiGet<{ data: ReportFiling[] }>('reports-filings', {
+    locale: lang,
+    filters: { reportType: { documentId: { $in: reportTypeIds } }, period: { $in: QUARTERS } },
+    sort: ['year:desc', 'period:desc', 'date:desc'],
+    pagination: { pageSize: 50 },
+    populate: { file, reportType: { fields: ['name'] } },
+  }, 'reports-filings'))?.data ?? [] : [];
+  const latest = filings[0];
+  if (!latest) return null;
+  const documents = filings.filter((f) => f.year === latest.year && f.period === latest.period);
+  const webcast = (await strapiGet<{ data: InvestorEvent[] }>('investor-events', {
+    locale: lang,
+    fields: ['title', 'start', 'webcastUrl'],
+    filters: { resultsYear: { $eq: latest.year }, resultsQuarter: { $eq: latest.period }, webcastUrl: { $notNull: true } },
+    pagination: { pageSize: 1 },
+  }, 'investor-events'))?.data?.[0] ?? null;
+  return { year: latest.year, quarter: latest.period, documents, webcast };
 }
 
 export async function getLatestNews(lang: Locale, count: number) {

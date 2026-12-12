@@ -1,6 +1,7 @@
-.heading { font-size: var(--text-display); }
+.head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-sm) var(--space-lg); }
+.heading { font-size: var(--text-display); max-width: 50rem; }
 .intro { margin-top: var(--space-sm); max-width: 38rem; font-size: var(--text-lead); color: var(--color-muted); }
-.cta { margin-top: var(--space-md); }
+.cta { font-size: var(--text-body); }
 .media { margin-top: var(--space-lg); aspect-ratio: 2 / 1; }
 .quickLinks {
   display: grid;

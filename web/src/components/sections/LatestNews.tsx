@@ -4,12 +4,12 @@ import type { Link } from '@/lib/types';
 import { SmartLink } from '../SmartLink';
 import styles from './LatestNews.module.css';
 
-type Props = { section: { heading?: string; link?: Link | null; count: number }; lang: Locale };
+type Props = { section: { heading?: string; link?: Link | null; count: number }; lang: Locale; id?: string };
 
-export async function LatestNews({ section, lang }: Props) {
+export async function LatestNews({ section, lang, id }: Props) {
   const news = await getLatestNews(lang, section.count);
   return (
-    <section className="section">
+    <section className="section" id={id}>
       <div className="container">
         {(section.heading || section.link) && (
           <div className="section-head">

@@ -1,0 +1,5 @@
+.title { font-size: var(--text-display); max-width: 40rem; }
+.intro { margin-top: var(--space-sm); max-width: 38rem; font-size: var(--text-lead); color: var(--color-muted); }
+.date { margin-bottom: var(--space-sm); font-size: var(--text-small); font-weight: var(--weight-semibold); color: var(--color-blue); }
+.centred { text-align: center; }
+.centred .title, .centred .intro { margin-inline: auto; }

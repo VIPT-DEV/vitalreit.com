@@ -1,0 +1,5 @@
+.wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-md) var(--space-sm); align-items: center; }
+.partner { display: flex; align-items: center; min-height: 3rem; }
+.logo { max-height: 2.5rem; width: auto; filter: grayscale(1); opacity: 0.75; }
+.partner a:hover .logo { filter: none; opacity: 1; }
+.name { font-size: var(--text-lead); font-weight: var(--weight-semibold); color: var(--color-muted); letter-spacing: var(--tracking-tight); }
