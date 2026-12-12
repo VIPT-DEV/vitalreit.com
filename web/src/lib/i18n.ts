@@ -29,18 +29,48 @@ export function formatDate(value: string, lang: Locale): string {
   });
 }
 
+/** Event times are shown in Vital's head-office time zone. */
+export const SITE_TIME_ZONE = 'America/Toronto';
+
+/** "October 14, 2026" (a date-only value is read as that calendar day; a date-time in the head-office time zone). */
+export function formatLongDate(value: string, lang: Locale, parts: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'long', day: 'numeric' }): string {
+  const dateOnly = value.length === 10;
+  return new Date(dateOnly ? `${value}T00:00:00Z` : value).toLocaleDateString(DATE_LOCALES[lang], {
+    ...parts, timeZone: dateOnly ? 'UTC' : SITE_TIME_ZONE,
+  });
+}
+
+/** "June 3 – 4, 2026" for an event over several days, otherwise "June 3, 2026". */
+export function formatDateRange(start: string, end: string | null | undefined, lang: Locale): string {
+  const format = new Intl.DateTimeFormat(DATE_LOCALES[lang], { year: 'numeric', month: 'long', day: 'numeric', timeZone: SITE_TIME_ZONE });
+  return end && end > start ? format.formatRange(new Date(start), new Date(end)) : format.format(new Date(start));
+}
+
 /** Words the site shows that don't come from Strapi. */
 const DICTIONARY = {
   en: { skipToContent: 'Skip to content', menu: 'Main menu', openMenu: 'Open menu', closeMenu: 'Close menu', search: 'Search',
     previous: 'Previous', next: 'Next', footerMenu: 'Legal', social: 'Social media', language: 'Language',
     emailPlaceholder: 'Enter your email', signupComing: 'Sign-up opens soon.', notFoundTitle: 'Page not found',
     notFoundText: 'The page you were looking for doesn’t exist or has moved.', home: 'Go to the homepage', noNews: 'No news yet.',
-    imagePlaceholder: 'Image to come' },
+    imagePlaceholder: 'Image to come', currentAsOf: 'Current as of', results: 'Results', download: 'Download', otherEditions: 'Other language editions', showMore: 'Show more', viewProperty: 'View property details',
+    addToCalendar: 'Add to calendar', joinWebcast: 'Join webcast', listenToWebcast: 'Listen to webcast', watchWebcast: 'Watch webcast',
+    pastEvents: 'View past events', noEvents: 'No events scheduled yet.', firstName: 'First name', lastName: 'Last name',
+    company: 'Company', email: 'Email', phone: 'Phone number', message: 'Message', required: 'required', sendMessage: 'Send message',
+    formComing: 'The contact form opens soon. In the meantime, please use the contact details on this page.',
+    mapPlaceholder: 'Map to come', openMap: 'Open in Google Maps', properties: 'Properties', grossLeasableArea: 'Gross leasable area',
+    assetsUnderManagement: 'AUM', templateComing: 'This page’s data (the “{template}” template) is built in a later phase.' },
   fr: { skipToContent: 'Passer au contenu', menu: 'Menu principal', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', search: 'Recherche',
     previous: 'Précédent', next: 'Suivant', footerMenu: 'Mentions légales', social: 'Réseaux sociaux', language: 'Langue',
     emailPlaceholder: 'Votre courriel', signupComing: 'Inscription bientôt disponible.', notFoundTitle: 'Page introuvable',
     notFoundText: 'La page demandée n’existe pas ou a été déplacée.', home: 'Aller à l’accueil', noNews: 'Aucune nouvelle pour le moment.',
-    imagePlaceholder: 'Image à venir' },
+    imagePlaceholder: 'Image à venir', currentAsOf: 'En vigueur au', results: 'Résultats', download: 'Télécharger', otherEditions: 'Autres langues', showMore: 'Afficher plus', viewProperty: 'Voir l’immeuble',
+    addToCalendar: 'Ajouter au calendrier', joinWebcast: 'Rejoindre la webdiffusion', listenToWebcast: 'Écouter la webdiffusion',
+    watchWebcast: 'Voir la webdiffusion', pastEvents: 'Voir les événements passés', noEvents: 'Aucun événement prévu pour le moment.',
+    firstName: 'Prénom', lastName: 'Nom', company: 'Entreprise', email: 'Courriel', phone: 'Téléphone', message: 'Message',
+    required: 'obligatoire', sendMessage: 'Envoyer le message',
+    formComing: 'Le formulaire de contact sera bientôt disponible. D’ici là, veuillez utiliser les coordonnées de cette page.',
+    mapPlaceholder: 'Carte à venir', openMap: 'Ouvrir dans Google Maps', properties: 'Immeubles', grossLeasableArea: 'Superficie locative brute',
+    assetsUnderManagement: 'ASG', templateComing: 'Les données de cette page (modèle « {template} ») arrivent dans une phase ultérieure.' },
 } satisfies Record<Locale, Record<string, string>>;
 
 export const t = (lang: Locale) => DICTIONARY[lang];

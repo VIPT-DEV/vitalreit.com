@@ -1,20 +1,10 @@
 import NextLink from 'next/link';
 import { copyrightLine, currentYear, localizeHref, t, type Locale } from '@/lib/i18n';
-import type { Blocks, Global, KeyFigures } from '@/lib/types';
+import type { Global, KeyFigures } from '@/lib/types';
 import { SocialIcon } from './Icons';
+import { RichText } from './RichText';
 import { SmartLink } from './SmartLink';
 import styles from './Footer.module.css';
-
-/** Strapi "blocks" text with links (the newsletter consent line). Full rich text arrives with the section pages. */
-function SimpleBlocks({ blocks, lang, className }: { blocks?: Blocks; lang: Locale; className?: string }) {
-  return blocks?.map((block, i) => (
-    <p key={i} className={className}>
-      {block.children.map((child, j) => child.type === 'link' && child.url
-        ? <SmartLink key={j} lang={lang} link={{ url: child.url, label: child.children?.map((c) => c.text).join('') ?? child.url }} />
-        : <span key={j}>{child.text}</span>)}
-    </p>
-  ));
-}
 
 export async function Footer({ global, keyFigures, lang }: { global: Global | null; keyFigures: KeyFigures | null; lang: Locale }) {
   const words = t(lang);
@@ -28,7 +18,7 @@ export async function Footer({ global, keyFigures, lang }: { global: Global | nu
             <div className={styles.newsletterText}>
               <h2 id="newsletter-heading">{newsletter.heading}</h2>
               <p>{newsletter.text}</p>
-              <SimpleBlocks blocks={newsletter.consent} lang={lang} className={styles.consent} />
+              <RichText blocks={newsletter.consent} lang={lang} className={styles.consent} />
             </div>
             {/* The sign-up isn't connected yet: Vital hasn't chosen the email tool. */}
             <form className={styles.form} aria-describedby="newsletter-coming">

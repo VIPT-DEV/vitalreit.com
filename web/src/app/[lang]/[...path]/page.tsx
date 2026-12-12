@@ -1,0 +1,71 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { PageHeader } from '@/components/PageHeader';
+import { Sections } from '@/components/sections/Sections';
+import { getPageByPath, getPagePaths } from '@/lib/content';
+import { isEnabledLocale, t, type Locale } from '@/lib/i18n';
+import type { Page } from '@/lib/types';
+import styles from './page.module.css';
+
+/**
+ * Every page made in Strapi's Page type, at its path (/about, /investors/governance…).
+ * The page's template decides the layout: Sections pages show their sections; Legal pages a centred text column.
+ * Templates with their own data (Leadership, News listing, Property search…) are built in later phases;
+ * until then they show their title, intro and any sections.
+ */
+
+// Paths are lowercase words joined by hyphens (the same rule Strapi enforces), so anything else is a 404 without asking Strapi.
+const SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+async function load(params: Promise<{ lang: string; path: string[] }>): Promise<{ lang: Locale; page: Page } | null> {
+  const { lang, path } = await params;
+  if (!isEnabledLocale(lang) || !path.every((s) => SEGMENT.test(s))) return null;
+  const page = await getPageByPath(lang, `/${path.join('/')}`);
+  return page ? { lang, page } : null;
+}
+
+export async function generateStaticParams({ params }: { params: { lang: string } }) {
+  const paths = isEnabledLocale(params.lang) ? await getPagePaths(params.lang) : [];
+  // Next needs at least one path to build ahead of time; pages added later are built on their first visit.
+  return paths.length ? paths.map((p) => ({ path: p.slice(1).split('/') })) : [{ path: ['about'] }];
+}
+
+export async function generateMetadata({ params }: PageProps<'/[lang]/[...path]'>): Promise<Metadata> {
+  const found = await load(params);
+  if (!found) return {};
+  const { page } = found;
+  // Only set keys that have a value (see the homepage's page.tsx).
+  const metadata: Metadata = { title: page.seo?.metaTitle || page.title };
+  const description = page.seo?.metaDescription || page.intro;
+  if (description) metadata.description = description;
+  if (page.seo?.noindex) metadata.robots = { index: false };
+  return metadata;
+}
+
+export default async function StrapiPage({ params }: PageProps<'/[lang]/[...path]'>) {
+  const found = await load(params);
+  if (!found) notFound();
+  const { lang, page } = found;
+  const sections = page.sections ?? [];
+
+  if (page.template === 'Legal') {
+    return (
+      <div className={styles.legal}>
+        <PageHeader title={page.title} intro={page.intro} lastUpdated={page.lastUpdated} centred lang={lang} />
+        <Sections sections={sections} lang={lang} startsPage={false} />
+      </div>
+    );
+  }
+
+  // A page that starts with a Hero uses it as its heading; otherwise the page's title and intro.
+  const startsWithHero = sections[0]?.__component === 'sections.hero';
+  return (
+    <>
+      {!startsWithHero && <PageHeader title={page.title} intro={page.intro} lang={lang} />}
+      {page.template !== 'Sections' && process.env.NODE_ENV === 'development' && (
+        <p className="section container"><em>{t(lang).templateComing.replace('{template}', page.template)}</em></p>
+      )}
+      <Sections sections={sections} lang={lang} startsPage={startsWithHero} />
+    </>
+  );
+}

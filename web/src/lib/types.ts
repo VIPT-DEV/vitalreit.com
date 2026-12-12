@@ -37,8 +37,30 @@ export type KeyFigures = {
 export type PropertySummary = { slug: string; name: string; city: string; country: string; images?: Media[] | null };
 export type NewsSummary = { documentId: string; slug: string; title: string; date: string; type: string; topics?: { name: string }[] };
 
-/** Strapi "blocks" rich text (paragraphs with text and link children). */
-export type Blocks = { type: string; children: { type: string; text?: string; url?: string; children?: { text: string }[] }[] }[];
+/** Strapi "blocks" rich text: paragraphs, headings, lists, quotes, code and images, with inline text and links. */
+export type InlineNode =
+  | { type: 'text'; text: string; bold?: boolean; italic?: boolean; underline?: boolean; strikethrough?: boolean; code?: boolean }
+  | { type: 'link'; url: string; children: InlineNode[] };
+export type ListItem = { type: 'list-item'; children: InlineNode[] };
+export type Block =
+  | { type: 'paragraph' | 'quote'; children: InlineNode[] }
+  | { type: 'heading'; level: 1 | 2 | 3 | 4 | 5 | 6; children: InlineNode[] }
+  | { type: 'list'; format: 'ordered' | 'unordered'; children: (ListItem | Extract<Block, { type: 'list' }>)[] }
+  | { type: 'code'; children: InlineNode[] }
+  | { type: 'image'; image: Media };
+export type Blocks = Block[];
+
+export type Download = { label: string; file?: (Media & { ext?: string; size?: number }) | null; url?: string | null };
+export type Partner = { documentId: string; name: string; website?: string | null; logo?: Media | null };
+export type InvestorEvent = {
+  documentId: string; title: string; start: string; end?: string | null; description?: string | null;
+  webcastUrl?: string | null; resultsYear?: number | null; resultsQuarter?: string | null;
+};
+export type ReportFiling = {
+  documentId: string; title: string; year: number; period: string; date: string;
+  file?: (Media & { ext?: string; size?: number }) | null; externalUrl?: string | null; reportType?: { documentId: string } | null;
+};
+export type Table = { title: string; rows: { label: string; value: string }[]; download?: Download | null };
 
 export type Section =
   | { __component: 'sections.hero'; id: number; heading: string; intro?: string; image?: Media | null; link?: Link | null; quickLinks: Card[] }
@@ -49,6 +71,31 @@ export type Section =
       items: { id: number; title?: string; subtitle?: string; text?: string; image?: Media | null; link?: Link | null; property?: PropertySummary | null }[] }
   | { __component: 'sections.latest-news'; id: number; heading?: string; link?: Link | null; count: number }
   | { __component: 'sections.site-block'; id: number; block: 'Investor Relations contact' | 'Leasing and tenant support' }
-  | { __component: string; id: number };
+  | { __component: 'sections.card-grid'; id: number; heading?: string; intro?: string; link?: Link | null;
+      layout: 'Cards' | 'Columns beside heading' | 'List'; cards: Card[] }
+  | { __component: 'sections.media-list'; id: number; heading?: string; intro?: string; link?: Link | null; image?: Media | null; items: Card[] }
+  | { __component: 'sections.downloads'; id: number; heading?: string; intro?: string;
+      highlight?: { title: string; text?: string; file?: Download['file']; url?: string | null; otherEditions: Download[] } | null;
+      groups: { id: number; title?: string; items: Download[] }[] }
+  | { __component: 'sections.faq'; id: number; heading?: string; items: { id: number; question: string; answer: Blocks }[] }
+  | { __component: 'sections.cta'; id: number; heading: string; text?: string; link?: Link | null; style: 'Plain' | 'Boxed' }
+  | { __component: 'sections.logo-wall'; id: number; heading?: string; intro?: string; partners: Partner[] }
+  | { __component: 'sections.rich-text'; id: number; body: Blocks }
+  | { __component: 'sections.contact-form'; id: number; heading?: string; intro?: string; image?: Media | null; buttonLabel?: string; successMessage?: string }
+  | { __component: 'sections.map'; id: number; heading?: string; address?: string; phone?: string; latitude: number; longitude: number; zoom?: number }
+  | { __component: 'sections.investor-events'; id: number; heading?: string; intro?: string; display: 'Calendar' | 'Webcasts'; count: number }
+  | { __component: 'sections.latest-results'; id: number; heading?: string; link?: Link | null;
+      rows: { id: number; label: string; isWebcast?: boolean; reportType?: { documentId: string; name: string } | null }[] }
+  | { __component: 'sections.tables'; id: number; heading?: string; body?: Blocks | null; tables: Table[]; moreLabel?: string; card?: Card | null }
+  | { __component: 'sections.analysts'; id: number; heading?: string; intro?: string;
+      analysts: { id: number; firm: string; analyst?: string; logo?: Media | null; url?: string }[] };
+
+export type SectionOf<C extends Section['__component']> = Extract<Section, { __component: C }>;
 
 export type Homepage = { title: string; sections: Section[]; seo?: Seo };
+
+export type PageTemplate = 'Sections' | 'Leadership' | 'Property search' | 'News listing' | 'Reports and filings' | 'Glossary' | 'Legal' | 'Search results';
+export type Page = {
+  documentId: string; title: string; path: string; template: PageTemplate; intro?: string | null; lastUpdated?: string | null;
+  sections: Section[]; seo?: Seo;
+};

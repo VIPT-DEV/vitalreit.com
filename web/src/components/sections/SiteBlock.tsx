@@ -4,16 +4,16 @@ import { Media } from '../Media';
 import { SmartLink } from '../SmartLink';
 import styles from './SiteBlock.module.css';
 
-type Props = { section: { block: 'Investor Relations contact' | 'Leasing and tenant support' }; lang: Locale };
+type Props = { section: { block: 'Investor Relations contact' | 'Leasing and tenant support' }; lang: Locale; id?: string };
 
 /** A block edited once, in Global, and shown wherever this section is placed. */
-export async function SiteBlock({ section, lang }: Props) {
+export async function SiteBlock({ section, lang, id }: Props) {
   const global = await getGlobal(lang);
   if (!global) return null;
 
   if (section.block === 'Leasing and tenant support') {
     return (
-      <section className="section">
+      <section className="section" id={id}>
         <ul className={`container ${styles.cards}`}>
           {global.supportCards.map((card, i) => (
             <li key={i} className={styles.card}>
@@ -30,7 +30,7 @@ export async function SiteBlock({ section, lang }: Props) {
   const ir = global.irContact;
   if (!ir) return null;
   return (
-    <section className="section">
+    <section className="section" id={id}>
       <div className={`container ${styles.contact}`}>
         <div>
           {ir.heading && <h2>{ir.heading}</h2>}

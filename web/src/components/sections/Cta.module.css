@@ -1,0 +1,4 @@
+.cta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md) var(--space-lg); }
+.boxed { padding: var(--space-lg); background: var(--color-surface); border-radius: var(--radius); }
+.heading { font-size: var(--text-h2); }
+.text { margin-top: var(--space-sm); max-width: 38rem; font-size: var(--text-lead); color: var(--color-muted); }

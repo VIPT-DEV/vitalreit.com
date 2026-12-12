@@ -33,6 +33,7 @@ h1, h2, h3 { font-weight: var(--weight-medium); letter-spacing: var(--tracking-t
 /* Homepage and page sections, separated by a full-width line */
 .section { padding-block: var(--space-section); }
 .section + .section { border-top: 1px solid var(--color-line); }
+.section[id] { scroll-margin-top: var(--header-height); }
 
 /* Section heading with a link on the right ("Our properties … View all properties →") */
 .section-head {
@@ -44,6 +45,47 @@ h1, h2, h3 { font-weight: var(--weight-medium); letter-spacing: var(--tracking-t
   margin-bottom: var(--space-lg);
 }
 .section-head h2 { font-size: var(--text-h2); }
+
+/* The short paragraph under a section heading */
+.section-intro { max-width: 38rem; margin-bottom: var(--space-lg); font-size: var(--text-lead); color: var(--color-muted); }
+.section-head:has(+ .section-intro) { margin-bottom: var(--space-sm); }
+
+/*
+ * Two short sections side by side (e.g. "Latest news" beside "Q3 2026 Results"), as in the Investors wireframe.
+ * src/components/sections/Sections.tsx decides which sections pair up; on narrow screens they stack.
+ */
+.section-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-section) calc(var(--space-lg) * 1.5);
+  width: 100%;
+  max-width: calc(var(--page-width) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section-pair > .section { padding-block: 0; border-top: 0; }
+.section-pair > .section > .container { padding-inline: 0; }
+.section-pair .section-head h2 { font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); }
+@media (max-width: 899px) { .section-pair { grid-template-columns: 1fr; } }
+
+/* Buttons: filled blue, and a white one with a border */
+.button, .button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-small);
+  font-weight: var(--weight-semibold);
+}
+.button { background: var(--color-blue); color: var(--color-white); }
+.button:hover { background: var(--color-blue-dark); }
+.button-secondary { background: var(--color-white); border: 1px solid var(--color-line); }
+.button-secondary:hover { border-color: var(--color-blue); }
+.button svg, .button-secondary svg { width: 1.1em; height: 1.1em; flex: none; }
+.button:disabled { cursor: not-allowed; opacity: 0.7; }
 
 /* Blue link with an arrow icon */
 .link-arrow {

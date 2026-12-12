@@ -1,0 +1,4 @@
+/* Legal pages: one narrow, centred column of text under a centred heading (Privacy policy wireframe). */
+.legal :global(.container) { max-width: calc(42rem + 2 * var(--gutter)); }
+.legal :global(.section) + :global(.section) { border-top: 0; padding-top: 0; }
+.legal > :global(.section):first-child { border-bottom: 1px solid var(--color-line); margin-bottom: var(--space-section); }
