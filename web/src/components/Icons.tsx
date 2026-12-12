@@ -13,6 +13,7 @@ export const Plus = (p: IconProps) => <svg {...base} {...p}><path d="M12 6v12M6 
 export const Minus = (p: IconProps) => <svg {...base} {...p}><path d="M6 12h12" /></svg>;
 export const Mail = (p: IconProps) => <svg {...base} {...p}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></svg>;
 export const Phone = (p: IconProps) => <svg {...base} {...p}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>;
+export const ChevronDown = (p: IconProps) => <svg {...base} {...p}><path d="m7 10 5 5 5-5" /></svg>;
 export const Close = (p: IconProps) => <svg {...base} {...p}><path d="M6 6l12 12M18 6 6 18" /></svg>;
 
 const brand = { 'aria-hidden': true, focusable: false, viewBox: '0 0 24 24', width: 22, height: 22, fill: 'currentColor' } as const;

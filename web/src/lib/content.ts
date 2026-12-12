@@ -13,7 +13,7 @@ export async function getGlobal(lang: Locale) {
   return one(await strapiGet<{ data: Global }>('global', {
     locale: lang,
     populate: {
-      headerNav: true, footerNav: true, externalLinks: true, socialLinks: true, newsletter: true,
+      mainMenu: { populate: ['subLinks'] }, footerNav: true, externalLinks: true, socialLinks: true, newsletter: true,
       supportCards: { populate: ['link'] },
       irContact: { populate: { person: { fields: ['name', 'title'], populate: ['photo'] } } },
     },

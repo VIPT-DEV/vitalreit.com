@@ -655,6 +655,21 @@ export interface SharedLink extends Struct.ComponentSchema {
   };
 }
 
+export interface SharedMenuItem extends Struct.ComponentSchema {
+  collectionName: 'components_shared_menu_items';
+  info: {
+    description: 'A main menu item. With sub-links it opens a dropdown, and its pages show a sub-menu bar.';
+    displayName: 'Menu item';
+    icon: 'bulletList';
+  };
+  attributes: {
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    subLinks: Schema.Attribute.Component<'shared.link', true>;
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface SharedSeo extends Struct.ComponentSchema {
   collectionName: 'components_shared_seos';
   info: {
@@ -713,6 +728,7 @@ declare module '@strapi/strapi' {
       'sections.site-block': SectionsSiteBlock;
       'sections.tables': SectionsTables;
       'shared.link': SharedLink;
+      'shared.menu-item': SharedMenuItem;
       'shared.seo': SharedSeo;
     }
   }

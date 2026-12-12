@@ -602,12 +602,6 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
           localized: true;
         };
       }>;
-    headerNav: Schema.Attribute.Component<'shared.link', true> &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: true;
-        };
-      }>;
     irContact: Schema.Attribute.Component<'elements.contact-card', false> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -616,6 +610,12 @@ export interface ApiGlobalGlobal extends Struct.SingleTypeSchema {
       }>;
     locale: Schema.Attribute.String;
     localizations: Schema.Attribute.Relation<'oneToMany', 'api::global.global'>;
+    mainMenu: Schema.Attribute.Component<'shared.menu-item', true> &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: true;
+        };
+      }>;
     newsletter: Schema.Attribute.Component<'elements.newsletter', false> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
