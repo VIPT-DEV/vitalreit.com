@@ -31,11 +31,13 @@ export function formatDate(value: string, lang: Locale): string {
 
 /** Words the site shows that don't come from Strapi. */
 const DICTIONARY = {
-  en: { skipToContent: 'Skip to content', menu: 'Main menu', footerMenu: 'Legal', social: 'Social media', language: 'Language',
+  en: { skipToContent: 'Skip to content', menu: 'Main menu', openMenu: 'Open menu', closeMenu: 'Close menu', search: 'Search',
+    previous: 'Previous', next: 'Next', footerMenu: 'Legal', social: 'Social media', language: 'Language',
     emailPlaceholder: 'Enter your email', signupComing: 'Sign-up opens soon.', notFoundTitle: 'Page not found',
     notFoundText: 'The page you were looking for doesn’t exist or has moved.', home: 'Go to the homepage', noNews: 'No news yet.',
     imagePlaceholder: 'Image to come' },
-  fr: { skipToContent: 'Passer au contenu', menu: 'Menu principal', footerMenu: 'Mentions légales', social: 'Réseaux sociaux', language: 'Langue',
+  fr: { skipToContent: 'Passer au contenu', menu: 'Menu principal', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', search: 'Recherche',
+    previous: 'Précédent', next: 'Suivant', footerMenu: 'Mentions légales', social: 'Réseaux sociaux', language: 'Langue',
     emailPlaceholder: 'Votre courriel', signupComing: 'Inscription bientôt disponible.', notFoundTitle: 'Page introuvable',
     notFoundText: 'La page demandée n’existe pas ou a été déplacée.', home: 'Aller à l’accueil', noNews: 'Aucune nouvelle pour le moment.',
     imagePlaceholder: 'Image à venir' },

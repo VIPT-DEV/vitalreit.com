@@ -1,13 +1,14 @@
-import NextLink from 'next/link';
-import { localizeHref, t, type Locale } from '@/lib/i18n';
+import { t, type Locale } from '@/lib/i18n';
+import { SmartLink } from './SmartLink';
+import styles from './NotFoundMessage.module.css';
 
 export function NotFoundMessage({ lang }: { lang: Locale }) {
   const words = t(lang);
   return (
-    <section>
+    <section className={`container ${styles.notFound}`}>
       <h1>{words.notFoundTitle}</h1>
       <p>{words.notFoundText}</p>
-      <NextLink href={localizeHref('/', lang)}>{words.home}</NextLink>
+      <SmartLink link={{ label: words.home, url: '/' }} lang={lang} arrow className="link-arrow" />
     </section>
   );
 }

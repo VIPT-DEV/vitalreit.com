@@ -1,4 +1,10 @@
+import { Inter } from 'next/font/google';
 import { DEFAULT_LOCALE } from '@/lib/i18n';
+import '@/styles/tokens.css';
+import '@/styles/globals.css';
+
+/** The site font, served from the site itself (no request to Google from visitors). Change it here for a new brand font. */
+const font = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 
 /**
  * The root layout: only <html> and <body>. The header, footer and page metadata come from app/[lang]/layout.tsx.
@@ -7,7 +13,7 @@ import { DEFAULT_LOCALE } from '@/lib/i18n';
  */
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang={DEFAULT_LOCALE}>
+    <html lang={DEFAULT_LOCALE} className={font.variable}>
       <body>{children}</body>
     </html>
   );

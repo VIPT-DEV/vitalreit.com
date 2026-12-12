@@ -98,6 +98,7 @@ It needs `SEED_STRAPI_URL` and `SEED_API_TOKEN` in `cms/.env`. It never overwrit
 | Content types, page sections, save checks, admin labels, database migrations | [`cms/README.md`](cms/README.md) |
 | Seed script and its safety rules | [`cms/seed/README.md`](cms/seed/README.md) |
 | Site setup: Strapi token, search engines, languages | [Running locally](#running-locally) above |
+| Brand: colours, font, sizes (one file to change for a brand guide) | [`web/src/styles/tokens.css`](web/src/styles/tokens.css); the font is loaded in [`web/src/app/layout.tsx`](web/src/app/layout.tsx) |
 | Working rules for changes and pull requests | [`CLAUDE.md`](CLAUDE.md) |
 
 ## Lint, type-check and build
