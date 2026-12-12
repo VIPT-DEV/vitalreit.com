@@ -106,7 +106,7 @@
       "order": "Rows are shown lowest number first."
     },
     "api::global.global": {
-      "headerNav": "The main menu at the top of every page.",
+      "mainMenu": "The menu at the top of every page. Items with sub-links open a dropdown and show a sub-menu bar on their pages; the first sub-link is usually the item's own page.",
       "footerNav": "The legal links at the bottom of every page.",
       "externalLinks": "Links in the footer to other sites, e.g. Canadian Leasing.",
       "irContact": "Shown by the Site-wide block section (Investor Relations contact).",

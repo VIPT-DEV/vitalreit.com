@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { PageHeader } from '@/components/PageHeader';
 import { Sections } from '@/components/sections/Sections';
-import { getPageByPath, getPagePaths } from '@/lib/content';
+import { SubNav } from '@/components/SubNav';
+import { getGlobal, getPageByPath, getPagePaths } from '@/lib/content';
 import { isEnabledLocale, t, type Locale } from '@/lib/i18n';
 import type { Page } from '@/lib/types';
 import styles from './page.module.css';
@@ -17,11 +18,12 @@ import styles from './page.module.css';
 // Paths are lowercase words joined by hyphens (the same rule Strapi enforces), so anything else is a 404 without asking Strapi.
 const SEGMENT = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-async function load(params: Promise<{ lang: string; path: string[] }>): Promise<{ lang: Locale; page: Page } | null> {
+async function load(params: Promise<{ lang: string; path: string[] }>): Promise<{ lang: Locale; page: Page; path: string } | null> {
   const { lang, path } = await params;
   if (!isEnabledLocale(lang) || !path.every((s) => SEGMENT.test(s))) return null;
-  const page = await getPageByPath(lang, `/${path.join('/')}`);
-  return page ? { lang, page } : null;
+  const pagePath = `/${path.join('/')}`;
+  const page = await getPageByPath(lang, pagePath);
+  return page ? { lang, page, path: pagePath } : null;
 }
 
 export async function generateStaticParams({ params }: { params: { lang: string } }) {
@@ -45,15 +47,20 @@ export async function generateMetadata({ params }: PageProps<'/[lang]/[...path]'
 export default async function StrapiPage({ params }: PageProps<'/[lang]/[...path]'>) {
   const found = await load(params);
   if (!found) notFound();
-  const { lang, page } = found;
+  const { lang, page, path } = found;
   const sections = page.sections ?? [];
+  const global = await getGlobal(lang);
+  const subNav = <SubNav menu={global?.mainMenu ?? []} path={path} lang={lang} />;
 
   if (page.template === 'Legal') {
     return (
-      <div className={styles.legal}>
-        <PageHeader title={page.title} intro={page.intro} lastUpdated={page.lastUpdated} centred lang={lang} />
-        <Sections sections={sections} lang={lang} startsPage={false} />
-      </div>
+      <>
+        {subNav}
+        <div className={styles.legal}>
+          <PageHeader title={page.title} intro={page.intro} lastUpdated={page.lastUpdated} centred lang={lang} />
+          <Sections sections={sections} lang={lang} startsPage={false} />
+        </div>
+      </>
     );
   }
 
@@ -61,6 +68,7 @@ export default async function StrapiPage({ params }: PageProps<'/[lang]/[...path
   const startsWithHero = sections[0]?.__component === 'sections.hero';
   return (
     <>
+      {subNav}
       {!startsWithHero && <PageHeader title={page.title} intro={page.intro} lang={lang} />}
       {page.template !== 'Sections' && process.env.NODE_ENV === 'development' && (
         <p className="section container"><em>{t(lang).templateComing.replace('{template}', page.template)}</em></p>
