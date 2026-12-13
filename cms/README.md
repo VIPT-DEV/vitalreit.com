@@ -11,7 +11,7 @@ Every type has Draft & Publish and Internationalization (i18n) turned on. Text f
 | Page | Collection | Every fixed URL except `/` and `/contact`, found by its `path` (e.g. `/investors/governance`). Built from sections (see below). Its `template` says what data the page shows besides its sections: **Sections** (none), Leadership, Property search, News listing, Reports and filings, Glossary, Legal, Search results. `lastUpdated` is the "Current as of" date on legal pages; `intro` is the short summary used in search results. |
 | Homepage | Single | `/`, built from sections |
 | Contact | Single | `/contact`, built from sections (contact form, Investor Relations contact, map) |
-| Global | Single | Site name; header, footer (legal) and external menus; tagline; social links; copyright line; the newsletter sign-up text; two shared blocks used by the "Site-wide block" section (Investor Relations contact, leasing and tenant support cards); the default "View latest supplemental schedule" link for property pages; default SEO |
+| Global | Single | Site name; the main menu (items with sub-links open a dropdown and show a sub-menu bar on their pages), footer (legal) and external menus; tagline; social links; copyright line; the newsletter sign-up text; two shared blocks used by the "Site-wide block" section (Investor Relations contact, leasing and tenant support cards); the default "View latest supplemental schedule" link for property pages; default SEO |
 | Key figures | Single | Headline stats (AUM, property count, gross leasable area), the two donut charts (segments must add up to 100%), the region cards and the "figures as at" note in the footer. Update once a quarter; every page showing them updates together. |
 | Person | Collection | `/about/leadership-board/[slug]`; includes a LinkedIn URL |
 | Leadership Group | Collection | Groups on the Leadership & Trustees page; members are shown in the order set in the group |
@@ -28,6 +28,7 @@ Every type has Draft & Publish and Internationalization (i18n) turned on. Text f
 | --- | --- |
 | `shared.seo` | Meta title, description, share image, noindex |
 | `shared.link` | One link (label, URL, open in new tab), in menus and sections |
+| `shared.menu-item` | A main menu item: a link plus optional sub-links (`shared.link`) |
 
 Slugs and page paths must be lowercase letters, numbers and hyphens. Strapi only enforces this when an entry is published, so drafts can be saved while they are being fixed.
 

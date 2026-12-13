@@ -1,0 +1,31 @@
+.bar { border-bottom: 1px solid var(--color-line); }
+.inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  min-height: 4.25rem;
+}
+.title { font-size: 1.125rem; white-space: nowrap; }
+/* Links sit on the right; on wide-but-crowded screens they scroll sideways */
+.list {
+  display: flex;
+  gap: var(--space-md);
+  margin-left: auto;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.link {
+  display: block;
+  padding-block: var(--space-xs);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+.link:hover { color: var(--color-ink); }
+.link[aria-current] { color: var(--color-blue); text-decoration: underline; text-underline-offset: 0.3em; }
+
+@media (max-width: 599px) {
+  .title { display: none; }
+  /* Wrap instead of scrolling, so the current page is never out of sight */
+  .list { margin-left: 0; flex-wrap: wrap; column-gap: var(--space-sm); row-gap: 0; padding-block: var(--space-xs); }
+}

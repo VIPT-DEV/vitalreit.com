@@ -27,3 +27,24 @@
   border-bottom: 1px solid var(--color-line);
 }
 .link svg { width: 18px; height: 18px; color: var(--color-muted); }
+button.link { width: 100%; text-align: left; }
+
+/* Sub-panel: "← Back", the item's name, then its sub-links */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 1.0625rem;
+  font-weight: var(--weight-medium);
+  color: var(--color-muted);
+}
+.back svg { width: 18px; height: 18px; }
+.subHeading {
+  display: block;
+  margin: var(--space-sm) calc(-1 * var(--gutter)) 0;
+  padding: 0 var(--gutter) 1.1rem;
+  font-size: 1.25rem;
+  font-weight: var(--weight-semibold);
+  border-bottom: 1px solid var(--color-line);
+}
+.subLink { border-bottom: 0; }

@@ -25,9 +25,9 @@
         }
       }
     },
-    "headerNav": {
+    "mainMenu": {
       "type": "component",
-      "component": "shared.link",
+      "component": "shared.menu-item",
       "repeatable": true,
       "pluginOptions": {
         "i18n": {

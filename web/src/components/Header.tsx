@@ -1,14 +1,16 @@
 import NextLink from 'next/link';
 import { ENABLED_LOCALES, localizeHref, t, type Locale } from '@/lib/i18n';
-import type { Global } from '@/lib/types';
+import type { Global, Link } from '@/lib/types';
 import { Search } from './Icons';
 import { MobileMenu } from './MobileMenu';
+import { NavDropdown } from './NavDropdown';
 import { SmartLink } from './SmartLink';
 import styles from './Header.module.css';
 
 export function Header({ global, lang }: { global: Global | null; lang: Locale }) {
   const words = t(lang);
-  const links = global?.headerNav ?? [];
+  const menu = global?.mainMenu ?? [];
+  const toMobile = (link: Link) => ({ label: link.label, href: localizeHref(link.url, lang), newTab: !!link.openInNewTab });
   return (
     <header className={styles.header}>
       <a href="#content" className="skip-link">{words.skipToContent}</a>
@@ -17,7 +19,15 @@ export function Header({ global, lang }: { global: Global | null; lang: Locale }
         <NextLink href={localizeHref('/', lang)} className={styles.logo}>{global?.siteName ?? 'Vital Infrastructure'}</NextLink>
         <nav aria-label={words.menu} className={styles.nav}>
           <ul className={styles.navList}>
-            {links.map((link) => <li key={link.url}><SmartLink link={link} lang={lang} className={styles.navLink} /></li>)}
+            {menu.map((item) => (
+              <li key={item.url}>
+                {item.subLinks?.length ? (
+                  <NavDropdown label={item.label}>
+                    <ul>{item.subLinks.map((link) => <li key={link.url}><SmartLink link={link} lang={lang} className={styles.panelLink} /></li>)}</ul>
+                  </NavDropdown>
+                ) : <SmartLink link={item} lang={lang} className={styles.navLink} />}
+              </li>
+            ))}
           </ul>
         </nav>
         <div className={styles.actions}>
@@ -31,8 +41,9 @@ export function Header({ global, lang }: { global: Global | null; lang: Locale }
             <Search /><span className="visually-hidden">{words.search}</span>
           </NextLink>
           <MobileMenu
-            links={links.map((link) => ({ label: link.label, href: localizeHref(link.url, lang) }))}
-            words={{ open: words.openMenu, close: words.closeMenu, menu: words.menu }}
+            items={menu.map((item) => ({ ...toMobile(item), subLinks: item.subLinks?.map(toMobile) ?? [] }))}
+            search={localizeHref('/search', lang)}
+            words={{ open: words.openMenu, close: words.closeMenu, menu: words.menu, back: words.back, search: words.search }}
           />
         </div>
       </div>

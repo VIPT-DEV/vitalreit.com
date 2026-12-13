@@ -48,7 +48,7 @@ export function formatDateRange(start: string, end: string | null | undefined, l
 
 /** Words the site shows that don't come from Strapi. */
 const DICTIONARY = {
-  en: { skipToContent: 'Skip to content', menu: 'Main menu', openMenu: 'Open menu', closeMenu: 'Close menu', search: 'Search',
+  en: { skipToContent: 'Skip to content', menu: 'Main menu', openMenu: 'Open menu', closeMenu: 'Close menu', search: 'Search', back: 'Back', sectionMenu: '{section} pages',
     previous: 'Previous', next: 'Next', footerMenu: 'Legal', social: 'Social media', language: 'Language',
     emailPlaceholder: 'Enter your email', signupComing: 'Sign-up opens soon.', notFoundTitle: 'Page not found',
     notFoundText: 'The page you were looking for doesn’t exist or has moved.', home: 'Go to the homepage', noNews: 'No news yet.',
@@ -59,7 +59,7 @@ const DICTIONARY = {
     formComing: 'The contact form opens soon. In the meantime, please use the contact details on this page.',
     mapPlaceholder: 'Map to come', openMap: 'Open in Google Maps', properties: 'Properties', grossLeasableArea: 'Gross leasable area',
     assetsUnderManagement: 'AUM', templateComing: 'This page’s data (the “{template}” template) is built in a later phase.' },
-  fr: { skipToContent: 'Passer au contenu', menu: 'Menu principal', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', search: 'Recherche',
+  fr: { skipToContent: 'Passer au contenu', menu: 'Menu principal', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', search: 'Recherche', back: 'Retour', sectionMenu: 'Pages : {section}',
     previous: 'Précédent', next: 'Suivant', footerMenu: 'Mentions légales', social: 'Réseaux sociaux', language: 'Langue',
     emailPlaceholder: 'Votre courriel', signupComing: 'Inscription bientôt disponible.', notFoundTitle: 'Page introuvable',
     notFoundText: 'La page demandée n’existe pas ou a été déplacée.', home: 'Aller à l’accueil', noNews: 'Aucune nouvelle pour le moment.',

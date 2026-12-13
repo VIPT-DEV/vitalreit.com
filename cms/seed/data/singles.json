@@ -46,7 +46,7 @@
       },
       {
         "__component": "sections.featured",
-        "heading": "Our properties",
+        "heading": "Our Properties",
         "link": {
           "label": "View all properties",
           "url": "/portfolio/our-properties"
@@ -110,18 +110,76 @@
   },
   "global": {
     "siteName": "Vital Infrastructure",
-    "headerNav": [
+    "mainMenu": [
       {
         "label": "About Us",
-        "url": "/about"
+        "url": "/about",
+        "subLinks": [
+          {
+            "label": "About Vital",
+            "url": "/about"
+          },
+          {
+            "label": "Leadership & trustees",
+            "url": "/about/leadership-board"
+          },
+          {
+            "label": "Sustainability & ESG",
+            "url": "/about/sustainability-esg"
+          },
+          {
+            "label": "Careers",
+            "url": "/about/careers"
+          }
+        ]
       },
       {
         "label": "Portfolio",
-        "url": "/portfolio"
+        "url": "/portfolio",
+        "subLinks": [
+          {
+            "label": "Portfolio",
+            "url": "/portfolio"
+          },
+          {
+            "label": "Our Properties",
+            "url": "/portfolio/our-properties"
+          },
+          {
+            "label": "Developments",
+            "url": "/portfolio/developments"
+          }
+        ]
       },
       {
         "label": "Investors",
-        "url": "/investors"
+        "url": "/investors",
+        "subLinks": [
+          {
+            "label": "Investors",
+            "url": "/investors"
+          },
+          {
+            "label": "Reports & filings",
+            "url": "/investors/reports-filings"
+          },
+          {
+            "label": "News & events",
+            "url": "/investors/news-events"
+          },
+          {
+            "label": "Unit Information",
+            "url": "/investors/unit-information"
+          },
+          {
+            "label": "Governance",
+            "url": "/investors/governance"
+          },
+          {
+            "label": "Analyst coverage",
+            "url": "/investors/analyst-coverage"
+          }
+        ]
       },
       {
         "label": "Healthcare Partners",

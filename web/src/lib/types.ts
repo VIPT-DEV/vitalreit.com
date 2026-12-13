@@ -2,6 +2,7 @@
 
 export type Media = { url: string; alternativeText?: string | null; width?: number; height?: number };
 export type Link = { label: string; url: string; openInNewTab?: boolean };
+export type MenuItem = Link & { subLinks?: Link[] };
 export type Card = { title: string; text?: string | null; link?: Link | null };
 export type Stat = { value: string; label: string };
 export type Chart = { title: string; segments: { label: string; percent: number | string }[] };
@@ -12,7 +13,7 @@ export type Global = {
   siteName: string;
   tagline?: string | null;
   copyright?: string | null;
-  headerNav: Link[];
+  mainMenu: MenuItem[];
   footerNav: Link[];
   externalLinks: Link[];
   socialLinks: { platform: string; url: string }[];
