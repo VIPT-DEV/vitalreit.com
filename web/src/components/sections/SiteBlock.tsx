@@ -1,5 +1,6 @@
 import { getGlobal } from '@/lib/content';
-import type { Locale } from '@/lib/i18n';
+import { t, type Locale } from '@/lib/i18n';
+import { Mail, Phone } from '../Icons';
 import { Media } from '../Media';
 import { SmartLink } from '../SmartLink';
 import styles from './SiteBlock.module.css';
@@ -27,26 +28,28 @@ export async function SiteBlock({ section, lang, id }: Props) {
     );
   }
 
+  // Investor Relations contact (3.0 Investors and 5.0 Contact wireframes): a grey panel, the person, and email and call buttons.
   const ir = global.irContact;
   if (!ir) return null;
+  const words = t(lang);
   return (
     <section className="section" id={id}>
-      <div className={`container ${styles.contact}`}>
-        <div>
+      <div className="container">
+        <div className={styles.contact}>
           {ir.heading && <h2>{ir.heading}</h2>}
-          {ir.intro && <p>{ir.intro}</p>}
-          <p className={styles.contactLinks}>
-            {ir.email && <a className="link-arrow" href={`mailto:${ir.email}`}>{ir.email}</a>}
-            {ir.phone && <a className="link-arrow" href={`tel:${ir.phone.replace(/[^\d+]/g, '')}`}>{ir.phone}</a>}
-          </p>
-        </div>
-        {ir.person && (
+          {ir.intro && <p className={styles.contactIntro}>{ir.intro}</p>}
           <div className={styles.person}>
-            <Media media={ir.person.photo} lang={lang} alt={ir.person.name} className={styles.photo} />
-            <strong>{ir.person.name}</strong>
-            {ir.person.title && <span className={styles.personTitle}>{ir.person.title}</span>}
+            {ir.person && <Media media={ir.person.photo} lang={lang} alt={ir.person.name} className={styles.photo} />}
+            <div>
+              {ir.person && <p className={styles.personName}>{ir.person.name}</p>}
+              {ir.person?.title && <p className={styles.personTitle}>{ir.person.title}</p>}
+              <p className={styles.contactLinks}>
+                {ir.email && <a className="button" href={`mailto:${ir.email}`}><Mail />{words.emailInvestorRelations}</a>}
+                {ir.phone && <a className="button-secondary" href={`tel:${ir.phone.replace(/[^\d+]/g, '')}`}><Phone />{words.call} {ir.phone}</a>}
+              </p>
+            </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );

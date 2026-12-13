@@ -3,14 +3,15 @@ import type { SectionOf } from '@/lib/types';
 import { Media } from '../Media';
 import styles from './ContactForm.module.css';
 
-type Props = { section: SectionOf<'sections.contact-form'>; lang: Locale; id?: string };
+type Props = { section: SectionOf<'sections.contact-form'>; lang: Locale; id?: string; headingLevel?: 1 | 2 };
 
 /**
  * The "Get in touch" form, with an image beside it. The fields are fixed here, not in Strapi.
  * It doesn't send yet: who receives the messages is still to be decided, so the button is disabled with a note.
  */
-export function ContactForm({ section, lang, id }: Props) {
+export function ContactForm({ section, lang, id, headingLevel = 2 }: Props) {
   const words = t(lang);
+  const Heading = headingLevel === 1 ? 'h1' : 'h2'; // h1 when it starts the page (Contact)
   const field = (name: string, label: string, opts: { type?: string; required?: boolean; autoComplete?: string; wide?: boolean } = {}) => (
     <label className={`${styles.field} ${opts.wide ? styles.wide : ''}`}>
       <span className={styles.label}>
@@ -27,7 +28,7 @@ export function ContactForm({ section, lang, id }: Props) {
     <section className="section" id={id}>
       <div className={`container ${styles.grid}`}>
         <div>
-          {section.heading && <h2 className={styles.heading}>{section.heading}</h2>}
+          {section.heading && <Heading className={styles.heading}>{section.heading}</Heading>}
           {section.intro && <p className={styles.intro}>{section.intro}</p>}
           <form className={styles.form} aria-describedby={`${id ?? 'contact'}-note`}>
             {field('firstName', words.firstName, { required: true, autoComplete: 'given-name' })}

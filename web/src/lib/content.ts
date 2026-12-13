@@ -2,7 +2,9 @@ import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
 import { strapiGet } from './strapi';
 import type { Locale } from './i18n';
-import type { Global, Homepage, InvestorEvent, KeyFigures, NewsSummary, Page, PropertySummary, ReportFiling } from './types';
+import type {
+  Contact, GlossaryTerm, Global, Homepage, InvestorEvent, KeyFigures, LeadershipGroup, NewsSummary, Page, Person, PropertySummary, ReportFiling,
+} from './types';
 
 /** What each page asks Strapi for. Populates are explicit so responses stay small and predictable. */
 
@@ -63,6 +65,54 @@ export async function getHomepage(lang: Locale) {
     locale: lang,
     populate: { seo: true, sections: sectionsPopulate },
   }, 'homepage'));
+}
+
+export async function getContact(lang: Locale) {
+  return one(await strapiGet<{ data: Contact }>('contact', {
+    locale: lang,
+    populate: { seo: true, sections: sectionsPopulate },
+  }, 'contact'));
+}
+
+/** A group's members, in the order set on the group. */
+const members = { fields: ['slug', 'name', 'title'], populate: { photo: { fields: ['url', 'alternativeText', 'width', 'height'] } } };
+const byOrder = (groups: LeadershipGroup[]) => [...groups].sort((a, b) => a.order - b.order);
+
+/** The groups on the Leadership & trustees page, lowest order first. */
+export async function getLeadershipGroups(lang: Locale) {
+  const res = await strapiGet<{ data: LeadershipGroup[] }>('leadership-groups', {
+    locale: lang, fields: ['name', 'order'], sort: ['order:asc'], pagination: { pageSize: 50 }, populate: { members },
+  }, 'leadership-groups');
+  return res?.data ?? [];
+}
+
+/** One profile, with the groups it belongs to (and their members), or null. */
+export async function getPerson(lang: Locale, slug: string) {
+  const res = await strapiGet<{ data: Person[] }>('people', {
+    locale: lang,
+    filters: { slug: { $eq: slug } },
+    populate: {
+      photo: { fields: ['url', 'alternativeText', 'width', 'height'] }, seo: true,
+      leadershipGroups: { fields: ['name', 'order'], populate: { members } },
+    },
+  }, 'people');
+  const person = res?.data?.[0];
+  return person ? { ...person, leadershipGroups: byOrder(person.leadershipGroups ?? []) } : null;
+}
+
+export async function getPersonSlugs(lang: Locale) {
+  const res = await strapiGet<{ data: { slug: string }[] }>('people', {
+    locale: lang, fields: ['slug'], pagination: { pageSize: 200 },
+  }, 'people');
+  return (res?.data ?? []).map((p) => p.slug);
+}
+
+/** Every glossary term, A to Z. */
+export async function getGlossaryTerms(lang: Locale) {
+  const res = await strapiGet<{ data: GlossaryTerm[] }>('glossary-terms', {
+    locale: lang, fields: ['term', 'definition'], pagination: { pageSize: 500 },
+  }, 'glossary-terms');
+  return (res?.data ?? []).sort((a, b) => a.term.localeCompare(b.term, lang));
 }
 
 /** The published page at this path ("/about/careers"), or null. */

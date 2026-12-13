@@ -58,7 +58,8 @@ const DICTIONARY = {
     company: 'Company', email: 'Email', phone: 'Phone number', message: 'Message', required: 'required', sendMessage: 'Send message',
     formComing: 'The contact form opens soon. In the meantime, please use the contact details on this page.',
     mapPlaceholder: 'Map to come', openMap: 'Open in Google Maps', properties: 'Properties', grossLeasableArea: 'Gross leasable area',
-    assetsUnderManagement: 'AUM', templateComing: 'This page’s data (the “{template}” template) is built in a later phase.' },
+    assetsUnderManagement: 'AUM', closeProfile: 'Close profile', emailInvestorRelations: 'Email Investor Relations', call: 'Call', linkedinProfile: 'LinkedIn profile',
+    templateComing: 'This page’s data (the “{template}” template) is built in a later phase.' },
   fr: { skipToContent: 'Passer au contenu', menu: 'Menu principal', openMenu: 'Ouvrir le menu', closeMenu: 'Fermer le menu', search: 'Recherche', back: 'Retour', sectionMenu: 'Pages : {section}',
     previous: 'Précédent', next: 'Suivant', footerMenu: 'Mentions légales', social: 'Réseaux sociaux', language: 'Langue',
     emailPlaceholder: 'Votre courriel', signupComing: 'Inscription bientôt disponible.', notFoundTitle: 'Page introuvable',
@@ -70,7 +71,8 @@ const DICTIONARY = {
     required: 'obligatoire', sendMessage: 'Envoyer le message',
     formComing: 'Le formulaire de contact sera bientôt disponible. D’ici là, veuillez utiliser les coordonnées de cette page.',
     mapPlaceholder: 'Carte à venir', openMap: 'Ouvrir dans Google Maps', properties: 'Immeubles', grossLeasableArea: 'Superficie locative brute',
-    assetsUnderManagement: 'ASG', templateComing: 'Les données de cette page (modèle « {template} ») arrivent dans une phase ultérieure.' },
+    assetsUnderManagement: 'ASG', closeProfile: 'Fermer le profil', emailInvestorRelations: 'Écrire aux Relations avec les investisseurs', call: 'Appeler', linkedinProfile: 'Profil LinkedIn',
+    templateComing: 'Les données de cette page (modèle « {template} ») arrivent dans une phase ultérieure.' },
 } satisfies Record<Locale, Record<string, string>>;
 
 export const t = (lang: Locale) => DICTIONARY[lang];

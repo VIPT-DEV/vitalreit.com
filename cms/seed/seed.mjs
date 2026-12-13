@@ -1,5 +1,5 @@
 // Seeds Strapi with the sitemap's people, leadership groups, properties, pages,
-// news topics, report types, placeholder news and placeholder single types, through the REST API. See seed/README.md.
+// news topics, report types, placeholder news, glossary terms and placeholder single types, through the REST API. See seed/README.md.
 //
 //   npm run seed                       dry run: prints what would change, writes nothing
 //   npm run seed -- --apply            creates (and publishes) missing entries, and fills
@@ -50,6 +50,7 @@ const data = {
   topics: readJson('seed', 'data', 'news-topics.json'),
   reportTypes: readJson('seed', 'data', 'report-types.json'),
   news: readJson('seed', 'data', 'news-placeholders.json'),
+  glossary: readJson('seed', 'data', 'glossary-terms.json'),
   singles: readJson('seed', 'data', 'singles.json'),
 };
 validate(data);
@@ -94,6 +95,11 @@ async function run() {
     label: 'News (placeholders)', plural: 'news-events', key: 'slug', fields: ['title', 'slug', 'date', 'type', 'summary'], items: data.news,
     relation: { field: 'topics', keyField: 'slug', ids: topicIds },
   });
+  // Glossary terms have no slug: matched on the term. The definition (rich text) is only set when a term is created, never compared.
+  await syncCollection({
+    label: 'Glossary terms', plural: 'glossary-terms', key: 'term', fields: ['term'], items: data.glossary,
+    createExtra: (item) => ({ definition: [{ type: 'paragraph', children: [{ type: 'text', text: item.definition }] }] }),
+  });
   // Single types name people and properties by slug; Strapi needs their documentId.
   const singles = structuredClone(data.singles);
   for (const section of singles.homepage?.sections ?? []) {
@@ -133,7 +139,7 @@ function report() {
  * With --update, writes the seeded fields of differing entries to their draft.
  * Returns a map of key → documentId (for relations), including entries created now.
  */
-async function syncCollection({ label, plural, key, fields, items, relation, createDefaults = {} }) {
+async function syncCollection({ label, plural, key, fields, items, relation, createDefaults = {}, createExtra = () => ({}) }) {
   const query = { fields: [...new Set([key, ...fields])] };
   if (relation) query.populate = { [relation.field]: { fields: [relation.keyField] } };
   const existing = new Map((await fetchAll(plural, query)).map((e) => [e[key], e]));
@@ -156,7 +162,7 @@ async function syncCollection({ label, plural, key, fields, items, relation, cre
       created++;
       console.log(`  + ${item[key]}`);
       if (APPLY) {
-        const body = { ...createDefaults, ...payload };
+        const body = { ...createDefaults, ...createExtra(item), ...payload };
         if (relation) body[relation.field] = { set: relIds() };
         const res = await api('POST', plural, { status: 'published' }, body);
         ids.set(item[key], res.data.documentId);
@@ -269,7 +275,7 @@ function toQuery(obj, prefix = '') {
 
 // ---------- validation ----------
 
-function validate({ people, groups, properties, pages, topics, reportTypes, news, singles }) {
+function validate({ people, groups, properties, pages, topics, reportTypes, news, glossary, singles }) {
   const errors = [];
   const schema = (type) => readJson('src', 'api', type, 'content-types', type, 'schema.json').attributes;
   const property = schema('property');
@@ -324,6 +330,9 @@ function validate({ people, groups, properties, pages, topics, reportTypes, news
   dupes(reportTypes.map((t) => t.name), 'report type name', errors);
   dupes(reportTypes.map((t) => t.order), 'report type order', errors);
 
+  for (const g of glossary) if (!g.term?.trim() || !g.definition?.trim()) errors.push(`Glossary term "${g.term ?? ''}" needs a term and a definition`);
+  dupes(glossary.map((g) => g.term), 'glossary term', errors);
+
   // Placeholder news must say so, so it can't be mistaken for a real announcement.
   const newsSlugRe = new RegExp(schema('news-event').slug.regex);
   const topicSlugs = new Set(topics.map((t) => t.slug));
@@ -355,7 +364,7 @@ function validate({ people, groups, properties, pages, topics, reportTypes, news
   }
 
   if (errors.length) fail(`Seed data failed its checks:\n  - ${errors.join('\n  - ')}`);
-  console.log(`Data checks passed: ${properties.length} properties (${Object.entries(counts).map(([c, n]) => `${c} ${n}`).join(', ')}), ${people.length} people, ${groups.length} groups, ${pages.length} pages, ${topics.length} news topics, ${reportTypes.length} report types, ${news.length} placeholder news items.\n`);
+  console.log(`Data checks passed: ${properties.length} properties (${Object.entries(counts).map(([c, n]) => `${c} ${n}`).join(', ')}), ${people.length} people, ${groups.length} groups, ${pages.length} pages, ${topics.length} news topics, ${reportTypes.length} report types, ${news.length} placeholder news items, ${glossary.length} glossary terms.\n`);
 }
 
 function dupes(values, what, errors) {
