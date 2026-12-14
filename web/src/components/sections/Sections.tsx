@@ -36,7 +36,7 @@ function renderSection(section: Section, lang: Locale, id: string | undefined, f
     case 'sections.cta': return <Cta key={key} {...props} section={section} />;
     case 'sections.logo-wall': return <LogoWall key={key} {...props} section={section} />;
     case 'sections.rich-text': return <RichTextSection key={key} {...props} section={section} />;
-    case 'sections.contact-form': return <ContactForm key={key} {...props} section={section} />;
+    case 'sections.contact-form': return <ContactForm key={key} {...props} section={section} headingLevel={first ? 1 : 2} />;
     case 'sections.map': return <MapSection key={key} {...props} section={section} />;
     case 'sections.investor-events': return <InvestorEvents key={key} {...props} section={section} />;
     case 'sections.latest-results': return <LatestResults key={key} {...props} section={section} />;

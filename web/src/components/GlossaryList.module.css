@@ -1,0 +1,16 @@
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  padding-block: var(--space-md);
+  border-bottom: 1px solid var(--color-line);
+  scroll-margin-top: calc(var(--header-height) + var(--space-sm));
+}
+.row:first-child { padding-top: 0; }
+.term { font-weight: var(--weight-semibold); }
+.row .definition { font-size: var(--text-small); color: var(--color-ink); }
+.row:target .term { color: var(--color-blue); }
+
+@media (max-width: 699px) {
+  .row { grid-template-columns: 1fr; gap: var(--space-xs); }
+}

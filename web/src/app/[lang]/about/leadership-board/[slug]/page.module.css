@@ -1,0 +1,30 @@
+/* Two halves, as in the wireframe: text on the left, the photo filling the right */
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-bottom: 1px solid var(--color-line);
+  /* Lines the text up with the page content on wide screens (same edge as .container) */
+  padding-left: max(0px, calc((100% - var(--page-width) - 2 * var(--gutter)) / 2));
+}
+.text { padding: var(--space-section) var(--gutter); max-width: calc(40rem + 2 * var(--gutter)); }
+.close {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--color-blue);
+  border-radius: 50%;
+  color: var(--color-blue);
+}
+.close svg { width: 14px; height: 14px; stroke-width: 2.5; }
+.close:hover { background: var(--color-blue); color: var(--color-white); }
+.name { margin-top: var(--space-md); font-size: var(--text-display); }
+.title { margin-top: var(--space-xs); font-size: var(--text-lead); color: var(--color-muted); }
+.linkedin { display: inline-block; margin-top: var(--space-sm); color: var(--color-blue); }
+.text .bio { margin-top: var(--space-md); font-size: var(--text-lead); color: var(--color-ink); }
+.photo { height: 100%; min-height: 24rem; border-radius: 0; }
+
+@media (max-width: 799px) {
+  .profile { grid-template-columns: 1fr; padding-left: 0; }
+  .photo { order: -1; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+}

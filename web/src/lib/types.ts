@@ -94,6 +94,12 @@ export type Section =
 export type SectionOf<C extends Section['__component']> = Extract<Section, { __component: C }>;
 
 export type Homepage = { title: string; sections: Section[]; seo?: Seo };
+export type Contact = { title: string; intro?: string | null; sections: Section[]; seo?: Seo };
+
+export type PersonSummary = { slug: string; name: string; title?: string | null; photo?: Media | null };
+export type LeadershipGroup = { documentId: string; name: string; order: number; members: PersonSummary[] };
+export type Person = PersonSummary & { bio?: Blocks | null; linkedinUrl?: string | null; seo?: Seo; leadershipGroups: LeadershipGroup[] };
+export type GlossaryTerm = { documentId: string; term: string; definition: Blocks };
 
 export type PageTemplate = 'Sections' | 'Leadership' | 'Property search' | 'News listing' | 'Reports and filings' | 'Glossary' | 'Legal' | 'Search results';
 export type Page = {
